@@ -1,0 +1,148 @@
+[
+  {
+    "id": "magnum-sf",
+    "name": "MAGNUM SF",
+    "slug": "magnum-sf",
+    "categoryId": "offset-printing-rubber-blankets",
+    "brand": "M Tech",
+    "shortDescription": "Sheet-fed offset printing blanket for packaging.",
+    "description": "MAGNUM SF is a blue offset printing blanket designed for sheet-fed packaging work. It is suitable for conventional ink and hybrid printing.",
+    "image": "assets/magnum-sf.webp",
+    "imageAlt": "Moneda MAGNUM SF rubber blanket",
+    "applications": "Sheet-fed packaging and hybrid printing. Consult the technical data sheet for ink compatibility and mounting guidance.",
+    "relatedProductIds": [
+      "m-pack-paper"
+    ],
+    "active": true,
+    "sortOrder": 1,
+    "gallery": [],
+    "technicalSpecifications": [
+      {
+        "label": "Nominal thickness",
+        "value": "1.95 mm"
+      },
+      {
+        "label": "Compressibility at 1,350 kPa",
+        "value": "0.220 mm"
+      },
+      {
+        "label": "Hardness",
+        "value": "82 Shore A"
+      }
+    ],
+    "technicalDocuments": [],
+    "printing_application": "sheetfed",
+    "bannerImage": "assets/magnum-sf-banner.webp",
+    "tds_available": true,
+    "tds_files": [
+      {
+        "name": "MAGNUM SF Technical Data Sheet",
+        "path": "/TDS Files 2025/TDS_MAGNUM_SF_EN_2024.pdf",
+        "language": "EN",
+        "downloadPath": "downloads/magnum-sf-tds.pdf"
+      }
+    ]
+  },
+  {
+    "id": "wash-fc",
+    "name": "WASH FC",
+    "slug": "wash-fc",
+    "categoryId": "press-room-chemicals",
+    "brand": "M Tech",
+    "shortDescription": "Water-miscible blanket and roller wash for sheet-fed presses.",
+    "description": "WASH FC is a water-miscible blanket and roller wash with medium drying properties, developed for sheet-fed applications.",
+    "image": "assets/wash-fc.webp",
+    "imageAlt": "Moneda WASH FC product image",
+    "applications": "Cleaning blankets and rollers in sheet-fed printing. Refer to the technical data sheet for use and handling guidance.",
+    "active": true,
+    "sortOrder": 2,
+    "gallery": [],
+    "technicalSpecifications": [
+      {
+        "label": "Flash point",
+        "value": "Above 40 °C"
+      },
+      {
+        "label": "Available sizes",
+        "value": "1, 2, 5, 25, 200 and 1,000 L"
+      }
+    ],
+    "technicalDocuments": [],
+    "printing_application": "sheetfed",
+    "bannerImage": "assets/wash-fc-banner.webp",
+    "tds_available": true,
+    "tds_files": [
+      {
+        "name": "WASH FC Technical Data Sheet",
+        "path": "/TDS - Wash FC.pdf",
+        "language": "EN",
+        "downloadPath": "downloads/wash-fc-tds.pdf"
+      }
+    ]
+  },
+  {
+    "id": "m-pack-paper",
+    "name": "M-Pack Underpacking Paper",
+    "slug": "m-pack-paper",
+    "page": "products/m-pack.html",
+    "categoryId": "underpacking-solutions",
+    "brand": "M-Pack",
+    "shortDescription": "Calibrated underpacking paper for offset printing.",
+    "description": "Calibrated paper sheets help achieve the cylinder packing specified by the press manufacturer.",
+    "image": "assets/m-pack-paper.webp",
+    "imageAlt": "Colour-coded M-Pack calibrated paper sheets",
+    "imageFit": "cover",
+    "benefits": [
+      "Uniform thickness across each sheet",
+      "Fogra-certified, solvent-resistant paper"
+    ],
+    "diagram": {
+      "path": "assets/m-pack-paper-sizes.svg",
+      "alt": "Moneda’s original colour-coded M-Pack Paper thickness diagram",
+      "caption": "Original Moneda thickness diagram. Use the published µm values above. The 75 µm swatch contains a misprinted millimetre value. Its equivalent is 0.075 mm."
+    },
+    "applications": "Use beneath rubber blankets on offset presses. Select the thickness recommended in the press manufacturer’s manual.",
+    "relatedProductIds": [
+      "magnum-sf"
+    ],
+    "active": true,
+    "sortOrder": 3,
+    "gallery": [],
+    "technicalSpecifications": [
+      {
+        "label": "Published thicknesses",
+        "values": [
+          50,
+          75,
+          100,
+          125,
+          150,
+          175,
+          200,
+          250,
+          300,
+          350,
+          400,
+          500
+        ],
+        "unit": "µm"
+      }
+    ],
+    "technicalDocuments": [
+      {
+        "title": "M-Pack Underpacking Paper Thickness Guide",
+        "description": "Reference guide based on Moneda’s published thickness chart.",
+        "path": "downloads/m-pack-paper-thickness-guide.pdf",
+        "viewEnabled": true,
+        "downloadEnabled": true
+      }
+    ],
+    "printing_application": "sheetfed",
+    "bannerImage": "assets/m-pack-banner.webp",
+    "tds_available": false,
+    "tds_files": [],
+    "logo": "assets/m-pack-logo.svg",
+    "bannerHeading": "Precision Underpacking for Superior Offset Printing",
+    "bannerDescription": "Calibrated underpacking solutions engineered for consistent cylinder packing and precise printing performance."
+  }
+]

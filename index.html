@@ -1,0 +1,170 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Moneda Technologies supplies offset printing blankets, calibrated underpacking, fountain solutions and pressroom chemistry.">
+  <title>Moneda Technologies | Offset Printing Consumables</title>
+  <link rel="icon" href="assets/moneda-icon.png" type="image/png">
+  <link rel="preload" href="assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#home" aria-label="Moneda Technologies home">
+        <img src="assets/Moneda%20Logo.png" width="380" height="86" alt="Moneda Technologies">
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Menu" aria-controls="header-content" aria-expanded="false" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <div class="header-content" id="header-content">
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#home" aria-current="page">Home</a>
+          <a href="about.html">About Us</a>
+          <div class="products-nav">
+            <a href="products/index.html">Our Products</a>
+            <button class="products-toggle nav-disclosure" type="button" aria-label="Product categories" aria-expanded="false" aria-controls="products-menu" hidden></button>
+            <ul class="products-menu" id="products-menu" hidden></ul>
+          </div>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <form class="site-search" role="search" action="products/index.html" hidden>
+          <label class="sr-only" for="search-query">Search the website</label>
+          <svg class="icon search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input id="search-query" type="search" placeholder="Search" autocomplete="off" aria-controls="search-panel">
+          <div class="search-panel" id="search-panel" hidden>
+            <p class="search-status" role="status"></p>
+            <ul class="search-results"></ul>
+          </div>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="wrap page-banner home-banner">
+        <img class="page-banner-image" src="assets/hero.webp" width="1800" height="720" alt="" fetchpriority="high">
+        <div class="page-banner-copy">
+          <p class="eyebrow">European Pressroom Standards</p>
+          <h1 id="hero-title">Precision in Every Impression<span>.</span></h1>
+          <p>Offset printing blankets, calibrated underpacking and pressroom chemistry for precise ink transfer and consistent print quality.</p>
+          <div class="hero-actions">
+            <a class="button button-red" href="products/index.html">Explore Products <span aria-hidden="true">→</span></a>
+            <a class="button" href="#technical">Technical Centre</a>
+          </div>
+          <a class="catalogue-link" href="downloads/moneda-pressroom-catalogue.pdf" target="_blank" rel="noopener" aria-label="View Pressroom Catalogue PDF (opens in a new tab)">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5z M14 3v5h5 M8 12h8m-8 4h8"/></svg>
+            View Pressroom Catalogue (PDF)
+          </a>
+        </div>
+      </div>
+      <div class="technical-strip" id="pressroom-systems">
+        <ul class="wrap technical-strip-items" aria-label="Pressroom systems">
+          <li><a href="products/underpacking-solutions.html">M-Pack Underpacking Paper</a></li>
+          <li><a href="products/press-room-chemicals.html">Pressroom Chemistry</a></li>
+          <li><a href="products/offset-printing-rubber-blankets.html">Sheet-fed &amp; Web Offset</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="products wrap section" id="products" aria-labelledby="products-title">
+      <h2 class="section-title numbered-title" id="products-title"><span class="section-number">01</span> <span class="section-slash">/</span> SYSTEM CONSUMABLES</h2>
+      <p class="section-intro">Complete pressroom portfolio for sheet-fed, web offset, and packaging lithography.</p>
+      <div data-catalogue="home">
+        <p class="catalogue-status" role="status">Loading catalogueâ€¦</p>
+        <noscript><p>Enable JavaScript to view the portfolio.</p></noscript>
+      </div>
+    </section>
+
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="about-copy">
+          <p class="eyebrow">Our Expertise</p>
+          <h2 class="section-title numbered-title" id="about-title"><span class="section-number">02</span> <span class="section-slash">/</span> About Moneda</h2>
+          <p>Based in Munich, Moneda Technologies supplies blankets, calibrated underpacking and pressroom chemistry for commercial offset printing. We work with printers and manufacturing partners to help select consumables for their presses, inks and applications.</p>
+          <a class="text-link" href="about.html">About Moneda <span aria-hidden="true">→</span></a>
+        </div>
+        <img src="assets/about.webp" width="960" height="560" loading="lazy" alt="Technician inspecting a print sheet beside an offset press">
+      </div>
+    </section>
+
+    <section class="technical wrap section" id="technical" aria-labelledby="technical-title">
+      <h2 class="section-title numbered-title" id="technical-title"><span class="section-number">03</span> <span class="section-slash">/</span> Technical Centre</h2>
+      <p class="section-intro">Product literature and technical data for your pressroom.</p>
+      <ul class="downloads">
+        <li id="blanket-docs" data-catalogue-document="magnum-sf"><p>Loading product documentationâ€¦</p>
+        </li>
+        <li id="underpacking-docs" data-catalogue-document="m-pack-paper"><p>Loading product documentationâ€¦</p>
+        </li>
+        <li id="wash-docs" data-catalogue-document="wash-fc"><p>Loading product documentationâ€¦</p>
+          <p data-document-resources><a class="inline-link" href="products/press-room-chemicals.html">Fountain solution documents</a> · <a class="inline-link" href="products/press-room-chemicals.html">Plate care documents</a></p>
+        </li>
+        <li>
+          <div><h3>Pressroom Catalogue</h3><p>Overview of the offset consumables range</p></div>
+          <div class="document-actions">
+            <a class="button" href="downloads/moneda-pressroom-catalogue.pdf" target="_blank" rel="noopener" aria-label="View Pressroom Catalogue PDF (opens in a new tab)">View PDF</a>
+            <a class="button" href="downloads/moneda-pressroom-catalogue.pdf" download aria-label="Download Pressroom Catalogue PDF">Download PDF</a>
+          </div>
+        </li>
+      </ul>
+      <div class="technical-enquiries">
+        <a class="text-link" href="mailto:business@monedatechnologies.com?subject=Technical%20pressroom%20enquiry">Technical support &amp; product testing <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="mailto:business@monedatechnologies.com?subject=TDS%20%2F%20sample%20request">Request TDS / Sample <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="mailto:business@monedatechnologies.com?subject=Pressroom%20consultation">Pressroom Consultation <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="wrap section editorial-copy" id="contact" aria-labelledby="contact-title">
+      <h2 class="section-title numbered-title" id="contact-title"><span class="section-number">04</span> <span class="section-slash">/</span> Contact</h2>
+      <p class="section-intro">Contact our Munich team for product enquiries and technical support.</p>
+      <a class="text-link" href="contact.html#enquiry">Open the enquiry form <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer class="footer" id="company">
+    <div class="wrap footer-main">
+      <div>
+        <a class="footer-wordmark" href="#home" aria-label="Moneda Technologies home">
+          <img src="assets/Moneda%20Logo.png" width="380" height="86" alt="Moneda Technologies">
+        </a>
+        <p>Industrial Offset Printing Consumables</p>
+      </div>
+      <nav aria-label="Company navigation">
+        <a href="about.html">About Us</a>
+        <a href="products/index.html">Products</a>
+        <a href="#technical">Technical Centre</a>
+        <a href="contact.html#enquiry">Contact form</a>
+
+      </nav>
+      <div>
+        <p class="footer-label"><strong>Contact</strong></p>
+        <address>
+          Moneda Technologies UG<br>
+          Schraudolphstr. 13 b, 80799 Munich, Germany<br>
+          <a href="mailto:business@monedatechnologies.com">business@monedatechnologies.com</a><br>
+          <a href="tel:+4915121230841">+49 (0) 151 212 308 41</a>
+        </address>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/moneda-technologies-ug/" target="_blank" rel="noopener" aria-label="Moneda Technologies on LinkedIn (opens in a new tab)">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2 6v9h3V9zm1.5-4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM11 9v9h3v-5c0-2 2-2 2 0v5h3v-5c0-4-4-5-5-3V9z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <div class="footer-legal" aria-label="Legal information">
+                <a href="data-privacy/">Data Privacy</a>
+                <span aria-hidden="true">|</span>
+                <a href="cookie-policy/">Cookie Policy</a>
+                <span aria-hidden="true">|</span>
+                <a href="legal-notice/">Legal Notice</a>
+              </div>
+      <p>© Moneda Technologies UG</p>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

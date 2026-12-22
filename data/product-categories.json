@@ -1,0 +1,119 @@
+﻿{
+    "categories":  [
+                       {
+                           "id":  "offset-printing-rubber-blankets",
+                           "name":  "Offset Printing Rubber Blankets",
+                           "slug":  "offset-printing-rubber-blankets",
+                           "page":  "products/offset-printing-rubber-blankets.html",
+                           "shortDescription":  "Rubber blankets for commercial sheet-fed, packaging and web offset printing.",
+                           "description":  "Explore rubber blankets for commercial sheet-fed, packaging, newspaper and web offset applications.",
+                           "image":  "assets/blankets.webp",
+                           "imageAlt":  "Rolled blue offset printing blanket",
+                           "sortOrder":  1,
+                           "active":  true,
+                           "featuredDocumentIds":  [
+                                                       "magnum-sf"
+                                                   ],
+                           "printingSegments":  [
+                                                    {
+                                                        "id":  "sheetfed",
+                                                        "name":  "Sheet-Fed Blankets",
+                                                        "slug":  "sheet-fed",
+                                                        "printingSegment":  "sheetfed",
+                                                        "description":  "Blankets for commercial sheet-fed and packaging presses. MAGNUM SF is designed for packaging print."
+                                                    },
+                                                    {
+                                                        "id":  "newspaper-web",
+                                                        "name":  "Newspaper \u0026 Web Blankets",
+                                                        "slug":  "newspaper-web",
+                                                        "printingSegment":  "webfed",
+                                                        "description":  "Blankets for cold-set newspaper and heat-set web offset applications."
+                                                    },
+                                                    {
+                                                        "id":  "business-forms",
+                                                        "name":  "Business Forms",
+                                                        "slug":  "business-forms",
+                                                        "printingSegment":  null,
+                                                        "description":  "Self-adhesive blankets for business forms and specialist offset applications.",
+                                                        "showInPortfolio":  false
+                                                    }
+                                                ],
+                           "rangeId":  "rubber-blankets-range",
+                           "productGroups":  [
+                                                 {
+                                                     "id":  "coating-plates",
+                                                     "name":  "Coating Plate Solutions",
+                                                     "slug":  "coating-plates",
+                                                     "page":  "products/coating-plates.html",
+                                                     "shortDescription":  "Coating plates for applying finishes in offset printing.",
+                                                     "description":  "Coating plates for applying finishes in offset printing.",
+                                                     "image":  "assets/coating-plates-photo.webp",
+                                                     "imageAlt":  "Stack of coating plates showing their backing layers",
+                                                     "sortOrder":  2,
+                                                     "active":  true,
+                                                     "bannerImage":  "assets/coating-plates-banner.webp",
+                                                     "rangeLinks":  [
+                                                                        {
+                                                                            "name":  "View coating plate products and technical data",
+                                                                            "href":  "products/coating-plates.html"
+                                                                        }
+                                                                    ]
+                                                 }
+                                             ],
+                           "bannerImage":  "assets/blankets-banner.webp"
+                       },
+                       {
+                           "id":  "press-room-chemicals",
+                           "name":  "Press Room Chemicals",
+                           "slug":  "press-room-chemicals",
+                           "page":  "products/press-room-chemicals.html",
+                           "shortDescription":  "Pressroom chemistry for consistent print quality and routine press care.",
+                           "description":  "Pressroom chemistry for consistent print quality and routine press care.",
+                           "image":  "assets/pressroom-chemistry.webp",
+                           "imageAlt":  "Pressroom solution containers and glassware on a laboratory worktop",
+                           "sortOrder":  2,
+                           "active":  true,
+                           "technicalAnchor":  "wash-docs",
+                           "rangeId":  "chemicals-range",
+                           "bannerImage":  "assets/pressroom-chemistry-banner.webp",
+                           "rangeLinks":  [
+                                              {
+                                                  "name":  "Washing Solutions",
+                                                  "href":  "products/press-room-chemicals.html"
+                                              },
+                                              {
+                                                  "name":  "Fountain Solutions",
+                                                  "href":  "products/press-room-chemicals.html"
+                                              },
+                                              {
+                                                  "name":  "Plate Care Products",
+                                                  "href":  "products/press-room-chemicals.html"
+                                              },
+                                              {
+                                                  "name":  "Maintenance Solutions",
+                                                  "href":  "products/press-room-chemicals.html"
+                                              }
+                                          ]
+                       },
+                       {
+                           "id":  "underpacking-solutions",
+                           "name":  "Underpacking Solutions",
+                           "slug":  "underpacking-solutions",
+                           "page":  "products/underpacking-solutions.html",
+                           "shortDescription":  "Calibrated paper sheets for consistent cylinder packing.",
+                           "description":  "Calibrated paper sheets for consistent cylinder packing beneath offset printing blankets.",
+                           "image":  "assets/m-pack-banner.webp",
+                           "imageAlt":  "Stack of calibrated underpacking paper sheets",
+                           "sortOrder":  3,
+                           "active":  true,
+                           "rangeId":  "underpacking-range",
+                           "bannerImage":  "assets/m-pack-banner.webp",
+                           "rangeLinks":  [
+                                              {
+                                                  "name":  "M-Pack Underpacking Solutions",
+                                                  "href":  "products/m-pack.html"
+                                              }
+                                          ]
+                       }
+                   ]
+}
