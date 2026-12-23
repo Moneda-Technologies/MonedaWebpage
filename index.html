@@ -1,170 +1,914 @@
-﻿<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Moneda Technologies supplies offset printing blankets, calibrated underpacking, fountain solutions and pressroom chemistry.">
-  <title>Moneda Technologies | Offset Printing Consumables</title>
-  <link rel="icon" href="assets/moneda-icon.png" type="image/png">
-  <link rel="preload" href="assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="site.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moneda Technologies | M-Tech — Know Your Alternatives</title>
+    <meta name="description" content="Explore Moneda Technologies' offset printing products, selection guide, and technical services.">
+    <link rel="icon" href="assets/moneda-icon.png" type="image/png">
+    <link rel="stylesheet" href="assets/prototype.css">
+    <style>
+        /* Smooth view transitions */
+        .view-section {
+            display: none;
+            animation: fadeIn 0.28s ease-out forwards;
+        }
+        .view-section.active {
+            display: block;
+        }
+        .hero-photograph, .hero-shade {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .hero-photograph { object-fit: cover; object-position: center 58%; }
+        .hero-shade { background: linear-gradient(90deg, #111f, #111e 37%, #1117 100%); }
+        .about-intro { display: grid; gap: 2rem; align-items: center; }
+        .about-intro img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 1rem; }
+        @media (min-width: 768px) {
+            .about-intro { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+        }
+        [id^="sub-"], [id$="-service"] { scroll-margin-top: 6rem; }
+        @media (prefers-reduced-motion: reduce) {
+            .view-section { animation: none; }
+            html { scroll-behavior: auto; }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="wordmark" href="#home" aria-label="Moneda Technologies home">
-        <img src="assets/Moneda%20Logo.png" width="380" height="86" alt="Moneda Technologies">
-      </a>
-      <button class="menu-toggle" type="button" aria-label="Menu" aria-controls="header-content" aria-expanded="false" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-      <div class="header-content" id="header-content">
-        <nav class="main-nav" aria-label="Main navigation">
-          <a href="#home" aria-current="page">Home</a>
-          <a href="about.html">About Us</a>
-          <div class="products-nav">
-            <a href="products/index.html">Our Products</a>
-            <button class="products-toggle nav-disclosure" type="button" aria-label="Product categories" aria-expanded="false" aria-controls="products-menu" hidden></button>
-            <ul class="products-menu" id="products-menu" hidden></ul>
-          </div>
-          <a href="contact.html">Contact</a>
-        </nav>
-        <form class="site-search" role="search" action="products/index.html" hidden>
-          <label class="sr-only" for="search-query">Search the website</label>
-          <svg class="icon search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
-          <input id="search-query" type="search" placeholder="Search" autocomplete="off" aria-controls="search-panel">
-          <div class="search-panel" id="search-panel" hidden>
-            <p class="search-status" role="status"></p>
-            <ul class="search-results"></ul>
-          </div>
-        </form>
-      </div>
-    </div>
-  </header>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased flex flex-col min-h-screen">
 
-  <main id="main">
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="wrap page-banner home-banner">
-        <img class="page-banner-image" src="assets/hero.webp" width="1800" height="720" alt="" fetchpriority="high">
-        <div class="page-banner-copy">
-          <p class="eyebrow">European Pressroom Standards</p>
-          <h1 id="hero-title">Precision in Every Impression<span>.</span></h1>
-          <p>Offset printing blankets, calibrated underpacking and pressroom chemistry for precise ink transfer and consistent print quality.</p>
-          <div class="hero-actions">
-            <a class="button button-red" href="products/index.html">Explore Products <span aria-hidden="true">→</span></a>
-            <a class="button" href="#technical">Technical Centre</a>
-          </div>
-          <a class="catalogue-link" href="downloads/moneda-pressroom-catalogue.pdf" target="_blank" rel="noopener" aria-label="View Pressroom Catalogue PDF (opens in a new tab)">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5z M14 3v5h5 M8 12h8m-8 4h8"/></svg>
-            View Pressroom Catalogue (PDF)
-          </a>
+    <header class="site-bar sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <button type="button" onclick="navigate('home')" class="brand-slot flex items-center gap-3 text-left" aria-label="Moneda Technologies home">
+                    <img class="brand-wordmark" src="assets/Moneda%20Logo.png" width="1920" height="433" alt="Moneda Technologies">
+                </button>
+
+                <!-- Desktop Navigation -->
+                <nav class="site-nav hidden lg:flex items-center gap-1">
+                    <a href="index.html" data-nav="home" aria-current="page" class="home-nav nav-link px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-mtech-blue rounded-lg hover:bg-slate-50 transition-colors">Home</a>
+                    <!-- Products Mega-Menu Trigger -->
+                    <div class="relative nav-dropdown">
+                        <div class="nav-link inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-mtech-blue rounded-lg hover:bg-slate-50 transition-colors">
+                            <a href="index.html#products/blankets" data-nav="products" onclick="event.preventDefault(); navigate('products', 'blankets')">Products</a>
+                            <button type="button" class="nav-disclosure" aria-label="Products menu" aria-expanded="false" aria-controls="products-dropdown">
+                                <svg aria-hidden="true" class="w-4 h-4 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                        </div>
+                        <!-- Mega-Menu Dropdown -->
+                        <div id="products-dropdown" class="nav-popup absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[780px] z-50" hidden>
+                            <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 grid grid-cols-3 gap-6">
+                                <!-- Col 1: Printing Blankets -->
+                                <div class="col-span-1 border-r border-slate-100 pr-4">
+                                    <button onclick="navigate('products', 'blankets')" class="text-xs font-bold uppercase tracking-wider text-mtech-teal hover:underline mb-3 block text-left">Printing Blankets →</button>
+                                    <ul class="space-y-2 text-sm">
+                                        <li><button onclick="navigate('products', 'blankets', 'conv')" class="text-slate-600 hover:text-navy-900 font-medium block text-left">Sheet-Fed Conventional</button></li>
+                                        <li><button onclick="navigate('products', 'blankets', 'uv')" class="text-slate-600 hover:text-navy-900 font-medium block text-left">Sheet-Fed UV &amp; Combi</button></li>
+                                        <li><button onclick="navigate('products', 'blankets', 'web')" class="text-slate-600 hover:text-navy-900 font-medium block text-left">Web &amp; Newspaper</button></li>
+                                        <li><button onclick="navigate('products', 'blankets', 'coating')" class="text-slate-600 hover:text-navy-900 font-medium block text-left">Coating Plate Solutions</button></li>
+                                        <li><button onclick="navigate('products', 'blankets', 'forms')" class="text-slate-600 hover:text-navy-900 font-medium block text-left">Business Forms</button></li>
+                                    </ul>
+                                </div>
+                                <!-- Col 2: Hardware & Underpacking -->
+                                <div class="col-span-1 border-r border-slate-100 pr-4 space-y-5">
+                                    <div>
+                                        <button onclick="navigate('products', 'mpack')" class="text-xs font-bold uppercase tracking-wider text-mtech-teal hover:underline mb-2 block text-left">M-Pack Underpacking →</button>
+                                        <p class="text-xs text-slate-500 leading-relaxed">ISO-calibrated, color-coded sheets from 50 to 500 micron.</p>
+                                    </div>
+                                    <div>
+                                        <button onclick="navigate('products', 'barring')" class="text-xs font-bold uppercase tracking-wider text-mtech-teal hover:underline mb-2 block text-left">Blanket Barring →</button>
+                                        <ul class="space-y-1.5 text-sm">
+                                            <li><button onclick="navigate('products', 'barring')" class="text-slate-600 hover:text-navy-900 block text-left">Aluminium Bar</button></li>
+                                            <li><button onclick="navigate('products', 'barring')" class="text-slate-600 hover:text-navy-900 block text-left">Heavy-Duty Aluminium</button></li>
+                                            <li><button onclick="navigate('products', 'barring')" class="text-slate-600 hover:text-navy-900 block text-left">Steel Bar</button></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <!-- Col 3: Chemicals & Guide Promo -->
+                                <div class="col-span-1 flex flex-col justify-between">
+                                    <div>
+                                        <button onclick="navigate('products', 'chemicals')" class="text-xs font-bold uppercase tracking-wider text-mtech-teal hover:underline mb-2 block text-left">Pressroom Chemicals →</button>
+                                        <ul class="space-y-1.5 text-sm text-slate-600">
+                                            <li><button onclick="navigate('products', 'chemicals')" class="hover:text-navy-900 block text-left">Washing Solutions</button></li>
+                                            <li><button onclick="navigate('products', 'chemicals')" class="hover:text-navy-900 block text-left">Fountain Solutions</button></li>
+                                            <li><button onclick="navigate('products', 'chemicals')" class="hover:text-navy-900 block text-left">Press Maintenance</button></li>
+                                            <li><button onclick="navigate('products', 'chemicals')" class="hover:text-navy-900 block text-left">Plate Care Products</button></li>
+                                        </ul>
+                                    </div>
+                                    <button onclick="navigate('selection-guide')" class="mt-4 bg-navy-900 text-white p-3.5 rounded-xl text-left hover:bg-navy-800 transition-colors">
+                                        <span class="block text-xs font-bold text-mtech-teal uppercase">Interactive Tool</span>
+                                        <span class="block text-sm font-semibold mt-0.5">Blanket Selection Guide →</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="navigate('selection-guide')" class="nav-link px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-mtech-blue rounded-lg hover:bg-slate-50 transition-colors" data-nav="selection-guide">
+                        Selection Guide
+                    </button>
+
+                    <!-- Services Dropdown -->
+                    <div class="relative nav-dropdown">
+                        <div class="nav-link inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-mtech-blue rounded-lg hover:bg-slate-50 transition-colors">
+                            <a href="index.html#services" data-nav="services" onclick="event.preventDefault(); navigate('services')">Services</a>
+                            <button type="button" class="nav-disclosure" aria-label="Services menu" aria-expanded="false" aria-controls="services-dropdown">
+                                <svg aria-hidden="true" class="w-4 h-4 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                        </div>
+                        <div id="services-dropdown" class="nav-popup absolute left-0 top-full pt-2 w-64 z-50" hidden>
+                            <div class="bg-white rounded-xl shadow-xl border border-slate-200 p-2 space-y-1">
+                                <button onclick="navigate('services', null, 'barring-service')" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-50 text-sm font-medium text-slate-700 hover:text-navy-900">Barring &amp; Micro Riveting</button>
+                                <button onclick="navigate('services', null, 'support-service')" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-50 text-sm font-medium text-slate-700 hover:text-navy-900">After-Sales Support</button>
+                                <button onclick="navigate('services', null, 'industries-service')" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-50 text-sm font-medium text-slate-700 hover:text-navy-900">Industries Served</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="navigate('about')" class="nav-link px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-mtech-blue rounded-lg hover:bg-slate-50 transition-colors" data-nav="about">
+                        About
+                    </button>
+                </nav>
+
+                <!-- Desktop CTA & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <button onclick="navigate('contact')" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-mtech-teal hover:bg-mtech-tealDark rounded-lg shadow-sm hover:shadow transition-all">
+                        Request a Quote
+                    </button>
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none" aria-label="Toggle menu" aria-controls="mobile-menu" aria-expanded="false">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+            </div>
         </div>
-      </div>
-      <div class="technical-strip" id="pressroom-systems">
-        <ul class="wrap technical-strip-items" aria-label="Pressroom systems">
-          <li><a href="products/underpacking-solutions.html">M-Pack Underpacking Paper</a></li>
-          <li><a href="products/press-room-chemicals.html">Pressroom Chemistry</a></li>
-          <li><a href="products/offset-printing-rubber-blankets.html">Sheet-fed &amp; Web Offset</a></li>
-        </ul>
-      </div>
-    </section>
 
-    <section class="products wrap section" id="products" aria-labelledby="products-title">
-      <h2 class="section-title numbered-title" id="products-title"><span class="section-number">01</span> <span class="section-slash">/</span> SYSTEM CONSUMABLES</h2>
-      <p class="section-intro">Complete pressroom portfolio for sheet-fed, web offset, and packaging lithography.</p>
-      <div data-catalogue="home">
-        <p class="catalogue-status" role="status">Loading catalogueâ€¦</p>
-        <noscript><p>Enable JavaScript to view the portfolio.</p></noscript>
-      </div>
-    </section>
-
-    <section class="about section" id="about" aria-labelledby="about-title">
-      <div class="wrap about-grid">
-        <div class="about-copy">
-          <p class="eyebrow">Our Expertise</p>
-          <h2 class="section-title numbered-title" id="about-title"><span class="section-number">02</span> <span class="section-slash">/</span> About Moneda</h2>
-          <p>Based in Munich, Moneda Technologies supplies blankets, calibrated underpacking and pressroom chemistry for commercial offset printing. We work with printers and manufacturing partners to help select consumables for their presses, inks and applications.</p>
-          <a class="text-link" href="about.html">About Moneda <span aria-hidden="true">→</span></a>
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="index.html" data-nav="home" aria-current="page" class="home-nav block w-full text-left px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Home</a>
+            <details class="mobile-disclosure">
+                <summary>Products</summary>
+                <button onclick="navigate('products', 'blankets')" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Printing Blankets</button>
+                <button onclick="navigate('products', 'mpack')" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">M-Pack Underpacking Sheets</button>
+                <button onclick="navigate('products', 'barring')" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Blanket Barring Solutions</button>
+                <button onclick="navigate('products', 'chemicals')" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Pressroom Chemicals</button>
+                <button onclick="navigate('products', 'blankets', 'coating')" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Coating Plate Solutions</button>
+            </details>
+            <div class="border-t border-slate-100 pt-2 space-y-1">
+                <button onclick="navigate('selection-guide')" data-mobile-nav="selection-guide" class="block w-full text-left px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Selection Guide</button>
+                <details class="mobile-disclosure">
+                    <summary>Services</summary>
+                    <button onclick="navigate('services', null, 'barring-service')">Barring &amp; Micro Riveting</button>
+                    <button onclick="navigate('services', null, 'support-service')">After-Sales Support</button>
+                    <button onclick="navigate('services', null, 'industries-service')">Industries Served</button>
+                </details>
+                <button onclick="navigate('about')" data-mobile-nav="about" class="block w-full text-left px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">About Us</button>
+            </div>
+            <div class="pt-3">
+                <button onclick="navigate('contact')" data-mobile-nav="contact" class="w-full py-3 text-center font-semibold text-white bg-mtech-teal hover:bg-mtech-tealDark rounded-lg shadow-sm" aria-current="page">Request a Quote</button>
+            </div>
         </div>
-        <img src="assets/about.webp" width="960" height="560" loading="lazy" alt="Technician inspecting a print sheet beside an offset press">
-      </div>
-    </section>
+    </header>
 
-    <section class="technical wrap section" id="technical" aria-labelledby="technical-title">
-      <h2 class="section-title numbered-title" id="technical-title"><span class="section-number">03</span> <span class="section-slash">/</span> Technical Centre</h2>
-      <p class="section-intro">Product literature and technical data for your pressroom.</p>
-      <ul class="downloads">
-        <li id="blanket-docs" data-catalogue-document="magnum-sf"><p>Loading product documentationâ€¦</p>
-        </li>
-        <li id="underpacking-docs" data-catalogue-document="m-pack-paper"><p>Loading product documentationâ€¦</p>
-        </li>
-        <li id="wash-docs" data-catalogue-document="wash-fc"><p>Loading product documentationâ€¦</p>
-          <p data-document-resources><a class="inline-link" href="products/press-room-chemicals.html">Fountain solution documents</a> · <a class="inline-link" href="products/press-room-chemicals.html">Plate care documents</a></p>
-        </li>
-        <li>
-          <div><h3>Pressroom Catalogue</h3><p>Overview of the offset consumables range</p></div>
-          <div class="document-actions">
-            <a class="button" href="downloads/moneda-pressroom-catalogue.pdf" target="_blank" rel="noopener" aria-label="View Pressroom Catalogue PDF (opens in a new tab)">View PDF</a>
-            <a class="button" href="downloads/moneda-pressroom-catalogue.pdf" download aria-label="Download Pressroom Catalogue PDF">Download PDF</a>
-          </div>
-        </li>
-      </ul>
-      <div class="technical-enquiries">
-        <a class="text-link" href="mailto:business@monedatechnologies.com?subject=Technical%20pressroom%20enquiry">Technical support &amp; product testing <span aria-hidden="true">→</span></a>
-        <a class="text-link" href="mailto:business@monedatechnologies.com?subject=TDS%20%2F%20sample%20request">Request TDS / Sample <span aria-hidden="true">→</span></a>
-        <a class="text-link" href="mailto:business@monedatechnologies.com?subject=Pressroom%20consultation">Pressroom Consultation <span aria-hidden="true">→</span></a>
-      </div>
-    </section>
+    <!-- Main Content Area -->
+    <main class="flex-grow">
 
-    <section class="wrap section editorial-copy" id="contact" aria-labelledby="contact-title">
-      <h2 class="section-title numbered-title" id="contact-title"><span class="section-number">04</span> <span class="section-slash">/</span> Contact</h2>
-      <p class="section-intro">Contact our Munich team for product enquiries and technical support.</p>
-      <a class="text-link" href="contact.html#enquiry">Open the enquiry form <span aria-hidden="true">→</span></a>
-    </section>
-  </main>
+        <!-- ========================================================= -->
+        <!-- 1. HOME VIEW                                              -->
+        <!-- ========================================================= -->
+        <section id="view-home" class="view-section active">
+            <!-- Hero Section -->
+            <div class="relative bg-navy-900 text-white overflow-hidden">
+                <img class="hero-photograph" src="assets/hero.webp" alt="" fetchpriority="high">
+                <div class="hero-shade" aria-hidden="true"></div>
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+                    <div class="max-w-3xl">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full hero-label border text-xs font-bold uppercase tracking-widest mb-6">
+                            <span class="w-2 h-2 rounded-full brand-dot"></span>
+                            Est. 2013 • Munich • Mumbai • Singapore
+                        </span>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+                            KNOW YOUR <span class="text-brand-gold">ALTERNATIVES</span>
+                        </h1>
+                        <p class="mt-6 text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl">
+                            Global solutions provider delivering high-performance printing blankets, pressroom chemicals, and precision engineering for Graphic Arts, Security Document Printing, and Coin Minting.
+                        </p>
+                        <div class="mt-10 flex flex-wrap gap-4">
+                            <button onclick="navigate('products', 'blankets')" class="px-7 py-3.5 rounded-xl bg-mtech-teal hover:bg-mtech-tealDark text-white font-semibold shadow-lg shadow-mtech-teal/20 transition-all">
+                                Explore Products
+                            </button>
+                            <a href="downloads/moneda-pressroom-catalogue.pdf" target="_blank" rel="noopener" class="px-7 py-3.5 rounded-xl hero-download border font-semibold transition-all">
+                                Download Catalogue <span aria-hidden="true">&darr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-  <footer class="footer" id="company">
-    <div class="wrap footer-main">
-      <div>
-        <a class="footer-wordmark" href="#home" aria-label="Moneda Technologies home">
-          <img src="assets/Moneda%20Logo.png" width="380" height="86" alt="Moneda Technologies">
-        </a>
-        <p>Industrial Offset Printing Consumables</p>
-      </div>
-      <nav aria-label="Company navigation">
-        <a href="about.html">About Us</a>
-        <a href="products/index.html">Products</a>
-        <a href="#technical">Technical Centre</a>
-        <a href="contact.html#enquiry">Contact form</a>
+            <section class="home-range" aria-labelledby="range-title">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-mtech-teal">Product Portfolio</p>
+                            <h2 id="range-title" class="text-3xl font-extrabold text-navy-900 mt-1">A Product for Every Need</h2>
+                        </div>
+                        <a href="#products/blankets" class="text-sm font-semibold text-mtech-blue hover:underline">View full catalog <span aria-hidden="true">&rarr;</span></a>
+                    </div>
 
-      </nav>
-      <div>
-        <p class="footer-label"><strong>Contact</strong></p>
-        <address>
-          Moneda Technologies UG<br>
-          Schraudolphstr. 13 b, 80799 Munich, Germany<br>
-          <a href="mailto:business@monedatechnologies.com">business@monedatechnologies.com</a><br>
-          <a href="tel:+4915121230841">+49 (0) 151 212 308 41</a>
-        </address>
-        <div class="footer-social">
-          <a href="https://www.linkedin.com/company/moneda-technologies-ug/" target="_blank" rel="noopener" aria-label="Moneda Technologies on LinkedIn (opens in a new tab)">
-            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2 6v9h3V9zm1.5-4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM11 9v9h3v-5c0-2 2-2 2 0v5h3v-5c0-4-4-5-5-3V9z"/></svg>
-            LinkedIn
-          </a>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Card 1 -->
+                        <a href="#products/blankets" class="portfolio-card group text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-mtech-teal shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 rounded-xl bg-sky-50 text-mtech-blue flex items-center justify-center mb-5 transition-colors">
+                                    <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                                </div>
+                                <h3 class="text-lg font-bold text-navy-900 group-hover:text-mtech-teal transition-colors">Printing Blankets</h3>
+                                <p class="mt-2 text-sm text-slate-600 leading-relaxed">Sheet-fed conventional, UV &amp; combi, web, and business forms.</p>
+                            </div>
+                            <span class="mt-5 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-mtech-teal">EXPLORE RANGE <span aria-hidden="true">&rarr;</span></span>
+                        </a>
+
+                        <!-- Card 2 -->
+                        <a href="#products/mpack" class="portfolio-card group text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-mtech-teal shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 rounded-xl bg-teal-50 text-mtech-teal flex items-center justify-center mb-5 transition-colors">
+                                    <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+                                </div>
+                                <h3 class="text-lg font-bold text-navy-900 group-hover:text-mtech-teal transition-colors">M-Pack Underpacking</h3>
+                                <p class="mt-2 text-sm text-slate-600 leading-relaxed">ISO-calibrated, color-coded sheets (50–500 micron) with swelling protection.</p>
+                            </div>
+                            <span class="mt-5 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-mtech-teal">VIEW SPECS <span aria-hidden="true">&rarr;</span></span>
+                        </a>
+
+                        <!-- Card 3 -->
+                        <a href="#products/barring" class="portfolio-card group text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-mtech-teal shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 rounded-xl bg-slate-100 text-navy-800 flex items-center justify-center mb-5 transition-colors">
+                                    <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                </div>
+                                <h3 class="text-lg font-bold text-navy-900 group-hover:text-mtech-teal transition-colors">Blanket Barring</h3>
+                                <p class="mt-2 text-sm text-slate-600 leading-relaxed">Precision-engineered aluminium, heavy-duty aluminium, and steel barring.</p>
+                            </div>
+                            <span class="mt-5 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-mtech-teal">SEE OPTIONS <span aria-hidden="true">&rarr;</span></span>
+                        </a>
+
+                        <!-- Card 4 -->
+                        <a href="#products/chemicals" class="portfolio-card group text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-mtech-teal shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 rounded-xl bg-teal-50 text-mtech-blue flex items-center justify-center mb-5 transition-colors">
+                                    <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                                </div>
+                                <h3 class="text-lg font-bold text-navy-900 group-hover:text-mtech-teal transition-colors">Pressroom Chemicals</h3>
+                                <p class="mt-2 text-sm text-slate-600 leading-relaxed">Washing solutions, fountain solutions, press maintenance, and plate care.</p>
+                            </div>
+                            <span class="mt-5 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-mtech-teal">BROWSE CHEMICALS <span aria-hidden="true">&rarr;</span></span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="home-why" aria-labelledby="why-title">
+                <div class="why-layout max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div>
+                        <h2 id="why-title" class="range-heading">Why Moneda?</h2>
+                        <div class="why-features">
+                            <div class="why-feature">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6l8-4z M8 12l3 3 5-6"></path></svg>
+                                <h3>German Engineering Quality</h3>
+                                <p>Printing consumables selected for the press, ink and application.</p>
+                            </div>
+                            <div class="why-feature">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5l3 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"></path></svg>
+                                <h3>Long-Standing Industry Expertise</h3>
+                                <p>Supporting commercial offset printing since 2013.</p>
+                            </div>
+                            <div class="why-feature">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13v-1a9 9 0 0 1 18 0v1 M3 13h4v6H3z M17 13h4v6h-4z M17 19c0 2-2 3-5 3"></path></svg>
+                                <h3>Reliable Technical Support</h3>
+                                <p>Product documentation and guidance for pressroom teams.</p>
+                            </div>
+                            <div class="why-feature">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M3 12h18 M12 3c5 5 5 13 0 18-5-5-5-13 0-18z"></path></svg>
+                                <h3>Global Supply Network</h3>
+                                <p>Munich, Mumbai and Singapore.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="why-photo"><img src="assets/about.webp" alt="Technician checking a print sheet at an offset press" loading="lazy"></div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. PRODUCTS VIEW                                          -->
+        <!-- ========================================================= -->
+        <section id="view-products" class="view-section py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8">
+                    <p class="text-xs font-bold uppercase tracking-widest gold-label">Catalog</p>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-1">M-Tech Products</h1>
+                </div>
+
+                <!-- Category Tabs -->
+                <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-4 mb-10">
+                    <button onclick="switchProductTab('blankets')" data-tab="blankets" aria-pressed="true" class="product-tab px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">Printing Blankets</button>
+                    <button onclick="switchProductTab('mpack')" data-tab="mpack" aria-pressed="false" class="product-tab px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">M-Pack Underpacking</button>
+                    <button onclick="switchProductTab('barring')" data-tab="barring" aria-pressed="false" class="product-tab px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">Blanket Barring</button>
+                    <button onclick="switchProductTab('chemicals')" data-tab="chemicals" aria-pressed="false" class="product-tab px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">Pressroom Chemicals</button>
+                </div>
+
+                <!-- Tab 1: Printing Blankets -->
+                <div id="tab-blankets" class="product-panel space-y-12">
+                    <!-- Sheet-Fed Conventional -->
+                    <div id="sub-conv">
+                        <h2 class="text-xl font-bold text-navy-900 border-l-4 border-mtech-teal pl-3 mb-5">Sheet-Fed Conventional Blankets</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                            <a class="catalogue-card block bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-shadow" href="products/product.html?product=active-sf">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-slate-100 text-slate-700">1.95 mm</span>
+                                <h3 class="text-lg font-bold text-navy-900 mt-3">Active SF</h3>
+                                <p class="text-xs font-medium text-mtech-blue mb-3">Conventional High Performance</p>
+                                <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+                                    <li>Sharp dot transfer &amp; smooth solids</li>
+                                    <li>Excellent paper release</li>
+                                    <li>High resistance to paper dust &amp; edge cuts</li>
+                                </ul>
+                            </a>
+                            <a class="catalogue-card block bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-shadow" href="products/product.html?product=active-prime">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-slate-100 text-slate-700">1.95 mm</span>
+                                <h3 class="text-lg font-bold text-navy-900 mt-3">Active Prime</h3>
+                                <p class="text-xs font-medium text-mtech-blue mb-3">Premium Conventional High Speed</p>
+                                <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+                                    <li>Hybrid ink capable (Conv. / UV)</li>
+                                    <li>Micro-ground surface finish</li>
+                                    <li>Controlled elongation &amp; solvent resistant</li>
+                                </ul>
+                            </a>
+                            <a class="catalogue-card block bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-shadow" href="products/magnum-sf.html">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-slate-100 text-slate-700">1.95 mm</span>
+                                <h3 class="text-lg font-bold text-navy-900 mt-3">Magnum SF</h3>
+                                <p class="text-xs font-medium text-mtech-blue mb-3">High Quality Packaging Blanket</p>
+                                <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+                                    <li>Quick paper / board release</li>
+                                    <li>High resistance to edge cutting</li>
+                                    <li>Excellent ink transfer ability</li>
+                                </ul>
+                            </a>
+                            <a class="catalogue-card block bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-shadow" href="products/product.html?product=sf-db6">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-slate-100 text-slate-700">1.95 mm</span>
+                                <h3 class="text-lg font-bold text-navy-900 mt-3">SF DB6</h3>
+                                <p class="text-xs font-medium text-mtech-blue mb-3">Superior Durability Packaging</p>
+                                <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+                                    <li>High solvent resistance</li>
+                                    <li>Uniform pressure across press formats</li>
+                                    <li>Excellent recovery from board damage</li>
+                                </ul>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Sheet-Fed UV & Combi -->
+                    <div id="sub-uv">
+                        <h2 class="text-xl font-bold text-navy-900 border-l-4 border-mtech-blue pl-3 mb-5">Sheet-Fed UV &amp; Combi Blankets</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                            <a class="catalogue-card block bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-shadow" href="products/product.html?product=active-uv-k">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-sky-50 text-mtech-blue">1.95 mm</span>
+                                <h3 class="text-lg font-bold text-navy-900 mt-3">Active UV K</h3>
+                                <p class="text-xs font-medium text-mtech-teal mb-3">High Performance UV Blanket</p>
+                                <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+                                    <li>EPDM micro-ground surface</li>
+                                    <li>Easy wipe-clean of paper dust</li>
+                                    <li>Quick paper / board release</li>
+                                </ul>
+                            </a>
+                            <a class="catalogue-card block bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-shadow" href="products/product.html?product=magnum-uv">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-sky-50 text-mtech-blue">1.95 mm</span>
+                                <h3 class="text-lg font-bold text-navy-900 mt-3">Magnum UV</h3>
+                                <p class="text-xs font-medium text-mtech-teal mb-3">EPDM Surface Blanket</p>
+                                <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+                                    <li>UV-compatible EPDM top layer</li>
+                                    <li>Smooth printing of solids</li>
+                                    <li>High resistance against edge cutting</li>
+                                </ul>
+                            </a>
+                            <a class="catalogue-card block bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-shadow" href="products/product.html?product=magnum-duo">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-sky-50 text-mtech-blue">1.95 mm</span>
+                                <h3 class="text-lg font-bold text-navy-900 mt-3">Magnum Duo</h3>
+                                <p class="text-xs font-medium text-mtech-teal mb-3">Combi Printing Blanket</p>
+                                <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+                                    <li>Conventional &amp; hybrid ink compatible</li>
+                                    <li>Thicker compressible layer</li>
+                                    <li>Reduced piling and linting</li>
+                                </ul>
+                            </a>
+                            <a class="catalogue-card block bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-shadow" href="products/product.html?product=metal-uv">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-sky-50 text-mtech-blue">1.95 mm</span>
+                                <h3 class="text-lg font-bold text-navy-900 mt-3">Metal UV</h3>
+                                <p class="text-xs font-medium text-mtech-teal mb-3">Metal Printing EPDM Blanket</p>
+                                <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+                                    <li>Consistent gauge thickness</li>
+                                    <li>Highly compressible construction</li>
+                                    <li>Easy and efficient cleaning</li>
+                                </ul>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Web & Newspaper -->
+                    <div id="sub-web">
+                        <h2 class="text-xl font-bold text-navy-900 border-l-4 border-navy-800 pl-3 mb-5">Web &amp; Newspaper Printing Blankets</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <a class="catalogue-card block bg-white rounded-xl border border-slate-200 p-5 shadow-sm" href="products/product.html?product=web-x-press-g3">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-slate-100 text-slate-700">1.70 / 1.95 mm</span>
+                                <h3 class="text-lg font-bold text-navy-900 mt-3">Web X Press G3</h3>
+                                <p class="text-xs font-medium text-mtech-blue mb-3">Cold-Set | Heat-Set Web Blanket</p>
+                                <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+                                    <li>Closed-cell compressible layer with high dimensional stability</li>
+                                    <li>Sharp dot reproduction &amp; resists solvent penetration</li>
+                                </ul>
+                            </a>
+                            <a class="catalogue-card block bg-white rounded-xl border border-slate-200 p-5 shadow-sm" href="products/product.html?product=web-primo-g8">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-slate-100 text-slate-700">1.70 / 1.95 mm</span>
+                                <h3 class="text-lg font-bold text-navy-900 mt-3">Web Primo G8</h3>
+                                <p class="text-xs font-medium text-mtech-blue mb-3">Cold-Set High Speed Web Blanket</p>
+                                <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+                                    <li>Precise dot transfer &amp; smooth solid areas</li>
+                                    <li>High durability against paper dust with low abrasion</li>
+                                </ul>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Coating Plates & Blankets -->
+                    <div id="sub-coating">
+                        <h2 class="text-xl font-bold text-navy-900 border-l-4 border-teal-600 pl-3 mb-5">Coating Plates &amp; Blankets</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                            <a class="catalogue-card block bg-white rounded-xl border border-slate-200 p-5 shadow-sm" href="products/product.html?product=strip-plate-poly">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-teal-50 text-teal-700">1.15 / 1.35 / 1.95 mm</span>
+                                <h3 class="text-lg font-bold text-navy-900 mt-3">Strip Plate Poly</h3>
+                                <p class="text-xs text-slate-500 mb-3">Partial &amp; full spot coating plate</p>
+                                <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
+                                    <li>Hydrophilic thermoplastic stripping layer</li>
+                                    <li>2-ply polyester carrier, highly reusable</li>
+                                </ul>
+                            </a>
+                            <a class="catalogue-card block bg-white rounded-xl border border-slate-200 p-5 shadow-sm" href="products/product.html?product=strip-plate-pl-flx">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-teal-50 text-teal-700">1.15 / 1.35 mm</span>
+                                <h3 class="text-lg font-bold text-navy-900 mt-3">Strip Plate PL FLX</h3>
+                                <p class="text-xs text-slate-500 mb-3">Flexible spot coating plate</p>
+                                <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
+                                    <li>Low ink build-up &amp; quick cleaning</li>
+                                    <li>100% Aqueous / up to 30% UV varnish</li>
+                                </ul>
+                            </a>
+                            <a class="catalogue-card block bg-white rounded-xl border border-slate-200 p-5 shadow-sm" href="products/product.html?product=strip-plate-uv-blk">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-teal-50 text-teal-700">1.15 / 1.35 mm</span>
+                                <h3 class="text-lg font-bold text-navy-900 mt-3">Strip Plate UV BLK</h3>
+                                <p class="text-xs text-slate-500 mb-3">Patented black PVC layer for UV</p>
+                                <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
+                                    <li>100% UV varnish compatible</li>
+                                    <li>Deep relief for sharp spot coating</li>
+                                </ul>
+                            </a>
+                            <a class="catalogue-card block bg-white rounded-xl border border-slate-200 p-5 shadow-sm" href="products/product.html?product=ez-peel">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-teal-50 text-teal-700">1.95 mm</span>
+                                <h3 class="text-lg font-bold text-navy-900 mt-3">EZ Peel</h3>
+                                <p class="text-xs text-slate-500 mb-3">Strippable Coating Blanket</p>
+                                <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
+                                    <li>Hand or plotter cuttable top layer</li>
+                                    <li>80% Aqueous / 20% short-run UV</li>
+                                </ul>
+                            </a>
+                            <a class="catalogue-card block bg-white rounded-xl border border-slate-200 p-5 shadow-sm" href="products/product.html?product=ez-peel-combi">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-teal-50 text-teal-700">1.95 mm</span>
+                                <h3 class="text-lg font-bold text-navy-900 mt-3">EZ Peel Combi</h3>
+                                <p class="text-xs text-slate-500 mb-3">Strippable Combi Blanket</p>
+                                <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
+                                    <li>50% Aqueous / 50% UV varnish</li>
+                                    <li>Quick stripping reduces downtime</li>
+                                </ul>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Business Forms -->
+                    <div id="sub-forms">
+                        <h2 class="text-xl font-bold text-navy-900 border-l-4 border-sky-500 pl-3 mb-5">Business Forms</h2>
+                        <a class="catalogue-card block max-w-md bg-white rounded-xl border border-slate-200 p-5 shadow-sm" href="products/product.html?product=kleber-bf">
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-sky-50 text-sky-700">0.95 / 1.05 / 1.95 mm</span>
+                            <h3 class="text-lg font-bold text-navy-900 mt-3">Kleber BF</h3>
+                            <p class="text-xs font-medium text-mtech-blue mb-3">Self-Adhesive Printing Blanket</p>
+                            <p class="text-xs text-slate-600 leading-relaxed">Engineered specifically for business forms printing presses, offering rapid installation and reliable adhesion.</p>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tab 2: M-Pack Underpacking -->
+                <div id="tab-mpack" class="product-panel hidden space-y-8">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                        <h2 class="text-2xl font-bold text-navy-900">M-Pack ISO-Calibrated Underpacking Sheets</h2>
+                        <p class="mt-2 text-slate-600 max-w-3xl text-sm leading-relaxed">
+                            Designed for even cylinder pressure in offset printing. Available in varied thicknesses and color-coded for quick identification, M-Pack delivers precision and durability with impregnation that protects against swelling.
+                        </p>
+
+                        <a class="mt-3 inline-block text-sm font-semibold text-mtech-blue hover:underline" href="products/m-pack.html">M-Pack Paper product details and technical documents</a>
+                        <!-- Thickness Table -->
+                        <div class="mt-8 overflow-x-auto">
+                            <table class="w-full text-left text-sm border-collapse">
+                                <thead>
+                                    <tr class="bg-navy-900 text-white text-xs uppercase tracking-wider">
+                                        <th class="py-3 px-4 rounded-tl-lg">Micron</th>
+                                        <th class="py-3 px-4">Millimeters (mm)</th>
+                                        <th class="py-3 px-4">Thou</th>
+                                        <th class="py-3 px-4 rounded-tr-lg">Color Code</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-semibold">50 µm</td><td class="py-2.5 px-4">0.050 mm</td><td class="py-2.5 px-4">2 thou</td><td class="py-2.5 px-4"><span class="inline-block w-4 h-4 rounded-full bg-swatch-yellow-400 border border-slate-300"></span></td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-semibold">75 µm</td><td class="py-2.5 px-4">0.075 mm</td><td class="py-2.5 px-4">3 thou</td><td class="py-2.5 px-4"><span class="inline-block w-4 h-4 rounded-full bg-swatch-orange-400 border border-slate-300"></span></td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-semibold">100 µm</td><td class="py-2.5 px-4">0.100 mm</td><td class="py-2.5 px-4">4 thou</td><td class="py-2.5 px-4"><span class="inline-block w-4 h-4 rounded-full bg-swatch-red-500 border border-slate-300"></span></td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-semibold">125 µm</td><td class="py-2.5 px-4">0.125 mm</td><td class="py-2.5 px-4">5 thou</td><td class="py-2.5 px-4"><span class="inline-block w-4 h-4 rounded-full bg-swatch-emerald-500 border border-slate-300"></span></td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-semibold">150 µm</td><td class="py-2.5 px-4">0.150 mm</td><td class="py-2.5 px-4">6 thou</td><td class="py-2.5 px-4"><span class="inline-block w-4 h-4 rounded-full bg-swatch-sky-500 border border-slate-300"></span></td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-semibold">175 µm</td><td class="py-2.5 px-4">0.175 mm</td><td class="py-2.5 px-4">7 thou</td><td class="py-2.5 px-4"><span class="inline-block w-4 h-4 rounded-full bg-swatch-indigo-500 border border-slate-300"></span></td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-semibold">200 µm</td><td class="py-2.5 px-4">0.200 mm</td><td class="py-2.5 px-4">8 thou</td><td class="py-2.5 px-4"><span class="inline-block w-4 h-4 rounded-full bg-swatch-purple-500 border border-slate-300"></span></td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-semibold">250 µm</td><td class="py-2.5 px-4">0.250 mm</td><td class="py-2.5 px-4">10 thou</td><td class="py-2.5 px-4"><span class="inline-block w-4 h-4 rounded-full bg-swatch-pink-500 border border-slate-300"></span></td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-semibold">300 µm</td><td class="py-2.5 px-4">0.300 mm</td><td class="py-2.5 px-4">12 thou</td><td class="py-2.5 px-4"><span class="inline-block w-4 h-4 rounded-full bg-swatch-amber-700 border border-slate-300"></span></td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-semibold">350 µm</td><td class="py-2.5 px-4">0.350 mm</td><td class="py-2.5 px-4">14 thou</td><td class="py-2.5 px-4"><span class="inline-block w-4 h-4 rounded-full bg-swatch-slate-500 border border-slate-300"></span></td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-semibold">400 µm</td><td class="py-2.5 px-4">0.400 mm</td><td class="py-2.5 px-4">16 thou</td><td class="py-2.5 px-4"><span class="inline-block w-4 h-4 rounded-full bg-swatch-teal-600 border border-slate-300"></span></td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-semibold">500 µm</td><td class="py-2.5 px-4">0.500 mm</td><td class="py-2.5 px-4">20 thou</td><td class="py-2.5 px-4"><span class="inline-block w-4 h-4 rounded-full bg-swatch-navy-900 border border-slate-300"></span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Roll Widths -->
+                        <div class="mt-8 pt-6 border-t border-slate-200">
+                            <h3 class="text-sm font-bold uppercase tracking-wider text-navy-900 mb-4">Available Roll Widths</h3>
+                            <div class="flex flex-wrap gap-3">
+                                <span class="px-3.5 py-2 rounded-lg bg-slate-100 text-xs font-semibold text-slate-800">765 mm (30")</span>
+                                <span class="px-3.5 py-2 rounded-lg bg-slate-100 text-xs font-semibold text-slate-800">795 mm (32")</span>
+                                <span class="px-3.5 py-2 rounded-lg bg-slate-100 text-xs font-semibold text-slate-800">880 mm (35")</span>
+                                <span class="px-3.5 py-2 rounded-lg bg-slate-100 text-xs font-semibold text-slate-800">1150 mm (46")</span>
+                                <span class="px-3.5 py-2 rounded-lg bg-slate-100 text-xs font-semibold text-slate-800">1240 mm (48")</span>
+                                <span class="px-3.5 py-2 rounded-lg bg-slate-100 text-xs font-semibold text-slate-800">1320 mm (52")</span>
+                                <span class="px-3.5 py-2 rounded-lg bg-slate-100 text-xs font-semibold text-slate-800">1540 mm (60")</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Blanket Barring -->
+                <div id="tab-barring" class="product-panel hidden">
+                    <h2 class="range-heading mb-5">Blanket Barring</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <a class="catalogue-card block bg-white rounded-2xl border border-slate-200 p-7 shadow-sm" href="products/product.html?product=aluminium-bar">
+                            <div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center font-extrabold text-sm mb-5">AL</div>
+                            <h3 class="text-xl font-bold text-navy-900">Aluminium Bar</h3>
+                            <p class="mt-3 text-sm text-slate-600 leading-relaxed">A lightweight and practical barring solution designed for reliable blanket mounting. Aluminium construction offers ease of handling and a dependable fit for standard printing applications.</p>
+                        </a>
+                        <a class="catalogue-card block bg-white rounded-2xl border border-mtech-teal shadow-sm p-7" href="products/product.html?product=heavy-duty-aluminium-bar">
+                            <div class="w-12 h-12 rounded-xl bg-teal-50 text-mtech-teal flex items-center justify-center font-extrabold text-sm mb-5">HD-AL</div>
+                            <h3 class="text-xl font-bold text-navy-900">Heavy-Duty Aluminium Bar</h3>
+                            <p class="mt-3 text-sm text-slate-600 leading-relaxed">Designed for applications requiring a more robust barring construction. The heavier aluminium profile provides additional structural rigidity where performance matters most.</p>
+                        </a>
+                        <a class="catalogue-card block bg-white rounded-2xl border border-slate-200 p-7 shadow-sm" href="products/product.html?product=steel-bar">
+                            <div class="w-12 h-12 rounded-xl bg-navy-900 text-white flex items-center justify-center font-extrabold text-sm mb-5">STL</div>
+                            <h3 class="text-xl font-bold text-navy-900">Steel Bar</h3>
+                            <p class="mt-3 text-sm text-slate-600 leading-relaxed">A durable and sturdy barring solution engineered for secure blanket mounting. Steel construction ensures maximum rigidity, strength, and long-lasting dimensional stability.</p>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tab 4: Pressroom Chemicals -->
+                <div id="tab-chemicals" class="product-panel hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                            <h3 class="text-lg font-bold text-navy-900">Washing Solutions</h3>
+                            <p class="text-sm text-slate-600 mt-2">High-performance blanket &amp; roller washes including <a class="catalogue-link" href="products/product.html?product=wash-hsw">Wash HSW</a> and <a class="catalogue-link" href="products/product.html?product=wash-uv-s">Wash UV S</a>, formulated for rapid cleaning and minimal residue.</p>
+                            <a class="catalogue-link mt-3 inline-block text-sm" href="products/wash-fc.html">WASH FC product details and TDS</a>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                            <h3 class="text-lg font-bold text-navy-900">Fountain Solutions</h3>
+                            <p class="text-sm text-slate-600 mt-2">Precision-balanced dampening additives for stable ink-water balance, sharp dot reproduction, and reduced press stops.</p>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                            <h3 class="text-lg font-bold text-navy-900">Press Maintenance</h3>
+                            <p class="text-sm text-slate-600 mt-2">Specialized cleaners and rejuvenators designed to preserve blanket life, prevent glazing, and keep cylinders in peak condition.</p>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                            <h3 class="text-lg font-bold text-navy-900">Plate Care Products</h3>
+                            <p class="text-sm text-slate-600 mt-2">Gentle yet effective plate cleaners and gum solutions that protect imaging layers during runs and storage.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. BLANKET SELECTION GUIDE VIEW                           -->
+        <!-- ========================================================= -->
+        <section id="view-selection-guide" class="view-section py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8">
+                    <p class="text-xs font-bold uppercase tracking-widest text-mtech-teal">Interactive Matrix</p>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-1">Blanket Selection Guide</h1>
+                    <p class="text-slate-600 mt-2 text-sm">Filter by press/ink type or thickness to find the ideal M-Tech blanket for your application.</p>
+                </div>
+
+                <!-- Filters -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm mb-6 flex flex-col md:flex-row gap-4 md:items-center justify-between">
+                    <div class="flex flex-wrap gap-2" id="guide-filters">
+                        <button onclick="filterGuide('all')" data-filter="all" class="guide-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white">All</button>
+                        <button onclick="filterGuide('conv')" data-filter="conv" class="guide-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Conventional</button>
+                        <button onclick="filterGuide('pkg')" data-filter="pkg" class="guide-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Packaging</button>
+                        <button onclick="filterGuide('uv')" data-filter="uv" class="guide-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">UV</button>
+                        <button onclick="filterGuide('combi')" data-filter="combi" class="guide-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Combi</button>
+                        <button onclick="filterGuide('web')" data-filter="web" class="guide-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Web</button>
+                        <button onclick="filterGuide('coat')" data-filter="coat" class="guide-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Coating/Strippable</button>
+                        <button onclick="filterGuide('forms')" data-filter="forms" class="guide-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Business Forms</button>
+                    </div>
+                    <select id="thickness-filter" onchange="renderGuideTable()" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-mtech-teal">
+                        <option value="all">All Thicknesses</option>
+                        <option value="1.95">1.95 mm</option>
+                        <option value="1.70">1.70 mm</option>
+                        <option value="1.35">1.35 mm</option>
+                        <option value="1.15">1.15 mm</option>
+                        <option value="0.95">0.95 / 1.05 mm</option>
+                    </select>
+                </div>
+
+                <!-- Table -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+                    <table class="w-full text-left text-xs min-w-[900px]">
+                        <thead class="bg-navy-900 text-white uppercase tracking-wider">
+                            <tr>
+                                <th class="py-3.5 px-4">Product</th>
+                                <th class="py-3.5 px-3">Thickness (mm)</th>
+                                <th class="py-3.5 px-2 text-center">Conv. Print</th>
+                                <th class="py-3.5 px-2 text-center">Pkg Print</th>
+                                <th class="py-3.5 px-2 text-center">Combi</th>
+                                <th class="py-3.5 px-2 text-center">UV</th>
+                                <th class="py-3.5 px-2 text-center">Web H/C</th>
+                                <th class="py-3.5 px-2 text-center">Aqueous Coat</th>
+                                <th class="py-3.5 px-2 text-center">UV Coat</th>
+                                <th class="py-3.5 px-2 text-center">Forms</th>
+                            </tr>
+                        </thead>
+                        <tbody id="guide-tbody" class="divide-y divide-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. SERVICES & CAPABILITIES VIEW                           -->
+        <!-- ========================================================= -->
+        <section id="view-services" class="view-section py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest gold-label">Capabilities</p>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-1">Services &amp; Industries Served</h1>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+                        <h2 id="barring-service" class="text-xl font-bold text-navy-900">In-House Blanket Barring &amp; Micro Riveting</h2>
+                        <p class="mt-3 text-sm text-slate-600 leading-relaxed">Our precision in-house barring facilities customize blankets to your exact press dimensions using Aluminium, Heavy-Duty Aluminium, and Steel bars. Micro riveting ensures secure mounting and consistent print quality under high-speed runs.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+                        <h2 id="support-service" class="text-xl font-bold text-navy-900">After-Sales Support &amp; Maintenance</h2>
+                        <p class="mt-3 text-sm text-slate-600 leading-relaxed">We partner with your pressroom team beyond delivery, providing ongoing troubleshooting, chemical optimization, and preventive maintenance advice to maximize press uptime and ROI.</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 id="industries-service" class="text-2xl font-bold text-navy-900 mb-6">Industries Served</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-navy-900 text-white p-7 rounded-2xl">
+                            <h3 class="text-lg font-bold text-mtech-teal">Graphic Arts</h3>
+                            <p class="mt-2 text-sm text-slate-300 leading-relaxed">Commercial sheet-fed, web offset, newspaper, and high-volume packaging printing solutions.</p>
+                        </div>
+                        <div class="bg-navy-900 text-white p-7 rounded-2xl">
+                            <h3 class="text-lg font-bold text-sky-400">Security Document Printing</h3>
+                            <p class="mt-2 text-sm text-slate-300 leading-relaxed">Precision-engineered consumables for banknotes, passports, and high-security government printing.</p>
+                        </div>
+                        <div class="bg-navy-900 text-white p-7 rounded-2xl">
+                            <h3 class="text-lg font-bold text-teal-300">Coin Minting</h3>
+                            <p class="mt-2 text-sm text-slate-300 leading-relaxed">Specialized global technology access and industrial solutions tailored for sovereign minting operations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 5. ABOUT US VIEW                                          -->
+        <!-- ========================================================= -->
+        <section id="view-about" class="view-section py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+                <div class="about-intro">
+                    <div class="max-w-3xl">
+                    <p class="text-xs font-bold uppercase tracking-widest gold-label">Our Story</p>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-1">About Moneda Technologies</h1>
+                    <p class="mt-4 text-slate-600 leading-relaxed">Founded in 2013, Moneda Technologies (M-Tech) is a global solutions provider serving the Graphic Arts, Security Document Printing, and Coin Minting industries. With operational bases in <strong>Munich, Germany (HQ)</strong>, <strong>Mumbai, India</strong>, and <strong>Singapore</strong>, we deliver seamless access to cutting-edge printing technology and precision consumables worldwide.</p>
+                    </div>
+                    <img src="assets/about.webp" alt="Technician inspecting a print sheet beside an offset press" loading="lazy">
+                </div>
+
+                <!-- Heritage of Offset Printing -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm">
+                    <p class="text-xs font-bold uppercase tracking-widest text-mtech-blue mb-2">Editorial</p>
+                    <h2 class="text-2xl font-bold text-navy-900 mb-6">Heritage of Offset Printing</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="border-l-4 border-mtech-teal pl-5">
+                            <h3 class="text-lg font-bold text-navy-900">Ira Washington Rubel (1860–1908)</h3>
+                            <p class="text-xs font-semibold text-slate-500 mt-0.5 mb-2">Indirect-Transfer Principle &bull; 1903–1904</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">An American printer and inventor who discovered the superior quality of indirect offset impression when a missed sheet transferred an inked image onto a rubber blanket cylinder, establishing the foundation of modern offset lithography.</p>
+                        </div>
+                        <div class="border-l-4 border-mtech-blue pl-5">
+                            <h3 class="text-lg font-bold text-navy-900">Caspar Hermann (1871–1934)</h3>
+                            <p class="text-xs font-semibold text-slate-500 mt-0.5 mb-2">The "Triumph" Press &bull; 1907</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">A German lithographer and printing engineer who modified a Harris rotary machine by adding a third rubber-blanket cylinder in 1907, creating the "Triumph"—the first German offset printing press.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 6. CONTACT / REQUEST A QUOTE VIEW                         -->
+        <!-- ========================================================= -->
+        <section id="view-contact" class="view-section py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                    <!-- Form -->
+                    <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                        <p class="text-xs font-bold uppercase tracking-widest gold-label">Get in Touch</p>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1 mb-6">Request a Quote</h1>
+                        <form id="quote-form" onsubmit="handleQuoteSubmit(event)" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="quote-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Full Name *</label>
+                                    <input id="quote-name" type="text" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-mtech-teal" name="name" placeholder="Your name">
+                                </div>
+                                <div>
+                                    <label for="quote-email" class="block text-xs font-semibold text-slate-700 mb-1.5">Work Email *</label>
+                                    <input id="quote-email" type="email" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-mtech-teal" name="email" placeholder="you@company.com">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                                <div>
+                                    <label for="quote-category" class="block text-xs font-semibold text-slate-700 mb-1.5">Product Category</label>
+                                    <select id="quote-category" name="category" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-mtech-teal">
+                                        <option>Printing Blankets</option>
+                                        <option>M-Pack Underpacking</option>
+                                        <option>Blanket Barring</option>
+                                        <option>Pressroom Chemicals</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="quote-press" class="block text-xs font-semibold text-slate-700 mb-1.5">Press Model / Width</label>
+                                    <input id="quote-press" type="text" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-mtech-teal" name="press" placeholder="e.g. XL 106 / 1060 mm">
+                                </div>
+                                <div>
+                                    <label for="quote-region" class="block text-xs font-semibold text-slate-700 mb-1.5">Region</label>
+                                    <select id="quote-region" name="region" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-mtech-teal">
+                                        <option>Europe (Munich HQ)</option>
+                                        <option>India &amp; South Asia (Mumbai)</option>
+                                        <option>APAC (Singapore)</option>
+                                        <option>Americas / Middle East / Africa</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="quote-message" class="block text-xs font-semibold text-slate-700 mb-1.5">Message / Specifications</label>
+                                <textarea id="quote-message" name="message" rows="4" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-mtech-teal" placeholder="Tell us about your ink system, barring requirements, or quantity..."></textarea>
+                            </div>
+                            <button type="submit" class="px-7 py-3 rounded-xl bg-mtech-teal hover:bg-mtech-tealDark text-white font-semibold shadow-sm transition-all">Open email draft</button>
+                        </form>
+                    </div>
+
+                    <!-- Office Details -->
+                    <div class="bg-navy-900 text-white rounded-2xl p-7 space-y-6 h-fit">
+                        <div>
+                            <h2 class="text-lg font-bold text-mtech-teal">Global Offices</h2>
+                            <div class="mt-4 space-y-4 text-sm">
+                                <div>
+                                    <p class="font-bold">Moneda Technologies UG (HQ)</p>
+                                    <p class="text-slate-300 text-xs mt-0.5 leading-relaxed">Schraudolphstr 13 b<br>80799 München (Munich)<br>Deutschland (Germany)</p>
+                                </div>
+                                <div class="border-t border-slate-700 pt-3">
+                                    <p class="font-bold">Mumbai, India</p>
+                                    <p class="text-slate-300 text-xs mt-0.5 leading-relaxed">High Tech Industrial Estate,<br>Caves Road, Jogeshwari East,<br>Mumbai (400060), India</p>
+                                </div>
+                                <div class="border-t border-slate-700 pt-3">
+                                    <p class="font-bold">Singapore</p>
+                                    <p class="text-slate-300 text-xs mt-0.5 leading-relaxed">531 Upper Cross Street, #02-11,<br>Hong Lim Complex, Singapore 050531</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="border-t border-slate-700 pt-5 text-xs space-y-1.5">
+                            <p class="text-slate-400">Email</p>
+                            <p class="font-semibold text-white">business@monedatechnologies.com</p>
+                            <p class="text-slate-400 pt-2">Website</p>
+                            <p class="font-semibold text-white">www.monedatechnologies.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="view-technical" class="view-section py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900">Technical Centre</h1>
+                <ul class="mt-6 space-y-4" data-technical-library>
+                <li class="flex flex-wrap items-center justify-between gap-4 p-5 bg-white border border-slate-200 rounded-xl">
+                    <div><h2 class="text-lg font-bold text-navy-900">Pressroom Catalogue</h2></div>
+                    <div class="flex flex-wrap gap-3 text-sm font-semibold">
+                        <a class="text-mtech-blue hover:underline" href="downloads/moneda-pressroom-catalogue.pdf" target="_blank" rel="noopener">View PDF</a>
+                        <a class="text-slate-700 hover:underline" href="downloads/moneda-pressroom-catalogue.pdf" download>Download PDF</a>
+                    </div>
+                </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-400 border-t border-slate-800 mt-auto gold-footer">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 footer-columns grid grid-cols-1 sm:grid-cols-2 gap-8 text-sm">
+            <div>
+                <a href="index.html#home" aria-label="Moneda Technologies home"><img class="footer-brand-wordmark" src="assets/Moneda%20Logo.png" width="1920" height="433" alt="Moneda Technologies"></a>
+                <p class="text-xs text-mtech-teal font-semibold uppercase tracking-widest mt-1">Your Partner in Print.</p>
+                <p class="text-xs text-slate-400 mt-3 leading-relaxed">Global solutions provider for Graphic Arts, Security Document Printing, and Coin Minting since 2013.</p>
+            </div>
+            <div>
+                <p class="text-white font-semibold mb-3">Quick Links</p>
+                <ul class="space-y-2 text-xs">
+                    <li><button onclick="navigate('products', 'blankets')" class="hover:text-white">Products</button></li>
+                    <li><button onclick="navigate('selection-guide')" class="hover:text-white">Blanket Selection Guide</button></li>
+                    <li><button onclick="navigate('services')" class="hover:text-white">Services &amp; Capabilities</button></li>
+                    <li><button onclick="navigate('about')" class="hover:text-white">About Us</button></li>
+                    <li><button onclick="navigate('contact')" class="hover:text-white">Contact / Quote</button></li>
+                    <li><a href="#technical" onclick="navigate('technical'); return false" class="hover:text-white">Technical Centre</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="text-white font-semibold mb-3">Industries</p>
+                <ul class="space-y-2 text-xs">
+                    <li>Graphic Arts</li>
+                    <li>Security Document Printing</li>
+                    <li>Coin Minting</li>
+                </ul>
+            </div>
+            <div>
+                <p class="text-white font-semibold mb-3">Global Offices</p>
+                <ul class="grid gap-3 text-sm leading-relaxed" data-office-accordion>
+                    <li>
+                        <button id="office-munich-button" type="button" class="office-heading" aria-expanded="false" aria-controls="office-munich-panel">Munich, Germany (HQ)<span class="office-chevron" aria-hidden="true"></span></button>
+                        <div id="office-munich-panel" class="office-panel" role="region" aria-labelledby="office-munich-button" hidden><p>Schraudolphstr 13 b<br>80799 München (Munich)<br>Deutschland (Germany)</p></div>
+                    </li>
+                    <li>
+                        <button id="office-mumbai-button" type="button" class="office-heading" aria-expanded="false" aria-controls="office-mumbai-panel">Mumbai, India<span class="office-chevron" aria-hidden="true"></span></button>
+                        <div id="office-mumbai-panel" class="office-panel" role="region" aria-labelledby="office-mumbai-button" hidden><p>High Tech Industrial Estate,<br>Caves Road, Jogeshwari East,<br>Mumbai (400060), India</p></div>
+                    </li>
+                    <li>
+                        <button id="office-singapore-button" type="button" class="office-heading" aria-expanded="false" aria-controls="office-singapore-panel">Singapore<span class="office-chevron" aria-hidden="true"></span></button>
+                        <div id="office-singapore-panel" class="office-panel" role="region" aria-labelledby="office-singapore-button" hidden><p>531 Upper Cross Street, #02-11,<br>Hong Lim Complex, Singapore 050531</p></div>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <p class="text-white font-semibold mb-3">Stay Updated</p>
+                <p class="text-xs leading-relaxed mb-3">Contact us for product and pressroom enquiries.</p>
+                <a class="footer-social" href="https://www.linkedin.com/company/moneda-technologies-ug/" target="_blank" rel="noopener" aria-label="Moneda Technologies on LinkedIn (opens in a new tab)">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M20.4 2H3.6C2.72 2 2 2.72 2 3.6v16.8c0 .88.72 1.6 1.6 1.6h16.8c.88 0 1.6-.72 1.6-1.6V3.6c0-.88-.72-1.6-1.6-1.6ZM8 19H5V9h3v10ZM6.5 7.7a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-5.1c0-2.8-3-2.6-3 0V19h-3V9h3v1.4c1.3-2.3 6-2.5 6 2.2V19Z"></path></svg>
+                    LinkedIn
+                </a>
+                <button onclick="navigate('contact')" class="footer-enquire">Contact us &rarr;</button>
+            </div>
         </div>
-      </div>
-    </div>
-    <div class="wrap footer-bottom">
-      <div class="footer-legal" aria-label="Legal information">
-                <a href="data-privacy/">Data Privacy</a>
-                <span aria-hidden="true">|</span>
-                <a href="cookie-policy/">Cookie Policy</a>
-                <span aria-hidden="true">|</span>
-                <a href="legal-notice/">Legal Notice</a>
-              </div>
-      <p>© Moneda Technologies UG</p>
-      <a href="#home">Back to top ↑</a>
-    </div>
-  </footer>
+        <div class="border-t border-slate-800 py-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3 text-xs">
+            <p>© 2026 Moneda Technologies UG. All rights reserved.</p>
+            <div class="flex gap-5">
+                <a href="data-privacy/" class="hover:text-white">Privacy Policy</a>
+                <a href="cookie-policy/" class="hover:text-white">Cookie Policy</a>
+                <a href="legal-notice/" class="hover:text-white">Legal Notice</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application JavaScript -->
+    <script src="assets/prototype.js"></script>
+    <script type="module" src="assets/catalogue.js"></script>
+
 </body>
 </html>

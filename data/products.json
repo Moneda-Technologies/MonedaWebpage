@@ -1,5 +1,39 @@
 [
   {
+    "id": "active-sf",
+    "slug": "active-sf",
+    "name": "Active SF",
+    "categoryId": "offset-printing-rubber-blankets",
+    "tds_available": false,
+    "tds_files": [],
+    "group": "conv",
+    "type": "Conventional High Performance",
+    "thickness": "1.95 mm",
+    "printing_application": "sheetfed",
+    "characteristics": [
+      "Sharp dot transfer & smooth solids",
+      "Excellent paper release",
+      "High resistance to paper dust & edge cuts"
+    ]
+  },
+  {
+    "id": "active-prime",
+    "slug": "active-prime",
+    "name": "Active Prime",
+    "categoryId": "offset-printing-rubber-blankets",
+    "tds_available": false,
+    "tds_files": [],
+    "group": "conv",
+    "type": "Premium Conventional High Speed",
+    "thickness": "1.95 mm",
+    "printing_application": "sheetfed",
+    "characteristics": [
+      "Hybrid ink capable (Conv. / UV)",
+      "Micro-ground surface finish",
+      "Controlled elongation & solvent resistant"
+    ]
+  },
+  {
     "id": "magnum-sf",
     "name": "MAGNUM SF",
     "slug": "magnum-sf",
@@ -37,10 +71,35 @@
     "tds_files": [
       {
         "name": "MAGNUM SF Technical Data Sheet",
-        "path": "/TDS Files 2025/TDS_MAGNUM_SF_EN_2024.pdf",
+        "path": "downloads/magnum-sf-tds.pdf",
         "language": "EN",
-        "downloadPath": "downloads/magnum-sf-tds.pdf"
+        "sourcePath": "/TDS Files 2025/TDS_MAGNUM_SF_EN_2024.pdf"
       }
+    ],
+    "group": "conv",
+    "type": "High Quality Packaging Blanket",
+    "thickness": "1.95 mm",
+    "characteristics": [
+      "Quick paper / board release",
+      "High resistance to edge cutting",
+      "Excellent ink transfer ability"
+    ]
+  },
+  {
+    "id": "sf-db6",
+    "slug": "sf-db6",
+    "name": "SF DB6",
+    "categoryId": "offset-printing-rubber-blankets",
+    "tds_available": false,
+    "tds_files": [],
+    "group": "conv",
+    "type": "Superior Durability Packaging",
+    "thickness": "1.95 mm",
+    "printing_application": "sheetfed",
+    "characteristics": [
+      "High solvent resistance",
+      "Uniform pressure across press formats",
+      "Excellent recovery from board damage"
     ]
   },
   {
@@ -74,11 +133,13 @@
     "tds_files": [
       {
         "name": "WASH FC Technical Data Sheet",
-        "path": "/TDS - Wash FC.pdf",
+        "path": "downloads/wash-fc-tds.pdf",
         "language": "EN",
-        "downloadPath": "downloads/wash-fc-tds.pdf"
+        "sourcePath": "/TDS - Wash FC.pdf"
       }
-    ]
+    ],
+    "group": "washing",
+    "type": "Blanket and roller wash"
   },
   {
     "id": "m-pack-paper",
@@ -143,6 +204,248 @@
     "tds_files": [],
     "logo": "assets/m-pack-logo.svg",
     "bannerHeading": "Precision Underpacking for Superior Offset Printing",
-    "bannerDescription": "Calibrated underpacking solutions engineered for consistent cylinder packing and precise printing performance."
+    "bannerDescription": "Calibrated underpacking solutions engineered for consistent cylinder packing and precise printing performance.",
+    "group": "mpack",
+    "type": "Calibrated underpacking paper"
+  },
+  {
+    "id": "active-uv-k",
+    "slug": "active-uv-k",
+    "name": "Active UV K",
+    "categoryId": "offset-printing-rubber-blankets",
+    "tds_available": false,
+    "tds_files": [],
+    "group": "uv",
+    "type": "High Performance UV Blanket",
+    "thickness": "1.95 mm",
+    "printing_application": "sheetfed",
+    "characteristics": [
+      "EPDM micro-ground surface",
+      "Easy wipe-clean of paper dust",
+      "Quick paper / board release"
+    ]
+  },
+  {
+    "id": "magnum-uv",
+    "slug": "magnum-uv",
+    "name": "Magnum UV",
+    "categoryId": "offset-printing-rubber-blankets",
+    "tds_available": false,
+    "tds_files": [],
+    "group": "uv",
+    "type": "EPDM Surface Blanket",
+    "thickness": "1.95 mm",
+    "printing_application": "sheetfed",
+    "characteristics": [
+      "UV-compatible EPDM top layer",
+      "Smooth printing of solids",
+      "High resistance against edge cutting"
+    ]
+  },
+  {
+    "id": "magnum-duo",
+    "slug": "magnum-duo",
+    "name": "Magnum Duo",
+    "categoryId": "offset-printing-rubber-blankets",
+    "tds_available": false,
+    "tds_files": [],
+    "group": "uv",
+    "type": "Combi Printing Blanket",
+    "thickness": "1.95 mm",
+    "printing_application": "sheetfed",
+    "characteristics": [
+      "Conventional & hybrid ink compatible",
+      "Thicker compressible layer",
+      "Reduced piling and linting"
+    ]
+  },
+  {
+    "id": "metal-uv",
+    "slug": "metal-uv",
+    "name": "Metal UV",
+    "categoryId": "offset-printing-rubber-blankets",
+    "tds_available": false,
+    "tds_files": [],
+    "group": "uv",
+    "type": "Metal Printing EPDM Blanket",
+    "thickness": "1.95 mm",
+    "printing_application": "sheetfed",
+    "characteristics": [
+      "Consistent gauge thickness",
+      "Highly compressible construction",
+      "Easy and efficient cleaning"
+    ]
+  },
+  {
+    "id": "web-x-press-g3",
+    "slug": "web-x-press-g3",
+    "name": "Web X Press G3",
+    "categoryId": "offset-printing-rubber-blankets",
+    "tds_available": false,
+    "tds_files": [],
+    "group": "web",
+    "type": "Cold-Set | Heat-Set Web Blanket",
+    "thickness": "1.70 / 1.95 mm",
+    "printing_application": "webfed",
+    "characteristics": [
+      "Closed-cell compressible layer with high dimensional stability",
+      "Sharp dot reproduction & resists solvent penetration"
+    ]
+  },
+  {
+    "id": "web-primo-g8",
+    "slug": "web-primo-g8",
+    "name": "Web Primo G8",
+    "categoryId": "offset-printing-rubber-blankets",
+    "tds_available": false,
+    "tds_files": [],
+    "group": "web",
+    "type": "Cold-Set High Speed Web Blanket",
+    "thickness": "1.70 / 1.95 mm",
+    "printing_application": "webfed",
+    "characteristics": [
+      "Precise dot transfer & smooth solid areas",
+      "High durability against paper dust with low abrasion"
+    ]
+  },
+  {
+    "id": "strip-plate-poly",
+    "slug": "strip-plate-poly",
+    "name": "Strip Plate Poly",
+    "categoryId": "offset-printing-rubber-blankets",
+    "tds_available": false,
+    "tds_files": [],
+    "group": "coating",
+    "type": "Partial & full spot coating plate",
+    "thickness": "1.15 / 1.35 / 1.95 mm",
+    "characteristics": [
+      "Hydrophilic thermoplastic stripping layer",
+      "2-ply polyester carrier, highly reusable"
+    ]
+  },
+  {
+    "id": "strip-plate-pl-flx",
+    "slug": "strip-plate-pl-flx",
+    "name": "Strip Plate PL FLX",
+    "categoryId": "offset-printing-rubber-blankets",
+    "tds_available": false,
+    "tds_files": [],
+    "group": "coating",
+    "type": "Flexible spot coating plate",
+    "thickness": "1.15 / 1.35 mm",
+    "characteristics": [
+      "Low ink build-up & quick cleaning",
+      "100% Aqueous / up to 30% UV varnish"
+    ]
+  },
+  {
+    "id": "strip-plate-uv-blk",
+    "slug": "strip-plate-uv-blk",
+    "name": "Strip Plate UV BLK",
+    "categoryId": "offset-printing-rubber-blankets",
+    "tds_available": false,
+    "tds_files": [],
+    "group": "coating",
+    "type": "Patented black PVC layer for UV",
+    "thickness": "1.15 / 1.35 mm",
+    "characteristics": [
+      "100% UV varnish compatible",
+      "Deep relief for sharp spot coating"
+    ]
+  },
+  {
+    "id": "ez-peel",
+    "slug": "ez-peel",
+    "name": "EZ Peel",
+    "categoryId": "offset-printing-rubber-blankets",
+    "tds_available": false,
+    "tds_files": [],
+    "group": "coating",
+    "type": "Strippable Coating Blanket",
+    "thickness": "1.95 mm",
+    "characteristics": [
+      "Hand or plotter cuttable top layer",
+      "80% Aqueous / 20% short-run UV"
+    ]
+  },
+  {
+    "id": "ez-peel-combi",
+    "slug": "ez-peel-combi",
+    "name": "EZ Peel Combi",
+    "categoryId": "offset-printing-rubber-blankets",
+    "tds_available": false,
+    "tds_files": [],
+    "group": "coating",
+    "type": "Strippable Combi Blanket",
+    "thickness": "1.95 mm",
+    "characteristics": [
+      "50% Aqueous / 50% UV varnish",
+      "Quick stripping reduces downtime"
+    ]
+  },
+  {
+    "id": "kleber-bf",
+    "slug": "kleber-bf",
+    "name": "Kleber BF",
+    "categoryId": "offset-printing-rubber-blankets",
+    "tds_available": false,
+    "tds_files": [],
+    "group": "forms",
+    "type": "Self-Adhesive Printing Blanket",
+    "thickness": "0.95 / 1.05 / 1.95 mm",
+    "description": "Engineered specifically for business forms printing presses, offering rapid installation and reliable adhesion."
+  },
+  {
+    "id": "aluminium-bar",
+    "slug": "aluminium-bar",
+    "name": "Aluminium Bar",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "barring",
+    "type": "Blanket Barring",
+    "description": "A lightweight and practical barring solution designed for reliable blanket mounting. Aluminium construction offers ease of handling and a dependable fit for standard printing applications.",
+    "tds_available": false,
+    "tds_files": []
+  },
+  {
+    "id": "heavy-duty-aluminium-bar",
+    "slug": "heavy-duty-aluminium-bar",
+    "name": "Heavy-Duty Aluminium Bar",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "barring",
+    "type": "Blanket Barring",
+    "description": "Designed for applications requiring a more robust barring construction. The heavier aluminium profile provides additional structural rigidity where performance matters most.",
+    "tds_available": false,
+    "tds_files": []
+  },
+  {
+    "id": "steel-bar",
+    "slug": "steel-bar",
+    "name": "Steel Bar",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "barring",
+    "type": "Blanket Barring",
+    "description": "A durable and sturdy barring solution engineered for secure blanket mounting. Steel construction ensures maximum rigidity, strength, and long-lasting dimensional stability.",
+    "tds_available": false,
+    "tds_files": []
+  },
+  {
+    "id": "wash-hsw",
+    "slug": "wash-hsw",
+    "name": "Wash HSW",
+    "categoryId": "press-room-chemicals",
+    "group": "washing",
+    "type": "Blanket and roller wash",
+    "tds_available": false,
+    "tds_files": []
+  },
+  {
+    "id": "wash-uv-s",
+    "slug": "wash-uv-s",
+    "name": "Wash UV S",
+    "categoryId": "press-room-chemicals",
+    "group": "washing",
+    "type": "Blanket and roller wash",
+    "tds_available": false,
+    "tds_files": []
   }
 ]
