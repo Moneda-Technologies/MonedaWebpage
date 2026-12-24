@@ -24,6 +24,17 @@ const homePageUrl = new URL('../index.html', document.currentScript.src);
 // Client-side SPA Navigation
 function navigate(viewId, productTab = null, subSectionId = null, updateHistory = true) {
     closeNavigation(true);
+    if (viewId === 'products') {
+        const pages = {
+            blankets: 'offset-printing-rubber-blankets.html',
+            mpack: 'm-pack.html',
+            chemicals: 'press-room-chemicals.html',
+            barring: 'blanket-barring.html'
+        };
+        const page = pages[productTab] || 'index.html';
+        location.assign(new URL('products/' + page + (productTab === 'blankets' && subSectionId ? '#' + subSectionId : ''), homePageUrl));
+        return;
+    }
     const hash = '#' + [viewId, productTab, subSectionId].filter(Boolean).join('/');
     const target = document.getElementById('view-' + viewId);
     if (!target) {
@@ -41,7 +52,6 @@ function navigate(viewId, productTab = null, subSectionId = null, updateHistory 
         else link.removeAttribute('aria-current');
     }
 
-    if (viewId === 'products') switchProductTab(productTab || 'blankets', false);
     const subsection = subSectionId && target.querySelectorAll('[id]');
     const anchor = subsection && [...subsection].find(node =>
         node.id === (viewId === 'products' ? 'sub-' + subSectionId : subSectionId));
@@ -52,20 +62,6 @@ function navigate(viewId, productTab = null, subSectionId = null, updateHistory 
     }
 
     if (viewId === 'selection-guide') renderGuideTable();
-}
-
-// Product Category Tabs
-function switchProductTab(tabName, updateHistory = true) {
-    const panel = document.getElementById('tab-' + tabName);
-    if (!panel) return;
-    const hash = '#products/' + tabName;
-    if (updateHistory && location.hash !== hash) history.pushState(null, '', hash);
-    document.querySelectorAll('.product-panel').forEach(p => p.classList.add('hidden'));
-    panel.classList.remove('hidden');
-
-    document.querySelectorAll('.product-tab').forEach(b => {
-        b.setAttribute('aria-pressed', String(b.dataset.tab === tabName));
-    });
 }
 
 // Selection Guide Filtering & Rendering
@@ -103,7 +99,7 @@ function renderGuideTable() {
 
     tbody.innerHTML = filtered.map(item => `
         <tr class="hover:bg-slate-50 transition-colors">
-            <td class="py-3 px-4 font-bold text-navy-900"><a class="hover:underline" href="${new URL("products/product.html?product=" + item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), homePageUrl)}">${item.name}</a></td>
+            <td class="py-3 px-4 font-bold text-navy-900"><a class="hover:underline" href="${new URL("products/offset-printing-rubber-blankets.html#" + (item.tags.includes("coat") ? "coating" : item.tags.includes("web") ? "web" : item.tags.includes("forms") ? "forms" : item.tags.includes("uv") || item.tags.includes("combi") ? "uv" : "conv"), homePageUrl)}">${item.name}</a></td>
             <td class="py-3 px-3 text-slate-600">${item.thick.join(' / ')}</td>
             ${item.vals.map(v => `<td class="py-3 px-2 text-center">${badgeHtml(v)}</td>`).join('')}
         </tr>
@@ -236,8 +232,8 @@ function restoreView() {
     };
     const [destination, productTab, section] = Object.hasOwn(legacy, view)
         ? legacy[view] : [view, tab, subsection];
-    const page = document.getElementById('view-' + destination) ? destination : 'home';
-    navigate(page, page === 'products' ? productTab || 'blankets' : null,
+    const page = destination === 'products' || document.getElementById('view-' + destination) ? destination : 'home';
+    navigate(page, page === 'products' ? productTab : null,
         page === 'services' ? productTab : section, false);
 }
 if (document.getElementById('view-home')) {

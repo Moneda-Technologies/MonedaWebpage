@@ -1,41 +1,24 @@
 const siteRootUrl = new URL(".", import.meta.url);
 const currentRoute = location.pathname;
 const params = new URLSearchParams(location.search);
-const blanketsSection = new Map([
-  ["sheet-fed", "conv"],
-  ["newspaper-web", "web"],
-  ["business-forms", "forms"]
-]).get(params.get("segment"));
-const blanketsView = "products/blankets" + (blanketsSection ? "/" + blanketsSection : "");
-const categoryViews = new Map([
-  ["offset-printing-rubber-blankets", blanketsView],
-  ["coating-plates", "products/blankets/coating"],
-  ["press-room-chemicals", "products/chemicals"],
-  ["underpacking-solutions", "products/mpack"]
+const categoryPaths = new Map([
+  ["offset-printing-rubber-blankets", "products/offset-printing-rubber-blankets.html"],
+  ["coating-plates", "products/offset-printing-rubber-blankets.html#coating"],
+  ["press-room-chemicals", "products/press-room-chemicals.html"],
+  ["underpacking-solutions", "products/m-pack.html"],
+  ["blanket-barring", "products/blanket-barring.html"]
 ]);
-const productView = categoryViews.get(params.get("category")) ?? "products";
+const queryDestination = categoryPaths.get(params.get("category")) || "products/index.html";
 const redirects = new Map([
-  ["about.html", "about"],
-  ["contact.html", "contact"],
-  ["products/", productView],
-  ["products/index.html", productView],
-  ...Array.from(categoryViews, ([slug, view]) => ["products/" + slug + ".html", view])
-].map(([path, view]) => [new URL(path, siteRootUrl).pathname, view]));
-const prototypeEntry = redirects.get(currentRoute);
-const productPages = new Map([
-  ["magnum-sf", "magnum-sf.html"],
-  ["wash-fc", "wash-fc.html"],
-  ["m-pack-paper", "m-pack.html"]
-]);
-
-if (currentRoute === new URL("products/product.html", siteRootUrl).pathname &&
-    productPages.has(params.get("product"))) {
-  const page = productPages.get(params.get("product"));
-  const destination = new URL("products/" + page, siteRootUrl);
-  destination.hash = location.hash;
-  location.replace(destination);
-} else if (prototypeEntry) {
-  location.replace(new URL('index.html#' + prototypeEntry, siteRootUrl));
+  ["about.html", "index.html#about"],
+  ["contact.html", "index.html#contact"],
+  ["products/coating-plates.html", categoryPaths.get("coating-plates")],
+  ["products/underpacking-solutions.html", categoryPaths.get("underpacking-solutions")],
+  ...(params.has("category") ? [["products/", queryDestination], ["products/index.html", queryDestination]] : [])
+].map(([path, destination]) => [new URL(path, siteRootUrl).pathname, destination]));
+const destination = redirects.get(currentRoute);
+if (destination && new URL(destination, siteRootUrl).href !== location.href) {
+  location.replace(new URL(destination, siteRootUrl));
 } else {
   void loadSharedChrome().catch(console.error);
 }
@@ -69,6 +52,9 @@ async function loadSharedChrome() {
     loadAsset('link', 'href', 'assets/prototype.css'),
     loadAsset('script', 'src', 'assets/prototype.js')
   ]);
+  if (currentRoute.startsWith(new URL('products/', siteRootUrl).pathname)) {
+    header.querySelector('[data-nav="products"]').setAttribute('aria-current', 'page');
+  }
   document.querySelector('header').replaceWith(header);
   document.querySelector('footer').replaceWith(footer);
 }
