@@ -16,18 +16,44 @@ function link(href, title, className) {
   return node;
 }
 
-function productUrl(product) {
-  const path = product.group === "barring" ? "products/blanket-barring.html"
-    : product.categoryId === "offset-printing-rubber-blankets"
-      ? "products/offset-printing-rubber-blankets.html#" + product.group
-      : product.group === "mpack" ? "products/m-pack.html"
-        : "products/press-room-chemicals.html";
-  return new URL(path, root);
+function categoryUrl(category) {
+  return new URL("products/" + category.slug + ".html", root);
+}
+
+function productUrl(product, categories) {
+  const url = categoryUrl(categories.get(product.categoryId));
+  if (product.categoryId === "offset-printing-rubber-blankets") url.hash = product.group;
+  return url;
+}
+
+async function readData(file) {
+  const response = await fetch(new URL("data/" + file, root));
+  if (!response.ok) throw new Error("Could not load " + file);
+  return response.json();
+}
+
+function renderCategories(mount, categories) {
+  mount.replaceChildren(...categories.map((category, index) => {
+    const media = category.image ? el("img") : el("div", "barring-photo-slot");
+    if (category.image) {
+      media.src = new URL(category.image, root);
+      media.alt = "";
+    } else {
+      media.setAttribute("aria-hidden", "true");
+    }
+    const action = link(categoryUrl(category), "Explore ?",
+      "product-explore" + (index === 1 || index === 2 ? " product-explore-yellow" : ""));
+    action.setAttribute("aria-label", "Explore " + category.name);
+    return el("section", "product-category-banner", media,
+      el("div", "product-category-copy", el("h2", "", category.name), el("p", "", category.shortDescription)),
+      action);
+  }));
 }
 
 function pdfUrl(path) {
-  if (typeof path !== "string" || !/^downloads\/[\w.-]+\.pdf$/i.test(path)) return null;
-  return new URL(path, root);
+  if (typeof path !== "string" || !/^downloads\/(?:[\w(). -]+\/)*[\w(). -]+\.pdf$/i.test(path)) return null;
+  const url = new URL(path, root);
+  return url.origin === root.origin && url.pathname.startsWith(new URL("downloads/", root).pathname) ? url : null;
 }
 
 function checkPdf(url) {
@@ -40,14 +66,13 @@ function checkPdf(url) {
 }
 
 async function documents(product) {
-  const tds = product.tdsAvailable === true && product.tdsPath
-    ? [{ name: product.tdsTitle || product.name + " Technical Data Sheet", path: product.tdsPath, language: product.tdsLanguage }]
-    : product.tds_available === true && Array.isArray(product.tds_files) ? product.tds_files : [];
-  const other = product.additionalDocuments || product.technicalDocuments || [];
-  const records = [
-    ...tds.map(doc => ({ ...doc, title: doc.name, tds: true })),
-    ...other
-  ];
+  const records = [...(product.documents || [])];
+  if (product.tds) records.unshift({
+    title: product.tdsTitle || product.name + " Technical Data Sheet",
+    path: product.tds,
+    language: product.tdsLanguage,
+    tds: true
+  });
   const valid = await Promise.all(records.map(async doc => {
     const url = pdfUrl(doc.path);
     if (!doc.title || !url || (doc.viewEnabled === false && doc.downloadEnabled === false)) return null;
@@ -56,7 +81,7 @@ async function documents(product) {
   return valid.filter(Boolean);
 }
 
-function documentRow(doc, product, showProductLink = false) {
+function documentRow(doc, product, categories) {
   const actions = el("div", "document-actions");
   if (doc.viewEnabled !== false) {
     const view = link(doc.url, doc.tds ? "View TDS" : "View PDF", "button");
@@ -74,7 +99,7 @@ function documentRow(doc, product, showProductLink = false) {
   const description = doc.description || (doc.language && `Language: ${doc.language}`);
   return el("li", "catalogue-document",
     el("div", "", el("h3", "document-title", doc.title),
-      showProductLink && link(productUrl(product), product.name, "catalogue-link"),
+      categories && link(productUrl(product, categories), product.name, "catalogue-link"),
       description && el("p", "", description)), actions);
 }
 
@@ -96,17 +121,72 @@ function catalogueImage(product) {
   return image;
 }
 
+function specificationRows(product) {
+  const specs = [...(product.technicalSpecifications || [])];
+  if (product.underpackingSizes?.length) specs.push({
+    label: "Published thicknesses",
+    unit: "µm",
+    values: product.underpackingSizes.map(size => size.microns)
+  });
+  return specs.map(({ label, value, values, unit }) =>
+    el("div", "", el("dt", "", unit ? label + " (" + unit + ")" : label),
+      el("dd", "", value ?? values?.join(", "))));
+}
+
+function renderProductDetail(page, product) {
+  const bindText = (selector, value) => {
+    const target = page.querySelector(selector);
+    if (target && value != null) target.textContent = value;
+  };
+  const bindImage = (selector, path, alt) => {
+    const target = page.querySelector(selector);
+    if (!target || !path) return;
+    target.src = new URL(path, root);
+    if (alt != null) target.alt = alt;
+  };
+  bindText(".breadcrumbs [aria-current]", product.name);
+  bindText(".page-banner-copy h1", product.bannerHeading || product.name);
+  bindText(".page-banner-copy > p", product.bannerDescription || product.shortDescription);
+  bindText(".product-detail-copy .section-title[data-product-name]", product.name);
+  bindText(".product-detail-copy > p:not(.press-label)", product.description || product.shortDescription);
+  bindText(".press-label", product.application);
+  bindText("#applications > p", product.applications || product.applicationDetails);
+  bindImage(".page-banner-image", product.bannerImage);
+  bindImage(".page-banner-logo", product.logo, product.brand);
+  bindImage(".product-detail-image", product.image, product.imageAlt || product.name);
+  bindImage(".diagram-scroll img", product.diagram?.path, product.diagram?.alt);
+  const diagramLink = page.querySelector(".thickness-diagram figcaption a");
+  if (diagramLink && product.diagram?.path) {
+    diagramLink.href = new URL(product.diagram.path, root);
+    if (product.diagram.caption) diagramLink.parentElement.replaceChildren(product.diagram.caption + " ", diagramLink);
+  }
+  const benefits = page.querySelector(".benefits");
+  if (benefits) benefits.replaceChildren(...(product.benefits || []).map(benefit => el("li", "", benefit)));
+  const specs = page.querySelector(".specification-list");
+  if (specs) specs.replaceChildren(...specificationRows(product));
+  const sizes = page.querySelector("[data-underpacking-sizes]");
+  if (sizes) sizes.replaceChildren(...(product.underpackingSizes || []).map(size =>
+    el("tr", "hover:bg-slate-50",
+      el("td", "py-2.5 px-4 font-semibold", size.microns + " µm"),
+      el("td", "py-2.5 px-4", size.mm + " mm"),
+      el("td", "py-2.5 px-4", size.thou + " thou"),
+      el("td", "py-2.5 px-4", el("span",
+        "inline-block w-4 h-4 rounded-full border border-slate-300 bg-swatch-" + size.color)))));
+  const widths = page.querySelector("[data-roll-widths]");
+  if (widths) widths.replaceChildren(...(product.rollWidths || []).map(width =>
+    el("span", "px-3.5 py-2 rounded-lg bg-slate-100 text-xs font-semibold text-slate-800", width)));
+}
+
 function catalogueCard(product) {
   const card = el("article", "blanket-product-card",
         product.image && catalogueImage(product),
         product.thickness && el("p", "blanket-card-thickness", product.thickness),
-        el("h3", "", product.name), el("p", "blanket-card-type", product.type),
+        el("h3", "", product.name), product.type && el("p", "blanket-card-type", product.type),
         (product.description || product.shortDescription) && el("p", "", product.description || product.shortDescription),
-        product.characteristics?.length && el("ul", "",
-          ...product.characteristics.map(text => el("li", "", text))),
+        product.technicalCharacteristics?.length && el("ul", "",
+          ...product.technicalCharacteristics.map(text => el("li", "", text))),
         product.technicalSpecifications?.length && el("dl", "blanket-card-specs",
-          ...product.technicalSpecifications.map(spec =>
-            el("div", "", el("dt", "", spec.label), el("dd", "", spec.value)))),
+          ...specificationRows(product)),
         product.applications && el("p", "", product.applications));
   return card;
 }
@@ -146,22 +226,29 @@ function initBlanketConfigurator(selector) {
     document.getElementById("sheet-model-code").textContent = product.thickness || "";
     void selectBlanketModel(rig, product, root);
     document.getElementById("sheet-stage").setAttribute("aria-label", product.name + " interactive printing blanket model");
-    document.querySelector(".blanket-category-watermark").textContent = product.category;
+    document.querySelector(".blanket-category-watermark").textContent = groups[group];
     const thickness = parseFloat(product.thickness);
     if (Number.isFinite(thickness)) rig.style.setProperty("--sheet-thick", Math.max(8, Math.min(30, Math.round(thickness / 1.95 * 22))) + "px");
     else rig.style.removeProperty("--sheet-thick");
 
     const description = product.description || product.shortDescription;
     const compatibility = product.inkCompatibility;
+    const tier = product.performanceTier;
     const rowHeading = (label, value) => el("div", "blanket-metric-heading",
       el("span", "", label), value && el("strong",
         String(value).toLowerCase() === "not specified" ? "blanket-value-unspecified" : "", value));
 
     const inkScale = el("div", "blanket-ink-scale");
-    if (compatibility && Number.isFinite(compatibility.min) && Number.isFinite(compatibility.max)) {
+    if (Number.isFinite(product.inkPosition)) {
+      const marker = el("span", "blanket-ink-range");
+      marker.style.left = Math.max(0, Math.min(100, product.inkPosition)) + "%";
+      marker.setAttribute("aria-hidden", "true");
+      inkScale.append(marker);
+    } else if (product.inkRange) {
       const range = el("span", "blanket-ink-range");
-      range.style.left = Math.max(0, Math.min(100, compatibility.min * 50)) + "%";
-      range.style.width = Math.max(0, Math.min(2, compatibility.max) - Math.max(0, compatibility.min)) * 50 + "%";
+      const [start, end] = product.inkRange;
+      range.style.left = start + "%";
+      range.style.width = end - start + "%";
       inkScale.append(range);
     }
 
@@ -170,7 +257,7 @@ function initBlanketConfigurator(selector) {
       ["durabilityDustResistance", "Durability / Dust Resist", "gold"],
       ["pressSpeedRating", "Press Speed Rating", "white"]
     ].map(([key, label, color]) => {
-      const value = product.performance?.[key];
+      const value = product[key];
       if (!Number.isFinite(value) || value < 0 || value > 100) {
         const track = el("div", "blanket-progress");
         track.setAttribute("aria-hidden", "true");
@@ -186,10 +273,10 @@ function initBlanketConfigurator(selector) {
     const unavailableTds = el("button", "blanket-panel-tds", "TDS unavailable");
     unavailableTds.disabled = true;
     const tdsActions = el("div", "blanket-tds-actions", unavailableTds);
-    const quote = product.quoteEnabled
+    const quote = product.quoteEnabled !== false
       ? link(new URL("index.html#contact", root), "Request Specification / Quote \u2192", "blanket-panel-quote")
       : el("button", "blanket-panel-quote", "Request Specification / Quote");
-    if (!product.quoteEnabled) quote.disabled = true;
+    if (product.quoteEnabled === false) quote.disabled = true;
     const actions = el("div", "blanket-panel-actions", tdsActions, quote);
     const spec = (label, value) => el("div", "", el("dt", "", label),
       el("dd", "", value || "Not specified"));
@@ -197,19 +284,33 @@ function initBlanketConfigurator(selector) {
       el("div", "blanket-panel-title",
         el("div", "blanket-panel-identity",
           el("div", "blanket-panel-labels", el("span", "blanket-panel-brand", product.brand),
-            product.pressType && el("span", "", product.pressType)),
+            product.application && el("span", "", product.application)),
           el("h1", "", product.name),
           el("p", "blanket-panel-description", description || "Description not specified")),
         el("div", "blanket-panel-badges",
           product.thickness && el("span", "blanket-thickness-badge", product.thickness),
-          compatibility?.label && el("span", "", compatibility.label))),
+          compatibility && el("span", "", compatibility))),
+      ...(tier ? [el("section", "blanket-metric blanket-tier",
+        rowHeading("Performance tier", tier),
+        el("div", "blanket-tier-options", ...["STD", "PRO", "PRO+", "MAX", "FLAGSHIP"].map(label => {
+          const selected = label === tier;
+          const option = el("span", "", label);
+          if (selected) option.setAttribute("aria-current", "true");
+          return option;
+        })))] : []),
       el("section", "blanket-metric blanket-ink",
-        rowHeading("Ink compatibility", compatibility?.label || "Not specified"),
+        rowHeading("Ink compatibility", compatibility || "Not specified"),
         inkScale,
         el("div", "blanket-ink-labels", ...["Conventional", "Hybrid", "UV"].map(label => el("span", "", label)))),
       ...metrics,
       el("dl", "blanket-panel-specs", spec("Thickness [mm]", product.thickness),
-        spec("Application", product.application)),
+        spec("Application", product.applicationDetails || product.application)),
+      ...(product.technicalSpecifications?.length
+        ? [el("dl", "blanket-panel-specs blanket-panel-extra-specs", ...specificationRows(product))]
+        : []),
+      ...(product.technicalCharacteristics?.length ? [el("section", "blanket-panel-characteristics",
+        el("h2", "", "Technical characteristics"),
+        el("ul", "", ...product.technicalCharacteristics.map(item => el("li", "", item))))] : []),
       actions
     );
     panel.dataset.productId = product.id;
@@ -251,8 +352,8 @@ function initBlanketConfigurator(selector) {
         : "Loading products..."));
       return;
     }
-    const items = products.filter(product => product.group === group && product.active !== false).sort((a, b) => a.displayOrder - b.displayOrder);
-    selectedProduct = items.find(product => product.slug === requestedProduct) || items[0];
+    const items = products.filter(product => product.group === group && product.active !== false);
+    selectedProduct = items.find(product => product.id === requestedProduct) || items[0];
     if (!selectedProduct) {
       void selectBlanketModel(rig, null, root);
       panel.replaceChildren(el("h1", "", groups[group]), el("p", "", "No products are currently available in this category."));
@@ -266,9 +367,9 @@ function initBlanketConfigurator(selector) {
       selector.replaceChildren(...items.map(product => {
         const card = el("button", "blanket-selector-card");
         card.type = "button";
-        card.dataset.productSlug = product.slug;
+        card.dataset.productSlug = product.id;
         const preview = el("img");
-        preview.src = new URL(product.thumbnail || product.image || blanketPlaceholder.href, root);
+        preview.src = new URL(product.image || blanketPlaceholder.href, root);
         preview.alt = "";
         preview.loading = "lazy";
         if (product.thickness) card.append(el("span", "blanket-selector-thickness", product.thickness));
@@ -279,11 +380,11 @@ function initBlanketConfigurator(selector) {
       renderedGroup = group;
     }
     for (const card of selector.children) {
-      card.setAttribute("aria-pressed", String(card.dataset.productSlug === selectedProduct.slug));
+      card.setAttribute("aria-pressed", String(card.dataset.productSlug === selectedProduct.id));
     }
     renderProduct(selectedProduct, group);
     selector.dataset.group = group;
-    selector.dataset.selectedProduct = selectedProduct.slug;
+    selector.dataset.selectedProduct = selectedProduct.id;
     document.getElementById("blanket-selector-count").textContent = (items.indexOf(selectedProduct) + 1) + " of " + items.length;
     controls.querySelectorAll("button").forEach(button => { button.disabled = items.length < 2; });
     const active = selector.querySelector('[aria-pressed="true"]');
@@ -303,9 +404,9 @@ function initBlanketConfigurator(selector) {
   controls.addEventListener("click", event => {
     const button = event.target.closest("[data-step]");
     if (!button || !selectedProduct) return;
-    const items = products.filter(product => product.group === selectedProduct.group);
+    const items = products.filter(product => product.group === selectedProduct.group && product.active !== false);
     const next = (items.indexOf(selectedProduct) + Number(button.dataset.step) + items.length) % items.length;
-    setLocation(selectedProduct.group, items[next].slug);
+    setLocation(selectedProduct.group, items[next].id);
   });
   window.addEventListener("hashchange", renderSelection);
   window.addEventListener("popstate", renderSelection);
@@ -320,18 +421,27 @@ async function init() {
   const mount = document.querySelector("[data-blanket-configurator]");
   const catalogue = mount ? initBlanketConfigurator(mount) : null;
   try {
-    const response = await fetch(new URL("data/products.json", root));
-    if (!response.ok) throw new Error("Product information is unavailable.");
-    const products = await response.json();
-    const bySlug = new Map(products.map(product => [product.slug, product]));
+    const categoryMount = document.querySelector("[data-product-categories]");
+    const library = document.querySelector("[data-technical-library]");
+    const [products, categoryList] = await Promise.all([
+      categoryMount ? [] : readData("products.json"),
+      categoryMount || library ? readData("product-categories.json") : []
+    ]);
+    const byId = new Map(products.map(product => [product.id, product]));
+    const categories = new Map(categoryList.map(category => [category.id, category]));
+    if (categoryMount) renderCategories(categoryMount, [...categoryList].sort((a, b) => a.displayOrder - b.displayOrder));
     const jobs = [];
     for (const section of document.querySelectorAll("[data-product-docs]")) {
-      const product = bySlug.get(section.dataset.productDocs);
-      if (product) jobs.push(renderDocuments(section, product));
+      const product = byId.get(section.dataset.productDocs);
+      if (product) {
+        const page = section.closest("main");
+        if (page) renderProductDetail(page, product);
+        jobs.push(renderDocuments(section, product));
+      }
     }
-    if (catalogue) jobs.push(catalogue.render(products));
+    if (catalogue) catalogue.render(products.filter(product => product.categoryId === "offset-printing-rubber-blankets"));
     for (const grid of document.querySelectorAll("[data-catalogue-group]")) {
-      const items = products.filter(product => product.group === grid.dataset.catalogueGroup);
+      const items = products.filter(product => product.group === grid.dataset.catalogueGroup && product.active !== false);
       if (!items.length) grid.append(el("p", "", "No products are currently available in this category."));
       for (const product of items) {
         const card = catalogueCard(product);
@@ -339,10 +449,9 @@ async function init() {
         jobs.push(appendCardDocuments(card, product));
       }
     }
-    const library = document.querySelector("[data-technical-library]");
     if (library) {
       jobs.push(Promise.all(products.map(async product =>
-        (await documents(product)).map(doc => documentRow(doc, product, true))
+        (await documents(product)).map(doc => documentRow(doc, product, categories))
       )).then(rows => library.prepend(...rows.flat())));
     }
     await Promise.all(jobs);

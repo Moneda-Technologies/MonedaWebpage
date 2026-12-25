@@ -7,49 +7,217 @@ if (stage && rig) {
     let isDragging = false;
     let startX = 0;
     let startY = 0;
+    let lastMove = 0;
+    let velocityX = 0;
+    let velocityZ = 0;
+    let inertiaFrame = 0;
+    let otherViewAngles;
+    let zoom = 1;
+    const touchPoints = new Map();
+    let pinchDistance = 0;
+    let activePointer = null;
+    const isCssModel = () => stage.dataset.viewer === "css-3d";
+
+    const zoomControls = document.createElement("div");
+    zoomControls.className = "blanket-zoom-controls";
+    zoomControls.setAttribute("role", "group");
+    zoomControls.setAttribute("aria-label", "3D model zoom controls");
+    function updateZoom(nextZoom) {
+        zoom = Math.max(0.7, Math.min(2.2, nextZoom));
+        stage._setBlanketZoom?.(zoom);
+        rig.style.setProperty("--blanket-zoom", String(zoom));
+    }
+    function addZoomButton(icon, label, action) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = icon;
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("pointerdown", event => event.stopPropagation());
+        button.addEventListener("click", event => {
+            event.stopPropagation();
+            action();
+        });
+        zoomControls.append(button);
+    }
+    addZoomButton("+", "Zoom In", () => updateZoom(zoom * 1.15));
+    addZoomButton("−", "Zoom Out", () => updateZoom(zoom / 1.15));
+    addZoomButton("⟲", "Reset View", resetView);
+    stage.append(zoomControls);
+    stage.addEventListener("wheel", event => {
+        if (event.target.closest(".blanket-zoom-controls")) return;
+        event.preventDefault();
+        updateZoom(zoom * Math.exp(-event.deltaY * 0.001));
+    }, { passive: false });
+    stage.addEventListener("blanketproductchange", () => updateZoom(1));
+
+    function resetView() {
+        stopInertia();
+        rotX = 52;
+        rotZ = -24;
+        updateZoom(1);
+        applyRigTransform();
+    }
+
+    function stopInertia() {
+        cancelAnimationFrame(inertiaFrame);
+        inertiaFrame = 0;
+        velocityX = velocityZ = 0;
+    }
+
+    function spinAfterRelease() {
+        let previous = performance.now();
+        function glide(now) {
+            const elapsed = Math.min(now - previous, 32);
+            previous = now;
+            rotX += velocityX * elapsed;
+            rotZ += velocityZ * elapsed;
+            const decay = Math.exp(-elapsed / 140);
+            velocityX *= decay;
+            velocityZ *= decay;
+            applyRigTransform();
+            if (Math.hypot(velocityX, velocityZ) > 0.012) {
+                inertiaFrame = requestAnimationFrame(glide);
+            } else {
+                stopInertia();
+            }
+        }
+        inertiaFrame = requestAnimationFrame(glide);
+    }
+
+    function tilt(delta) {
+        if (isCssModel()) {
+            rotX += delta;
+            return;
+        }
+        const isModel = ["model", "loading"].includes(stage.dataset.viewer);
+        rotX = Math.max(isModel ? 8 : 18, Math.min(isModel ? 172 : 76, rotX + delta));
+    }
     function applyRigTransform() {
-        const viewer = stage.querySelector("model-viewer");
-        stage.dataset.cameraOrbit = `${rotZ + 24}deg ${rotX}deg auto`;
-        viewer?.setAttribute("camera-orbit", stage.dataset.cameraOrbit);
-        rig.style.transform = `rotateX(${rotX}deg) rotateZ(${rotZ}deg)`;
+        stage.dataset.azimuth = rotZ;
+        stage.dataset.inclination = rotX;
+        if (isCssModel()) {
+            stage.style.setProperty("--blanket-tilt", `${rotX}deg`);
+            stage.style.setProperty("--blanket-orbit", `${rotZ}deg`);
+        }
+        const fallbackTilt = Math.max(18, Math.min(76, rotX));
+        rig.style.transform = `rotateX(${fallbackTilt}deg) rotateZ(${rotZ}deg)`;
+        stage.dispatchEvent(new Event("blanketrotate"));
     }
 
     stage.addEventListener('pointerdown', (e) => {
-        if (!e.isPrimary || e.button !== 0) return;
+        if (e.target.closest(".blanket-zoom-controls")) return;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (e.pointerType === "touch") {
+            touchPoints.set(e.pointerId, [e.clientX, e.clientY]);
+            if (touchPoints.size > 1) {
+                isDragging = false;
+                activePointer = null;
+                stage.classList.remove("is-dragging");
+                stopInertia();
+                const [a, b] = [...touchPoints.values()];
+                pinchDistance = Math.hypot(a[0] - b[0], a[1] - b[1]);
+                stage.setPointerCapture(e.pointerId);
+                return;
+            }
+        }
+        stopInertia();
+        lastMove = performance.now();
         stage.classList.add("is-dragging");
         isDragging = true;
+        activePointer = e.pointerId;
         startX = e.clientX;
         startY = e.clientY;
         stage.setPointerCapture(e.pointerId);
     });
 
     stage.addEventListener('pointermove', (e) => {
-        if (!isDragging) return;
+        if (e.pointerType === "touch") {
+            if (!touchPoints.has(e.pointerId)) return;
+            touchPoints.set(e.pointerId, [e.clientX, e.clientY]);
+            if (touchPoints.size > 1) {
+                const [a, b] = [...touchPoints.values()];
+                const distance = Math.hypot(a[0] - b[0], a[1] - b[1]);
+                if (pinchDistance > 0) updateZoom(zoom * distance / pinchDistance);
+                pinchDistance = distance;
+                return;
+            }
+        }
+        if (!isDragging || e.pointerId !== activePointer) return;
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
+        if (isCssModel()) {
+            const now = performance.now();
+            const elapsed = Math.max(now - lastMove, 16);
+            const speed = delta => Math.max(-0.7, Math.min(0.7, delta * 0.35 / elapsed));
+            velocityX = speed(-dy);
+            velocityZ = speed(dx);
+            lastMove = now;
+        }
         rotZ += dx * 0.35;
-        rotX = Math.max(18, Math.min(76, rotX - dy * 0.35));
+        tilt(-dy * 0.35);
         startX = e.clientX;
         startY = e.clientY;
         applyRigTransform();
     });
 
-    stage.addEventListener('pointerup', () => { isDragging = false; stage.classList.remove('is-dragging'); });
-    stage.addEventListener('pointercancel', () => { isDragging = false; stage.classList.remove('is-dragging'); });
-
-
-    stage.addEventListener("lostpointercapture", () => {
+    function endDrag() {
         isDragging = false;
+        activePointer = null;
         stage.classList.remove("is-dragging");
+    }
+    function finishPointer(event, cancelled = false) {
+        if (event.pointerType === "touch") {
+            const wasPinching = touchPoints.size > 1;
+            if (!touchPoints.delete(event.pointerId)) return;
+            pinchDistance = 0;
+            if (touchPoints.size === 1) {
+                const [[id, point]] = touchPoints;
+                activePointer = id;
+                startX = point[0];
+                startY = point[1];
+                isDragging = true;
+                stage.classList.add("is-dragging");
+                lastMove = performance.now();
+                if (!stage.hasPointerCapture(id)) stage.setPointerCapture(id);
+                return;
+            }
+            if (wasPinching || activePointer === event.pointerId) endDrag();
+            return;
+        }
+        if (activePointer !== event.pointerId || !isDragging) return;
+        endDrag();
+        if (!cancelled && isCssModel() && performance.now() - lastMove < 85 &&
+            Math.hypot(velocityX, velocityZ) > 0.012 &&
+            !matchMedia("(prefers-reduced-motion: reduce)").matches) spinAfterRelease();
+    }
+    stage.addEventListener("pointerup", event => finishPointer(event));
+    stage.addEventListener("pointercancel", event => finishPointer(event, true));
+    stage.addEventListener("lostpointercapture", event => {
+        if (event.pointerId === activePointer) endDrag();
+    });
+    stage.addEventListener("blanketviewchange", () => {
+        endDrag();
+        stopInertia();
+        if (isCssModel() && !otherViewAngles) {
+            otherViewAngles = [rotX, rotZ];
+            rotX = 52;
+            rotZ = -24;
+        } else if (!isCssModel() && otherViewAngles) {
+            [rotX, rotZ] = otherViewAngles;
+            otherViewAngles = null;
+        }
+        applyRigTransform();
     });
     stage.addEventListener("keydown", event => {
         if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home"].includes(event.key)) return;
         event.preventDefault();
+        stopInertia();
         if (event.key === "Home") { rotX = 52; rotZ = -24; }
         if (event.key === "ArrowLeft") rotZ -= 5;
         if (event.key === "ArrowRight") rotZ += 5;
-        if (event.key === "ArrowUp") rotX = Math.min(76, rotX + 5);
-        if (event.key === "ArrowDown") rotX = Math.max(18, rotX - 5);
+        if (event.key === "ArrowUp") tilt(5);
+        if (event.key === "ArrowDown") tilt(-5);
         applyRigTransform();
     });
     applyRigTransform();

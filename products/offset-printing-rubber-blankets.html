@@ -7,6 +7,9 @@
   <title>Printing Blankets | Moneda Technologies</title>
   <link rel="icon" href="../assets/moneda-icon.png" type="image/png">
   <link rel="stylesheet" href="../assets/prototype.css">
+  <script type="importmap">
+    { "imports": { "three": "../assets/vendor/three/build/three.module.min.js" } }
+  </script>
   <script type="module" src="../site.js"></script>
   <script type="module" src="../assets/catalogue.js?v=layered-blanket"></script>
   <script type="module" src="../assets/blanket-model.js?v=photo-viewer"></script>
@@ -28,6 +31,7 @@
           <div class="blanket-visual">
             <span class="blanket-category-watermark" aria-hidden="true">CONVENTIONAL</span>
             <div id="sheet-stage" class="sheet-stage" role="group" tabindex="0" aria-label="Interactive printing blanket model" aria-describedby="blanket-rotation-help">
+                <span class="blanket-model-loading" role="status">Loading 3D model…</span>
                 <div class="sheet-hover-float">
                     <div id="sheet-rig" class="sheet-rig" aria-hidden="true">
                         <div class="sheet-bottom"></div>

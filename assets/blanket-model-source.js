@@ -1,46 +1,53 @@
-let selection;
-let modelViewerModule;
+import { createCssBlanket, setCssBlanketZoom } from "./blanket-css-viewer.js";
+
+let viewer;
+let cssBlanket;
+let selection = 0;
+let selectedKey;
 
 export async function selectBlanketModel(rig, product, root) {
-  selection?.abort();
-  const controller = new AbortController();
-  selection = controller;
-  const { signal } = controller;
+  const modelConfig = product?.model;
+  const modelPath = ["glb", "gltf"].includes(modelConfig?.type) ? modelConfig.path : null;
+  const key = product?.id ?? null;
+  if (key === selectedKey) return;
+  selectedKey = key;
+  const request = ++selection;
   const stage = rig.closest(".sheet-stage");
-  stage.querySelector("model-viewer")?.remove();
-  rig.hidden = !product;
-  stage.dataset.viewer = product ? "layered" : "empty";
-  if (!product?.model3d || !["glb", "gltf"].includes(product.model3dFormat)) return;
+  viewer?.hide();
+  const wasCss = stage.dataset.viewer === "css-3d";
+  stage.dispatchEvent(new Event("blanketproductchange"));
+  cssBlanket?.remove();
+  cssBlanket = null;
+  if (modelConfig?.type === "css-3d") {
+    cssBlanket = createCssBlanket(modelConfig, product.name);
+    rig.hidden = true;
+    stage.append(cssBlanket);
+    stage.dataset.viewer = "css-3d";
+    stage._setBlanketZoom = zoom => setCssBlanketZoom(cssBlanket, zoom);
+    stage.dispatchEvent(new Event("blanketviewchange"));
+    return;
+  }
+  rig.hidden = !product || Boolean(modelPath);
+  stage._setBlanketZoom = null;
+  stage.dataset.viewer = modelPath ? "loading" : product ? "layered" : "empty";
+  if (wasCss) stage.dispatchEvent(new Event("blanketviewchange"));
+  if (!modelPath) return;
 
   try {
-    const url = new URL(product.model3d, root);
-    const availability = await fetch(url, { method: "HEAD", signal });
-    if (!availability.ok || availability.headers.get("content-type")?.includes("text/html")) return;
-    modelViewerModule ??= import("https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js")
-      .catch(error => { modelViewerModule = null; throw error; });
-    await modelViewerModule;
-    if (signal.aborted) return;
-
-    const viewer = document.createElement("model-viewer");
-    viewer.alt = product.name;
-    viewer.setAttribute("camera-orbit", stage.dataset.cameraOrbit || "0deg 52deg auto");
-    // Keep it measurable during loading so the renderer can initialize.
-    viewer.style.visibility = "hidden";
-    viewer.addEventListener("load", () => {
-      if (signal.aborted) return;
-      viewer.style.visibility = "";
-      rig.hidden = true;
-      stage.dataset.viewer = "model";
-    }, { once: true });
-    viewer.addEventListener("error", () => {
-      viewer.remove();
-      if (signal.aborted) return;
-      rig.hidden = false;
-      stage.dataset.viewer = "layered";
-    }, { once: true });
-    viewer.src = url.href;
-    stage.append(viewer);
-  } catch {
-    // The layered blanket stays visible when the file or renderer is unavailable.
+    const { createBlanketViewer, loadBlanket } = await import("./blanket-three-viewer.js");
+    if (request !== selection) return;
+    const url = new URL(modelPath, root);
+    const model = await loadBlanket(url.href);
+    if (request !== selection) return;
+    viewer ??= createBlanketViewer(stage);
+    viewer.show(model);
+    stage._setBlanketZoom = zoom => viewer.setZoom(zoom);
+    stage.dataset.viewer = "model";
+  } catch (error) {
+    if (request !== selection) return;
+    viewer?.hide();
+    rig.hidden = false;
+    stage.dataset.viewer = "layered";
+    console.warn("Unable to display the blanket model:", modelPath, error);
   }
 }

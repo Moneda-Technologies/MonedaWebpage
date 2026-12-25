@@ -1,155 +1,140 @@
 [
   {
     "id": "active-sf",
-    "slug": "active-sf",
     "name": "Active SF",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "conv",
-    "type": "Conventional High Performance",
-    "thickness": "1.95 mm",
+    "brand": "M-TECH",
+    "shortDescription": "Conventional High Performance",
     "image": "assets/Blankets/Active SF.png",
     "imageAlt": "Active SF printing blanket",
-    "thumbnail": "assets/Blankets/Active SF.png",
-    "imageMapping": {
-      "corners": [
-        [
-          0.0763888888888889,
-          0.4849537037037037
-        ],
-        [
-          0.5,
-          0.25925925925925924
-        ],
-        [
-          0.9227430555555556,
-          0.4849537037037037
-        ],
-        [
-          0.4991319444444444,
-          0.7719907407407407
-        ]
-      ],
-      "source": "assets/Blankets/Active SF.png"
+    "thickness": "1.95 mm",
+    "application": "Sheet-fed",
+    "applicationDetails": "Commercial / Packaging",
+    "tds": "downloads/Blankets/TDS_ACTIVE_SF_EN_2024 (1).pdf",
+    "tdsTitle": "Active SF Technical Data Sheet",
+    "tdsLanguage": "English",
+    "inkCompatibility": "Conventional",
+    "inkPosition": 15,
+    "dotSharpness": 92,
+    "durabilityDustResistance": 84,
+    "pressSpeedRating": 86,
+    "performanceTier": "PRO",
+    "model": {
+      "type": "css-3d",
+      "width": 100,
+      "depth": 70,
+      "layers": [
+        {
+          "color": "#1265A1",
+          "edgeColor": "#08648F",
+          "thickness": 0.69
+        },
+        {
+          "color": "#E2D5B8",
+          "texture": "weave",
+          "thickness": 0.21
+        },
+        {
+          "color": "#242527",
+          "thickness": 1.16
+        },
+        {
+          "color": "#D9CBB0",
+          "texture": "weave",
+          "thickness": 0.64
+        }
+      ]
     },
-    "category": "Conventional",
-    "shortDescription": "Conventional High Performance",
-    "description": "Conventional High Performance",
-    "pressApplication": "Sheet-fed",
     "technicalCharacteristics": [
       "Sharp dot transfer & smooth solids",
       "Excellent paper release",
       "High resistance to paper dust & edge cuts"
-    ],
-    "tdsAvailable": false,
-    "tdsPath": null,
-    "additionalDocuments": [],
-    "displayOrder": 1,
-    "active": true,
-    "model3d": null,
-    "model3dFormat": null,
-    "pressType": "Sheet-fed",
-    "performanceTier": null,
-    "inkCompatibility": null,
-    "performance": {
-        "dotSharpness": null,
-        "durabilityDustResistance": null,
-        "pressSpeedRating": null
-    },
-    "application": null,
-    "quoteEnabled": true,
-    "brand": "M-TECH"
+    ]
   },
   {
     "id": "active-prime",
-    "slug": "active-prime",
     "name": "Active Prime",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "conv",
-    "type": "Premium Conventional High Speed",
-    "thickness": "1.95 mm",
-    "image": "assets/blanket-placeholder.png",
-    "thumbnail": "assets/blanket-placeholder.png",
-    "imageAlt": "Active Prime temporary blue blanket placeholder",
-    "imageMapping": {
-      "corners": [
-        [
-          0.23111979166666666,
-          0.1884765625
-        ],
-        [
-          0.9440104166666666,
-          0.3173828125
-        ],
-        [
-          0.8528645833333334,
-          0.7373046875
-        ],
-        [
-          0.0390625,
-          0.6591796875
-        ]
-      ],
-      "source": "assets/blanket-placeholder.png"
-    },
-    "category": "Conventional",
+    "brand": "M-TECH",
     "shortDescription": "Premium Conventional High Speed",
-    "description": "Premium Conventional High Speed",
-    "pressApplication": "Sheet-fed",
+    "image": "assets/blanket-placeholder.png",
+    "imageAlt": "Active Prime temporary blue blanket placeholder",
+    "thickness": "1.95 mm",
+    "application": "Sheet-fed",
+    "applicationDetails": "High-speed printing",
+    "tds": null,
+    "inkCompatibility": "Conventional / Hybrid / UV",
+    "inkRange": [
+      0,
+      100
+    ],
     "technicalCharacteristics": [
       "Hybrid ink capable (Conv. / UV)",
       "Micro-ground surface finish",
       "Controlled elongation & solvent resistant"
-    ],
-    "tdsAvailable": false,
-    "tdsPath": null,
-    "additionalDocuments": [],
-    "displayOrder": 2,
-    "active": true,
-    "model3d": null,
-    "model3dFormat": null,
-    "pressType": "Sheet-fed",
-    "performanceTier": null,
-    "inkCompatibility": {
-        "label": "Conventional / Hybrid / UV",
-        "min": 0,
-        "max": 2
-    },
-    "performance": {
-        "dotSharpness": null,
-        "durabilityDustResistance": null,
-        "pressSpeedRating": null
-    },
-    "application": "High-speed printing",
-    "quoteEnabled": true,
-    "brand": "M-TECH"
+    ]
   },
   {
     "id": "magnum-sf",
     "name": "MAGNUM SF",
-    "slug": "magnum-sf",
     "categoryId": "offset-printing-rubber-blankets",
+    "group": "conv",
     "brand": "M Tech",
     "shortDescription": "Sheet-fed offset printing blanket for packaging.",
     "description": "MAGNUM SF is a blue offset printing blanket designed for sheet-fed packaging work. It is suitable for conventional ink and hybrid printing.",
+    "type": "High Quality Packaging Blanket",
     "image": "assets/blanket-placeholder.png",
     "imageAlt": "MAGNUM SF temporary blue blanket placeholder",
-    "applications": "Sheet-fed packaging and hybrid printing. Consult the technical data sheet for ink compatibility and mounting guidance.",
-    "relatedProductIds": [
-      "m-pack-paper"
+    "thickness": "1.95 mm",
+    "application": "Sheet-fed",
+    "applicationDetails": "Sheet-fed packaging and hybrid printing",
+    "tds": "downloads/Blankets/magnum-sf-tds.pdf",
+    "tdsTitle": "MAGNUM SF Technical Data Sheet",
+    "tdsLanguage": "EN",
+    "tdsSourcePath": "/TDS Files 2025/TDS_MAGNUM_SF_EN_2024.pdf",
+    "inkCompatibility": "Conv / Hybrid",
+    "inkRange": [
+      0,
+      50
     ],
-    "active": true,
-    "sortOrder": 1,
-    "gallery": [
-      {
-        "path": "assets/magnum-sf.webp",
-        "alt": "Moneda MAGNUM SF rubber blanket"
-      }
+    "dotSharpness": 89,
+    "durabilityDustResistance": 94,
+    "pressSpeedRating": 84,
+    "performanceTier": "PRO+",
+    "model": {
+      "type": "css-3d",
+      "width": 100,
+      "depth": 70,
+      "layers": [
+        {
+          "color": "#50A7CF",
+          "edgeColor": "#117EB9",
+          "thickness": 0.65
+        },
+        {
+          "color": "#E6DCC3",
+          "texture": "weave",
+          "thickness": 0.2
+        },
+        {
+          "color": "#262628",
+          "thickness": 1.2
+        },
+        {
+          "color": "#DED0B5",
+          "texture": "weave",
+          "thickness": 0.65
+        }
+      ]
+    },
+    "technicalCharacteristics": [
+      "Quick paper / board release",
+      "High resistance to edge cutting",
+      "Excellent ink transfer ability"
     ],
     "technicalSpecifications": [
-      {
-        "label": "Nominal thickness",
-        "value": "1.95 mm"
-      },
       {
         "label": "Compressibility at 1,350 kPa",
         "value": "0.220 mm"
@@ -159,137 +144,52 @@
         "value": "82 Shore A"
       }
     ],
-    "bannerImage": "assets/magnum-sf-banner.webp",
-    "group": "conv",
-    "type": "High Quality Packaging Blanket",
-    "thickness": "1.95 mm",
-    "thumbnail": "assets/blanket-placeholder.png",
-    "imageMapping": {
-      "corners": [
-        [
-          0.23111979166666666,
-          0.1884765625
-        ],
-        [
-          0.9440104166666666,
-          0.3173828125
-        ],
-        [
-          0.8528645833333334,
-          0.7373046875
-        ],
-        [
-          0.0390625,
-          0.6591796875
-        ]
-      ],
-      "source": "assets/blanket-placeholder.png"
-    },
-    "category": "Conventional",
-    "pressApplication": "Sheet-fed",
-    "technicalCharacteristics": [
-      "Quick paper / board release",
-      "High resistance to edge cutting",
-      "Excellent ink transfer ability"
+    "applications": "Sheet-fed packaging and hybrid printing. Consult the technical data sheet for ink compatibility and mounting guidance.",
+    "relatedProductIds": [
+      "m-pack-paper"
     ],
-    "tdsAvailable": true,
-    "tdsPath": "downloads/magnum-sf-tds.pdf",
-    "tdsTitle": "MAGNUM SF Technical Data Sheet",
-    "tdsLanguage": "EN",
-    "tdsSourcePath": "/TDS Files 2025/TDS_MAGNUM_SF_EN_2024.pdf",
-    "additionalDocuments": [],
-    "displayOrder": 3,
-    "model3d": null,
-    "model3dFormat": null,
-    "pressType": "Sheet-fed",
-    "performanceTier": null,
-    "inkCompatibility": {
-        "label": "Conv / Hybrid",
-        "min": 0,
-        "max": 1
-    },
-    "performance": {
-        "dotSharpness": null,
-        "durabilityDustResistance": null,
-        "pressSpeedRating": null
-    },
-    "application": "Sheet-fed packaging and hybrid printing",
-    "quoteEnabled": true
+    "gallery": [
+      {
+        "path": "assets/magnum-sf.webp",
+        "alt": "Moneda MAGNUM SF rubber blanket"
+      }
+    ],
+    "bannerImage": "assets/magnum-sf-banner.webp"
   },
   {
     "id": "sf-db6",
-    "slug": "sf-db6",
     "name": "SF DB6",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "conv",
-    "type": "Superior Durability Packaging",
-    "thickness": "1.95 mm",
-    "image": "assets/blanket-placeholder.png",
-    "thumbnail": "assets/blanket-placeholder.png",
-    "imageAlt": "SF DB6 temporary blue blanket placeholder",
-    "imageMapping": {
-      "corners": [
-        [
-          0.23111979166666666,
-          0.1884765625
-        ],
-        [
-          0.9440104166666666,
-          0.3173828125
-        ],
-        [
-          0.8528645833333334,
-          0.7373046875
-        ],
-        [
-          0.0390625,
-          0.6591796875
-        ]
-      ],
-      "source": "assets/blanket-placeholder.png"
-    },
-    "category": "Conventional",
+    "brand": "M-TECH",
     "shortDescription": "Superior Durability Packaging",
-    "description": "Superior Durability Packaging",
-    "pressApplication": "Sheet-fed",
+    "image": "assets/blanket-placeholder.png",
+    "imageAlt": "SF DB6 temporary blue blanket placeholder",
+    "thickness": "1.95 mm",
+    "application": "Sheet-fed",
+    "tds": null,
     "technicalCharacteristics": [
       "High solvent resistance",
       "Uniform pressure across press formats",
       "Excellent recovery from board damage"
-    ],
-    "tdsAvailable": false,
-    "tdsPath": null,
-    "additionalDocuments": [],
-    "displayOrder": 4,
-    "active": true,
-    "model3d": null,
-    "model3dFormat": null,
-    "pressType": "Sheet-fed",
-    "performanceTier": null,
-    "inkCompatibility": null,
-    "performance": {
-        "dotSharpness": null,
-        "durabilityDustResistance": null,
-        "pressSpeedRating": null
-    },
-    "application": null,
-    "quoteEnabled": true,
-    "brand": "M-TECH"
+    ]
   },
   {
     "id": "wash-fc",
     "name": "WASH FC",
-    "slug": "wash-fc",
     "categoryId": "press-room-chemicals",
+    "group": "washing",
     "brand": "M Tech",
     "shortDescription": "Water-miscible blanket and roller wash for sheet-fed presses.",
     "description": "WASH FC is a water-miscible blanket and roller wash with medium drying properties, developed for sheet-fed applications.",
+    "type": "Blanket and roller wash",
     "image": "assets/wash-fc.webp",
     "imageAlt": "Moneda WASH FC product image",
-    "applications": "Cleaning blankets and rollers in sheet-fed printing. Refer to the technical data sheet for use and handling guidance.",
-    "active": true,
-    "sortOrder": 2,
-    "gallery": [],
+    "application": "Sheet-fed",
+    "tds": "downloads/wash-fc-tds.pdf",
+    "tdsTitle": "WASH FC Technical Data Sheet",
+    "tdsLanguage": "EN",
+    "tdsSourcePath": "/TDS - Wash FC.pdf",
     "technicalSpecifications": [
       {
         "label": "Flash point",
@@ -300,32 +200,34 @@
         "value": "1, 2, 5, 25, 200 and 1,000 L"
       }
     ],
-    "technicalDocuments": [],
-    "printing_application": "sheetfed",
-    "bannerImage": "assets/wash-fc-banner.webp",
-    "tds_available": true,
-    "tds_files": [
-      {
-        "name": "WASH FC Technical Data Sheet",
-        "path": "downloads/wash-fc-tds.pdf",
-        "language": "EN",
-        "sourcePath": "/TDS - Wash FC.pdf"
-      }
-    ],
-    "group": "washing",
-    "type": "Blanket and roller wash"
+    "applications": "Cleaning blankets and rollers in sheet-fed printing. Refer to the technical data sheet for use and handling guidance.",
+    "bannerImage": "assets/wash-fc-banner.webp"
   },
   {
     "id": "m-pack-paper",
     "name": "M-Pack Underpacking Paper",
-    "slug": "m-pack-paper",
-    "page": "products/m-pack.html",
     "categoryId": "underpacking-solutions",
+    "group": "mpack",
     "brand": "M-Pack",
     "shortDescription": "Calibrated underpacking paper for offset printing.",
     "description": "Calibrated paper sheets help achieve the cylinder packing specified by the press manufacturer.",
+    "type": "Calibrated underpacking paper",
     "image": "assets/m-pack-paper.webp",
     "imageAlt": "Colour-coded M-Pack calibrated paper sheets",
+    "application": "Sheet-fed",
+    "tds": null,
+    "documents": [
+      {
+        "title": "M-Pack Underpacking Paper Thickness Guide",
+        "description": "Reference guide based on Moneda’s published thickness chart.",
+        "path": "downloads/m-pack-paper-thickness-guide.pdf"
+      }
+    ],
+    "applications": "Use beneath rubber blankets on offset presses. Select the thickness recommended in the press manufacturer’s manual.",
+    "relatedProductIds": [
+      "magnum-sf"
+    ],
+    "bannerImage": "assets/m-pack-banner.webp",
     "imageFit": "cover",
     "benefits": [
       "Uniform thickness across each sheet",
@@ -336,824 +238,351 @@
       "alt": "Moneda’s original colour-coded M-Pack Paper thickness diagram",
       "caption": "Original Moneda thickness diagram. Use the published µm values above. The 75 µm swatch contains a misprinted millimetre value. Its equivalent is 0.075 mm."
     },
-    "applications": "Use beneath rubber blankets on offset presses. Select the thickness recommended in the press manufacturer’s manual.",
-    "relatedProductIds": [
-      "magnum-sf"
-    ],
-    "active": true,
-    "sortOrder": 3,
-    "gallery": [],
-    "technicalSpecifications": [
-      {
-        "label": "Published thicknesses",
-        "values": [
-          50,
-          75,
-          100,
-          125,
-          150,
-          175,
-          200,
-          250,
-          300,
-          350,
-          400,
-          500
-        ],
-        "unit": "µm"
-      }
-    ],
-    "technicalDocuments": [
-      {
-        "title": "M-Pack Underpacking Paper Thickness Guide",
-        "description": "Reference guide based on Moneda’s published thickness chart.",
-        "path": "downloads/m-pack-paper-thickness-guide.pdf",
-        "viewEnabled": true,
-        "downloadEnabled": true
-      }
-    ],
-    "printing_application": "sheetfed",
-    "bannerImage": "assets/m-pack-banner.webp",
-    "tds_available": false,
-    "tds_files": [],
     "logo": "assets/m-pack-logo.svg",
     "bannerHeading": "Precision Underpacking for Superior Offset Printing",
     "bannerDescription": "Calibrated underpacking solutions engineered for consistent cylinder packing and precise printing performance.",
-    "group": "mpack",
-    "type": "Calibrated underpacking paper"
+    "underpackingSizes": [
+      {
+        "microns": 50,
+        "mm": "0.050",
+        "thou": 2,
+        "color": "yellow-400"
+      },
+      {
+        "microns": 75,
+        "mm": "0.075",
+        "thou": 3,
+        "color": "orange-400"
+      },
+      {
+        "microns": 100,
+        "mm": "0.100",
+        "thou": 4,
+        "color": "red-500"
+      },
+      {
+        "microns": 125,
+        "mm": "0.125",
+        "thou": 5,
+        "color": "emerald-500"
+      },
+      {
+        "microns": 150,
+        "mm": "0.150",
+        "thou": 6,
+        "color": "sky-500"
+      },
+      {
+        "microns": 175,
+        "mm": "0.175",
+        "thou": 7,
+        "color": "indigo-500"
+      },
+      {
+        "microns": 200,
+        "mm": "0.200",
+        "thou": 8,
+        "color": "purple-500"
+      },
+      {
+        "microns": 250,
+        "mm": "0.250",
+        "thou": 10,
+        "color": "pink-500"
+      },
+      {
+        "microns": 300,
+        "mm": "0.300",
+        "thou": 12,
+        "color": "amber-700"
+      },
+      {
+        "microns": 350,
+        "mm": "0.350",
+        "thou": 14,
+        "color": "slate-500"
+      },
+      {
+        "microns": 400,
+        "mm": "0.400",
+        "thou": 16,
+        "color": "teal-600"
+      },
+      {
+        "microns": 500,
+        "mm": "0.500",
+        "thou": 20,
+        "color": "navy-900"
+      }
+    ],
+    "rollWidths": [
+      "765 mm (30\")",
+      "795 mm (32\")",
+      "880 mm (35\")",
+      "1150 mm (46\")",
+      "1240 mm (48\")",
+      "1320 mm (52\")",
+      "1540 mm (60\")"
+    ]
   },
   {
     "id": "active-uv-k",
-    "slug": "active-uv-k",
     "name": "Active UV K",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "uv",
-    "type": "High Performance UV Blanket",
-    "thickness": "1.95 mm",
-    "image": "assets/blanket-placeholder.png",
-    "thumbnail": "assets/blanket-placeholder.png",
-    "imageAlt": "Active UV K temporary blue blanket placeholder",
-    "imageMapping": {
-      "corners": [
-        [
-          0.23111979166666666,
-          0.1884765625
-        ],
-        [
-          0.9440104166666666,
-          0.3173828125
-        ],
-        [
-          0.8528645833333334,
-          0.7373046875
-        ],
-        [
-          0.0390625,
-          0.6591796875
-        ]
-      ],
-      "source": "assets/blanket-placeholder.png"
-    },
-    "category": "UV & Combi",
+    "brand": "M-TECH",
     "shortDescription": "High Performance UV Blanket",
-    "description": "High Performance UV Blanket",
-    "pressApplication": "Sheet-fed",
+    "image": "assets/blanket-placeholder.png",
+    "imageAlt": "Active UV K temporary blue blanket placeholder",
+    "thickness": "1.95 mm",
+    "application": "Sheet-fed",
+    "tds": null,
+    "inkCompatibility": "UV",
+    "inkRange": [
+      100,
+      100
+    ],
     "technicalCharacteristics": [
       "EPDM micro-ground surface",
       "Easy wipe-clean of paper dust",
       "Quick paper / board release"
-    ],
-    "tdsAvailable": false,
-    "tdsPath": null,
-    "additionalDocuments": [],
-    "displayOrder": 5,
-    "active": true,
-    "model3d": null,
-    "model3dFormat": null,
-    "pressType": "Sheet-fed",
-    "performanceTier": null,
-    "inkCompatibility": {
-        "label": "UV",
-        "min": 2,
-        "max": 2
-    },
-    "performance": {
-        "dotSharpness": null,
-        "durabilityDustResistance": null,
-        "pressSpeedRating": null
-    },
-    "application": null,
-    "quoteEnabled": true,
-    "brand": "M-TECH"
+    ]
   },
   {
     "id": "magnum-uv",
-    "slug": "magnum-uv",
     "name": "Magnum UV",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "uv",
-    "type": "EPDM Surface Blanket",
-    "thickness": "1.95 mm",
-    "image": "assets/blanket-placeholder.png",
-    "thumbnail": "assets/blanket-placeholder.png",
-    "imageAlt": "Magnum UV temporary blue blanket placeholder",
-    "imageMapping": {
-      "corners": [
-        [
-          0.23111979166666666,
-          0.1884765625
-        ],
-        [
-          0.9440104166666666,
-          0.3173828125
-        ],
-        [
-          0.8528645833333334,
-          0.7373046875
-        ],
-        [
-          0.0390625,
-          0.6591796875
-        ]
-      ],
-      "source": "assets/blanket-placeholder.png"
-    },
-    "category": "UV & Combi",
+    "brand": "M-TECH",
     "shortDescription": "EPDM Surface Blanket",
-    "description": "EPDM Surface Blanket",
-    "pressApplication": "Sheet-fed",
+    "image": "assets/blanket-placeholder.png",
+    "imageAlt": "Magnum UV temporary blue blanket placeholder",
+    "thickness": "1.95 mm",
+    "application": "Sheet-fed",
+    "tds": null,
+    "inkCompatibility": "UV",
+    "inkRange": [
+      100,
+      100
+    ],
     "technicalCharacteristics": [
       "UV-compatible EPDM top layer",
       "Smooth printing of solids",
       "High resistance against edge cutting"
-    ],
-    "tdsAvailable": false,
-    "tdsPath": null,
-    "additionalDocuments": [],
-    "displayOrder": 6,
-    "active": true,
-    "model3d": null,
-    "model3dFormat": null,
-    "pressType": "Sheet-fed",
-    "performanceTier": null,
-    "inkCompatibility": {
-        "label": "UV",
-        "min": 2,
-        "max": 2
-    },
-    "performance": {
-        "dotSharpness": null,
-        "durabilityDustResistance": null,
-        "pressSpeedRating": null
-    },
-    "application": null,
-    "quoteEnabled": true,
-    "brand": "M-TECH"
+    ]
   },
   {
     "id": "magnum-duo",
-    "slug": "magnum-duo",
     "name": "Magnum Duo",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "uv",
-    "type": "Combi Printing Blanket",
-    "thickness": "1.95 mm",
-    "image": "assets/blanket-placeholder.png",
-    "thumbnail": "assets/blanket-placeholder.png",
-    "imageAlt": "Magnum Duo temporary blue blanket placeholder",
-    "imageMapping": {
-      "corners": [
-        [
-          0.23111979166666666,
-          0.1884765625
-        ],
-        [
-          0.9440104166666666,
-          0.3173828125
-        ],
-        [
-          0.8528645833333334,
-          0.7373046875
-        ],
-        [
-          0.0390625,
-          0.6591796875
-        ]
-      ],
-      "source": "assets/blanket-placeholder.png"
-    },
-    "category": "UV & Combi",
+    "brand": "M-TECH",
     "shortDescription": "Combi Printing Blanket",
-    "description": "Combi Printing Blanket",
-    "pressApplication": "Sheet-fed",
+    "image": "assets/blanket-placeholder.png",
+    "imageAlt": "Magnum Duo temporary blue blanket placeholder",
+    "thickness": "1.95 mm",
+    "application": "Sheet-fed",
+    "tds": null,
+    "inkCompatibility": "Conv / Hybrid",
+    "inkRange": [
+      0,
+      50
+    ],
     "technicalCharacteristics": [
       "Conventional & hybrid ink compatible",
       "Thicker compressible layer",
       "Reduced piling and linting"
-    ],
-    "tdsAvailable": false,
-    "tdsPath": null,
-    "additionalDocuments": [],
-    "displayOrder": 7,
-    "active": true,
-    "model3d": null,
-    "model3dFormat": null,
-    "pressType": "Sheet-fed",
-    "performanceTier": null,
-    "inkCompatibility": {
-        "label": "Conv / Hybrid",
-        "min": 0,
-        "max": 1
-    },
-    "performance": {
-        "dotSharpness": null,
-        "durabilityDustResistance": null,
-        "pressSpeedRating": null
-    },
-    "application": null,
-    "quoteEnabled": true,
-    "brand": "M-TECH"
+    ]
   },
   {
     "id": "metal-uv",
-    "slug": "metal-uv",
     "name": "Metal UV",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "uv",
-    "type": "Metal Printing EPDM Blanket",
-    "thickness": "1.95 mm",
-    "image": "assets/blanket-placeholder.png",
-    "thumbnail": "assets/blanket-placeholder.png",
-    "imageAlt": "Metal UV temporary blue blanket placeholder",
-    "imageMapping": {
-      "corners": [
-        [
-          0.23111979166666666,
-          0.1884765625
-        ],
-        [
-          0.9440104166666666,
-          0.3173828125
-        ],
-        [
-          0.8528645833333334,
-          0.7373046875
-        ],
-        [
-          0.0390625,
-          0.6591796875
-        ]
-      ],
-      "source": "assets/blanket-placeholder.png"
-    },
-    "category": "UV & Combi",
+    "brand": "M-TECH",
     "shortDescription": "Metal Printing EPDM Blanket",
-    "description": "Metal Printing EPDM Blanket",
-    "pressApplication": "Sheet-fed",
+    "image": "assets/blanket-placeholder.png",
+    "imageAlt": "Metal UV temporary blue blanket placeholder",
+    "thickness": "1.95 mm",
+    "application": "Sheet-fed",
+    "tds": null,
     "technicalCharacteristics": [
       "Consistent gauge thickness",
       "Highly compressible construction",
       "Easy and efficient cleaning"
-    ],
-    "tdsAvailable": false,
-    "tdsPath": null,
-    "additionalDocuments": [],
-    "displayOrder": 8,
-    "active": true,
-    "model3d": null,
-    "model3dFormat": null,
-    "pressType": "Sheet-fed",
-    "performanceTier": null,
-    "inkCompatibility": null,
-    "performance": {
-        "dotSharpness": null,
-        "durabilityDustResistance": null,
-        "pressSpeedRating": null
-    },
-    "application": null,
-    "quoteEnabled": true,
-    "brand": "M-TECH"
+    ]
   },
   {
     "id": "web-x-press-g3",
-    "slug": "web-x-press-g3",
     "name": "Web X Press G3",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "web",
-    "type": "Cold-Set | Heat-Set Web Blanket",
-    "thickness": "1.70 / 1.95 mm",
-    "image": "assets/blanket-placeholder.png",
-    "thumbnail": "assets/blanket-placeholder.png",
-    "imageAlt": "Web X Press G3 temporary blue blanket placeholder",
-    "imageMapping": {
-      "corners": [
-        [
-          0.23111979166666666,
-          0.1884765625
-        ],
-        [
-          0.9440104166666666,
-          0.3173828125
-        ],
-        [
-          0.8528645833333334,
-          0.7373046875
-        ],
-        [
-          0.0390625,
-          0.6591796875
-        ]
-      ],
-      "source": "assets/blanket-placeholder.png"
-    },
-    "category": "Web & Newspaper",
+    "brand": "M-TECH",
     "shortDescription": "Cold-Set | Heat-Set Web Blanket",
-    "description": "Cold-Set | Heat-Set Web Blanket",
-    "pressApplication": "Web-fed",
+    "image": "assets/blanket-placeholder.png",
+    "imageAlt": "Web X Press G3 temporary blue blanket placeholder",
+    "thickness": "1.70 / 1.95 mm",
+    "application": "Web-fed",
+    "applicationDetails": "Cold-set and heat-set web printing",
+    "tds": null,
     "technicalCharacteristics": [
       "Closed-cell compressible layer with high dimensional stability",
       "Sharp dot reproduction & resists solvent penetration"
-    ],
-    "tdsAvailable": false,
-    "tdsPath": null,
-    "additionalDocuments": [],
-    "displayOrder": 9,
-    "active": true,
-    "model3d": null,
-    "model3dFormat": null,
-    "pressType": "Web-fed",
-    "performanceTier": null,
-    "inkCompatibility": null,
-    "performance": {
-        "dotSharpness": null,
-        "durabilityDustResistance": null,
-        "pressSpeedRating": null
-    },
-    "application": "Cold-set and heat-set web printing",
-    "quoteEnabled": true,
-    "brand": "M-TECH"
+    ]
   },
   {
     "id": "web-primo-g8",
-    "slug": "web-primo-g8",
     "name": "Web Primo G8",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "web",
-    "type": "Cold-Set High Speed Web Blanket",
-    "thickness": "1.70 / 1.95 mm",
-    "image": "assets/blanket-placeholder.png",
-    "thumbnail": "assets/blanket-placeholder.png",
-    "imageAlt": "Web Primo G8 temporary blue blanket placeholder",
-    "imageMapping": {
-      "corners": [
-        [
-          0.23111979166666666,
-          0.1884765625
-        ],
-        [
-          0.9440104166666666,
-          0.3173828125
-        ],
-        [
-          0.8528645833333334,
-          0.7373046875
-        ],
-        [
-          0.0390625,
-          0.6591796875
-        ]
-      ],
-      "source": "assets/blanket-placeholder.png"
-    },
-    "category": "Web & Newspaper",
+    "brand": "M-TECH",
     "shortDescription": "Cold-Set High Speed Web Blanket",
-    "description": "Cold-Set High Speed Web Blanket",
-    "pressApplication": "Web-fed",
+    "image": "assets/blanket-placeholder.png",
+    "imageAlt": "Web Primo G8 temporary blue blanket placeholder",
+    "thickness": "1.70 / 1.95 mm",
+    "application": "Web-fed",
+    "applicationDetails": "High-speed cold-set web printing",
+    "tds": null,
     "technicalCharacteristics": [
       "Precise dot transfer & smooth solid areas",
       "High durability against paper dust with low abrasion"
-    ],
-    "tdsAvailable": false,
-    "tdsPath": null,
-    "additionalDocuments": [],
-    "displayOrder": 10,
-    "active": true,
-    "model3d": null,
-    "model3dFormat": null,
-    "pressType": "Web-fed",
-    "performanceTier": null,
-    "inkCompatibility": null,
-    "performance": {
-        "dotSharpness": null,
-        "durabilityDustResistance": null,
-        "pressSpeedRating": null
-    },
-    "application": "High-speed cold-set web printing",
-    "quoteEnabled": true,
-    "brand": "M-TECH"
+    ]
   },
   {
     "id": "strip-plate-poly",
-    "slug": "strip-plate-poly",
     "name": "Strip Plate Poly",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "coating",
-    "type": "Partial & full spot coating plate",
-    "thickness": "1.15 / 1.35 / 1.95 mm",
-    "image": "assets/blanket-placeholder.png",
-    "thumbnail": "assets/blanket-placeholder.png",
-    "imageAlt": "Strip Plate Poly temporary blue blanket placeholder",
-    "imageMapping": {
-      "corners": [
-        [
-          0.23111979166666666,
-          0.1884765625
-        ],
-        [
-          0.9440104166666666,
-          0.3173828125
-        ],
-        [
-          0.8528645833333334,
-          0.7373046875
-        ],
-        [
-          0.0390625,
-          0.6591796875
-        ]
-      ],
-      "source": "assets/blanket-placeholder.png"
-    },
-    "category": "Coating Plates & Blankets",
+    "brand": "M-TECH",
     "shortDescription": "Partial & full spot coating plate",
-    "description": "Partial & full spot coating plate",
-    "pressApplication": null,
+    "image": "assets/blanket-placeholder.png",
+    "imageAlt": "Strip Plate Poly temporary blue blanket placeholder",
+    "thickness": "1.15 / 1.35 / 1.95 mm",
+    "tds": null,
     "technicalCharacteristics": [
       "Hydrophilic thermoplastic stripping layer",
       "2-ply polyester carrier, highly reusable"
-    ],
-    "tdsAvailable": false,
-    "tdsPath": null,
-    "additionalDocuments": [],
-    "displayOrder": 11,
-    "active": true,
-    "model3d": null,
-    "model3dFormat": null,
-    "pressType": null,
-    "performanceTier": null,
-    "inkCompatibility": null,
-    "performance": {
-        "dotSharpness": null,
-        "durabilityDustResistance": null,
-        "pressSpeedRating": null
-    },
-    "application": null,
-    "quoteEnabled": true,
-    "brand": "M-TECH"
+    ]
   },
   {
     "id": "strip-plate-pl-flx",
-    "slug": "strip-plate-pl-flx",
     "name": "Strip Plate PL FLX",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "coating",
-    "type": "Flexible spot coating plate",
-    "thickness": "1.15 / 1.35 mm",
-    "image": "assets/blanket-placeholder.png",
-    "thumbnail": "assets/blanket-placeholder.png",
-    "imageAlt": "Strip Plate PL FLX temporary blue blanket placeholder",
-    "imageMapping": {
-      "corners": [
-        [
-          0.23111979166666666,
-          0.1884765625
-        ],
-        [
-          0.9440104166666666,
-          0.3173828125
-        ],
-        [
-          0.8528645833333334,
-          0.7373046875
-        ],
-        [
-          0.0390625,
-          0.6591796875
-        ]
-      ],
-      "source": "assets/blanket-placeholder.png"
-    },
-    "category": "Coating Plates & Blankets",
+    "brand": "M-TECH",
     "shortDescription": "Flexible spot coating plate",
-    "description": "Flexible spot coating plate",
-    "pressApplication": null,
+    "image": "assets/blanket-placeholder.png",
+    "imageAlt": "Strip Plate PL FLX temporary blue blanket placeholder",
+    "thickness": "1.15 / 1.35 mm",
+    "tds": null,
     "technicalCharacteristics": [
       "Low ink build-up & quick cleaning",
       "100% Aqueous / up to 30% UV varnish"
-    ],
-    "tdsAvailable": false,
-    "tdsPath": null,
-    "additionalDocuments": [],
-    "displayOrder": 12,
-    "active": true,
-    "model3d": null,
-    "model3dFormat": null,
-    "pressType": null,
-    "performanceTier": null,
-    "inkCompatibility": null,
-    "performance": {
-        "dotSharpness": null,
-        "durabilityDustResistance": null,
-        "pressSpeedRating": null
-    },
-    "application": null,
-    "quoteEnabled": true,
-    "brand": "M-TECH"
+    ]
   },
   {
     "id": "strip-plate-uv-blk",
-    "slug": "strip-plate-uv-blk",
     "name": "Strip Plate UV BLK",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "coating",
-    "type": "Patented black PVC layer for UV",
-    "thickness": "1.15 / 1.35 mm",
-    "image": "assets/blanket-placeholder.png",
-    "thumbnail": "assets/blanket-placeholder.png",
-    "imageAlt": "Strip Plate UV BLK temporary blue blanket placeholder",
-    "imageMapping": {
-      "corners": [
-        [
-          0.23111979166666666,
-          0.1884765625
-        ],
-        [
-          0.9440104166666666,
-          0.3173828125
-        ],
-        [
-          0.8528645833333334,
-          0.7373046875
-        ],
-        [
-          0.0390625,
-          0.6591796875
-        ]
-      ],
-      "source": "assets/blanket-placeholder.png"
-    },
-    "category": "Coating Plates & Blankets",
+    "brand": "M-TECH",
     "shortDescription": "Patented black PVC layer for UV",
-    "description": "Patented black PVC layer for UV",
-    "pressApplication": null,
+    "image": "assets/blanket-placeholder.png",
+    "imageAlt": "Strip Plate UV BLK temporary blue blanket placeholder",
+    "thickness": "1.15 / 1.35 mm",
+    "tds": null,
     "technicalCharacteristics": [
       "100% UV varnish compatible",
       "Deep relief for sharp spot coating"
-    ],
-    "tdsAvailable": false,
-    "tdsPath": null,
-    "additionalDocuments": [],
-    "displayOrder": 13,
-    "active": true,
-    "model3d": null,
-    "model3dFormat": null,
-    "pressType": null,
-    "performanceTier": null,
-    "inkCompatibility": null,
-    "performance": {
-        "dotSharpness": null,
-        "durabilityDustResistance": null,
-        "pressSpeedRating": null
-    },
-    "application": null,
-    "quoteEnabled": true,
-    "brand": "M-TECH"
+    ]
   },
   {
     "id": "ez-peel",
-    "slug": "ez-peel",
     "name": "EZ Peel",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "coating",
-    "type": "Strippable Coating Blanket",
-    "thickness": "1.95 mm",
-    "image": "assets/blanket-placeholder.png",
-    "thumbnail": "assets/blanket-placeholder.png",
-    "imageAlt": "EZ Peel temporary blue blanket placeholder",
-    "imageMapping": {
-      "corners": [
-        [
-          0.23111979166666666,
-          0.1884765625
-        ],
-        [
-          0.9440104166666666,
-          0.3173828125
-        ],
-        [
-          0.8528645833333334,
-          0.7373046875
-        ],
-        [
-          0.0390625,
-          0.6591796875
-        ]
-      ],
-      "source": "assets/blanket-placeholder.png"
-    },
-    "category": "Coating Plates & Blankets",
+    "brand": "M-TECH",
     "shortDescription": "Strippable Coating Blanket",
-    "description": "Strippable Coating Blanket",
-    "pressApplication": null,
+    "image": "assets/blanket-placeholder.png",
+    "imageAlt": "EZ Peel temporary blue blanket placeholder",
+    "thickness": "1.95 mm",
+    "tds": null,
     "technicalCharacteristics": [
       "Hand or plotter cuttable top layer",
       "80% Aqueous / 20% short-run UV"
-    ],
-    "tdsAvailable": false,
-    "tdsPath": null,
-    "additionalDocuments": [],
-    "displayOrder": 14,
-    "active": true,
-    "model3d": null,
-    "model3dFormat": null,
-    "pressType": null,
-    "performanceTier": null,
-    "inkCompatibility": null,
-    "performance": {
-        "dotSharpness": null,
-        "durabilityDustResistance": null,
-        "pressSpeedRating": null
-    },
-    "application": null,
-    "quoteEnabled": true,
-    "brand": "M-TECH"
+    ]
   },
   {
     "id": "ez-peel-combi",
-    "slug": "ez-peel-combi",
     "name": "EZ Peel Combi",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "coating",
-    "type": "Strippable Combi Blanket",
-    "thickness": "1.95 mm",
-    "image": "assets/blanket-placeholder.png",
-    "thumbnail": "assets/blanket-placeholder.png",
-    "imageAlt": "EZ Peel Combi temporary blue blanket placeholder",
-    "imageMapping": {
-      "corners": [
-        [
-          0.23111979166666666,
-          0.1884765625
-        ],
-        [
-          0.9440104166666666,
-          0.3173828125
-        ],
-        [
-          0.8528645833333334,
-          0.7373046875
-        ],
-        [
-          0.0390625,
-          0.6591796875
-        ]
-      ],
-      "source": "assets/blanket-placeholder.png"
-    },
-    "category": "Coating Plates & Blankets",
+    "brand": "M-TECH",
     "shortDescription": "Strippable Combi Blanket",
-    "description": "Strippable Combi Blanket",
-    "pressApplication": null,
+    "image": "assets/blanket-placeholder.png",
+    "imageAlt": "EZ Peel Combi temporary blue blanket placeholder",
+    "thickness": "1.95 mm",
+    "tds": null,
     "technicalCharacteristics": [
       "50% Aqueous / 50% UV varnish",
       "Quick stripping reduces downtime"
-    ],
-    "tdsAvailable": false,
-    "tdsPath": null,
-    "additionalDocuments": [],
-    "displayOrder": 15,
-    "active": true,
-    "model3d": null,
-    "model3dFormat": null,
-    "pressType": null,
-    "performanceTier": null,
-    "inkCompatibility": null,
-    "performance": {
-        "dotSharpness": null,
-        "durabilityDustResistance": null,
-        "pressSpeedRating": null
-    },
-    "application": null,
-    "quoteEnabled": true,
-    "brand": "M-TECH"
+    ]
   },
   {
     "id": "kleber-bf",
-    "slug": "kleber-bf",
     "name": "Kleber BF",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "forms",
-    "type": "Self-Adhesive Printing Blanket",
-    "thickness": "0.95 / 1.05 / 1.95 mm",
+    "brand": "M-TECH",
+    "shortDescription": "Self-Adhesive Printing Blanket",
     "description": "Engineered specifically for business forms printing presses, offering rapid installation and reliable adhesion.",
     "image": "assets/blanket-placeholder.png",
-    "thumbnail": "assets/blanket-placeholder.png",
     "imageAlt": "Kleber BF temporary blue blanket placeholder",
-    "imageMapping": {
-      "corners": [
-        [
-          0.23111979166666666,
-          0.1884765625
-        ],
-        [
-          0.9440104166666666,
-          0.3173828125
-        ],
-        [
-          0.8528645833333334,
-          0.7373046875
-        ],
-        [
-          0.0390625,
-          0.6591796875
-        ]
-      ],
-      "source": "assets/blanket-placeholder.png"
-    },
-    "category": "Business Forms",
-    "shortDescription": "Self-Adhesive Printing Blanket",
-    "pressApplication": null,
-    "technicalCharacteristics": [],
-    "tdsAvailable": false,
-    "tdsPath": null,
-    "additionalDocuments": [],
-    "displayOrder": 16,
-    "active": true,
-    "model3d": null,
-    "model3dFormat": null,
-    "pressType": null,
-    "performanceTier": null,
-    "inkCompatibility": null,
-    "performance": {
-        "dotSharpness": null,
-        "durabilityDustResistance": null,
-        "pressSpeedRating": null
-    },
-    "application": "Business forms printing",
-    "quoteEnabled": true,
-    "brand": "M-TECH"
+    "thickness": "0.95 / 1.05 / 1.95 mm",
+    "applicationDetails": "Business forms printing",
+    "tds": null
   },
   {
     "id": "aluminium-bar",
-    "slug": "aluminium-bar",
     "name": "Aluminium Bar",
-    "categoryId": "offset-printing-rubber-blankets",
+    "categoryId": "blanket-barring",
     "group": "barring",
-    "type": "Blanket Barring",
+    "shortDescription": "Blanket Barring",
     "description": "A lightweight and practical barring solution designed for reliable blanket mounting. Aluminium construction offers ease of handling and a dependable fit for standard printing applications.",
-    "tds_available": false,
-    "tds_files": []
+    "tds": null
   },
   {
     "id": "heavy-duty-aluminium-bar",
-    "slug": "heavy-duty-aluminium-bar",
     "name": "Heavy-Duty Aluminium Bar",
-    "categoryId": "offset-printing-rubber-blankets",
+    "categoryId": "blanket-barring",
     "group": "barring",
-    "type": "Blanket Barring",
+    "shortDescription": "Blanket Barring",
     "description": "Designed for applications requiring a more robust barring construction. The heavier aluminium profile provides additional structural rigidity where performance matters most.",
-    "tds_available": false,
-    "tds_files": []
+    "tds": null
   },
   {
     "id": "steel-bar",
-    "slug": "steel-bar",
     "name": "Steel Bar",
-    "categoryId": "offset-printing-rubber-blankets",
+    "categoryId": "blanket-barring",
     "group": "barring",
-    "type": "Blanket Barring",
+    "shortDescription": "Blanket Barring",
     "description": "A durable and sturdy barring solution engineered for secure blanket mounting. Steel construction ensures maximum rigidity, strength, and long-lasting dimensional stability.",
-    "tds_available": false,
-    "tds_files": []
+    "tds": null
   },
   {
     "id": "wash-hsw",
-    "slug": "wash-hsw",
     "name": "Wash HSW",
     "categoryId": "press-room-chemicals",
     "group": "washing",
-    "type": "Blanket and roller wash",
-    "tds_available": false,
-    "tds_files": []
+    "shortDescription": "Blanket and roller wash",
+    "tds": null
   },
   {
     "id": "wash-uv-s",
-    "slug": "wash-uv-s",
     "name": "Wash UV S",
     "categoryId": "press-room-chemicals",
     "group": "washing",
-    "type": "Blanket and roller wash",
-    "tds_available": false,
-    "tds_files": []
+    "shortDescription": "Blanket and roller wash",
+    "tds": null
   }
 ]
