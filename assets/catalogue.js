@@ -1,4 +1,4 @@
-import { selectBlanketModel } from "./blanket-model-source.js";
+import { selectBlanketModel } from "./blanket-model-source.js?v=plain-backing";
 
 const root = new URL("../", import.meta.url);
 const checks = new Map();
@@ -27,7 +27,7 @@ function productUrl(product, categories) {
 }
 
 async function readData(file) {
-  const response = await fetch(new URL("data/" + file, root));
+  const response = await fetch(new URL("data/" + file, root), { cache: "no-cache" });
   if (!response.ok) throw new Error("Could not load " + file);
   return response.json();
 }
@@ -305,9 +305,6 @@ function initBlanketConfigurator(selector) {
       ...metrics,
       el("dl", "blanket-panel-specs", spec("Thickness [mm]", product.thickness),
         spec("Application", product.applicationDetails || product.application)),
-      ...(product.technicalSpecifications?.length
-        ? [el("dl", "blanket-panel-specs blanket-panel-extra-specs", ...specificationRows(product))]
-        : []),
       ...(product.technicalCharacteristics?.length ? [el("section", "blanket-panel-characteristics",
         el("h2", "", "Technical characteristics"),
         el("ul", "", ...product.technicalCharacteristics.map(item => el("li", "", item))))] : []),
@@ -369,6 +366,19 @@ function initBlanketConfigurator(selector) {
         card.type = "button";
         card.dataset.productSlug = product.id;
         const preview = el("img");
+        const source = product.model?.source;
+        if (source) {
+          preview.classList.add("blanket-extruded-thumbnail");
+          preview.addEventListener("load", () => {
+            const [far, right, left] = source.top;
+            const near = [right[0] + left[0] - far[0], right[1] + left[1] - far[1]];
+            const edge = source.edges.at(-1);
+            const clip = [far, right, [right[0], right[1] + edge],
+              [near[0], near[1] + edge], [left[0], left[1] + edge], left]
+              .map(([x, y]) => `${x / preview.naturalWidth * 100}% ${y / preview.naturalHeight * 100}%`);
+            preview.style.clipPath = `polygon(${clip.join(",")})`;
+          }, { once: true });
+        }
         preview.src = new URL(product.image || blanketPlaceholder.href, root);
         preview.alt = "";
         preview.loading = "lazy";

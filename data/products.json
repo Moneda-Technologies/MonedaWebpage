@@ -6,8 +6,9 @@
     "group": "conv",
     "brand": "M-TECH",
     "shortDescription": "Conventional High Performance",
+    "description": "A High Performance Blanket for Sheet-Fed Presses.",
     "image": "assets/Blankets/Active SF.png",
-    "imageAlt": "Active SF printing blanket",
+    "imageAlt": "Active SF extruded blanket reference",
     "thickness": "1.95 mm",
     "application": "Sheet-fed",
     "applicationDetails": "Commercial / Packaging",
@@ -24,24 +25,40 @@
       "type": "css-3d",
       "width": 100,
       "depth": 70,
+      "source": {
+        "top": [
+          [
+            660,
+            15
+          ],
+          [
+            1313,
+            392
+          ],
+          [
+            7,
+            392
+          ]
+        ],
+        "edges": [
+          2,
+          9,
+          16,
+          27,
+          32
+        ]
+      },
       "layers": [
         {
-          "color": "#1265A1",
-          "edgeColor": "#08648F",
           "thickness": 0.69
         },
         {
-          "color": "#E2D5B8",
-          "texture": "weave",
           "thickness": 0.21
         },
         {
-          "color": "#242527",
           "thickness": 1.16
         },
         {
-          "color": "#D9CBB0",
-          "texture": "weave",
           "thickness": 0.64
         }
       ]
@@ -59,22 +76,71 @@
     "group": "conv",
     "brand": "M-TECH",
     "shortDescription": "Premium Conventional High Speed",
-    "image": "assets/blanket-placeholder.png",
-    "imageAlt": "Active Prime temporary blue blanket placeholder",
+    "description": "A Premium Blanket Designed for High Speed Commercial Printing.",
+    "image": "assets/Blankets/Active Prime.png",
+    "imageAlt": "Active Prime extruded blanket reference",
     "thickness": "1.95 mm",
     "application": "Sheet-fed",
-    "applicationDetails": "High-speed printing",
-    "tds": null,
-    "inkCompatibility": "Conventional / Hybrid / UV",
+    "applicationDetails": "High-Speed Commercial",
+    "tds": "downloads/Blankets/TDS_ACTIVE_PRIME_EN_2024.pdf",
+    "tdsTitle": "Active Prime Technical Data Sheet",
+    "tdsLanguage": "English",
+    "inkCompatibility": "Conventional / Hybrid",
     "inkRange": [
       0,
-      100
+      50
     ],
+    "performanceTier": "MAX",
+    "dotSharpness": 95,
+    "durabilityDustResistance": 88,
+    "pressSpeedRating": 96,
     "technicalCharacteristics": [
       "Hybrid ink capable (Conv. / UV)",
       "Micro-ground surface finish",
       "Controlled elongation & solvent resistant"
-    ]
+    ],
+    "model": {
+      "type": "css-3d",
+      "width": 100,
+      "depth": 100,
+      "source": {
+        "top": [
+          [
+            660,
+            15
+          ],
+          [
+            1313,
+            392
+          ],
+          [
+            7,
+            392
+          ]
+        ],
+        "edges": [
+          2,
+          9,
+          16,
+          27,
+          32
+        ]
+      },
+      "layers": [
+        {
+          "thickness": 0.93
+        },
+        {
+          "thickness": 0.93
+        },
+        {
+          "thickness": 1.45
+        },
+        {
+          "thickness": 0.66
+        }
+      ]
+    }
   },
   {
     "id": "magnum-sf",
@@ -83,10 +149,10 @@
     "group": "conv",
     "brand": "M Tech",
     "shortDescription": "Sheet-fed offset printing blanket for packaging.",
-    "description": "MAGNUM SF is a blue offset printing blanket designed for sheet-fed packaging work. It is suitable for conventional ink and hybrid printing.",
+    "description": "​A High Quality Blanket Designed for Packaging Print.",
     "type": "High Quality Packaging Blanket",
-    "image": "assets/blanket-placeholder.png",
-    "imageAlt": "MAGNUM SF temporary blue blanket placeholder",
+    "image": "assets/Blankets/Magnu SF.png",
+    "imageAlt": "MAGNUM SF extruded blanket reference",
     "thickness": "1.95 mm",
     "application": "Sheet-fed",
     "applicationDetails": "Sheet-fed packaging and hybrid printing",
@@ -107,24 +173,40 @@
       "type": "css-3d",
       "width": 100,
       "depth": 70,
+      "source": {
+        "top": [
+          [
+            660,
+            15
+          ],
+          [
+            1313,
+            392
+          ],
+          [
+            7,
+            392
+          ]
+        ],
+        "edges": [
+          2,
+          9,
+          16,
+          27,
+          32
+        ]
+      },
       "layers": [
         {
-          "color": "#50A7CF",
-          "edgeColor": "#117EB9",
           "thickness": 0.65
         },
         {
-          "color": "#E6DCC3",
-          "texture": "weave",
           "thickness": 0.2
         },
         {
-          "color": "#262628",
           "thickness": 1.2
         },
         {
-          "color": "#DED0B5",
-          "texture": "weave",
           "thickness": 0.65
         }
       ]
@@ -163,16 +245,68 @@
     "group": "conv",
     "brand": "M-TECH",
     "shortDescription": "Superior Durability Packaging",
-    "image": "assets/blanket-placeholder.png",
-    "imageAlt": "SF DB6 temporary blue blanket placeholder",
+    "description": "A Premium Blanket Engineered for Superior Performance and Durability.",
+    "image": "assets/Blankets/DB6.png",
+    "imageAlt": "SF DB6 extruded blanket reference",
     "thickness": "1.95 mm",
-    "application": "Sheet-fed",
-    "tds": null,
+    "application": "Packaging",
+    "applicationDetails": "Heavy Packaging",
+    "tds": "downloads/Blankets/TDS_SF_DB6_EN_2025.pdf",
+    "tdsTitle": "SF DB6 Technical Data Sheet",
+    "tdsLanguage": "English",
+    "inkCompatibility": "Conventional",
+    "inkPosition": 15,
+    "performanceTier": "FLAGSHIP",
+    "dotSharpness": 87,
+    "durabilityDustResistance": 98,
+    "pressSpeedRating": 82,
     "technicalCharacteristics": [
       "High solvent resistance",
       "Uniform pressure across press formats",
       "Excellent recovery from board damage"
-    ]
+    ],
+    "model": {
+      "type": "css-3d",
+      "width": 100,
+      "depth": 100,
+      "source": {
+        "top": [
+          [
+            708,
+            128
+          ],
+          [
+            1253,
+            442
+          ],
+          [
+            163,
+            442
+          ]
+        ],
+        "edges": [
+          2,
+          8,
+          14,
+          23,
+          28
+        ]
+      },
+      "layers": [
+        {
+          "thickness": 0.95
+        },
+        {
+          "thickness": 0.95
+        },
+        {
+          "thickness": 1.43
+        },
+        {
+          "thickness": 0.79
+        }
+      ]
+    }
   },
   {
     "id": "wash-fc",

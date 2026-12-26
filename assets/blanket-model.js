@@ -1,7 +1,58 @@
 // Apply rotation to the layered blanket and optional 3D asset. The catalogue owns its source.
 const stage = document.getElementById("sheet-stage");
 const rig = document.getElementById("sheet-rig");
+
+function startBlanketFloat(stage) {
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let previous;
+    let elapsed = 0;
+    let pageActive = true;
+
+    function tick(now) {
+        elapsed = (elapsed + (previous === undefined ? 0 : now - previous)) % 4600;
+        previous = now;
+        const phase = elapsed / 4600 * Math.PI * 2;
+        stage.style.setProperty("--blanket-float-y", `${-7 * (1 - Math.cos(phase))}px`);
+        stage.style.setProperty("--blanket-float-tilt", `${0.65 * Math.sin(phase)}deg`);
+        frame = requestAnimationFrame(tick);
+    }
+
+    function sync() {
+        const procedural = ["css-3d", "layered"].includes(stage.dataset.viewer);
+        if (pageActive && !document.hidden && !reducedMotion.matches && procedural) {
+            if (!frame) frame = requestAnimationFrame(tick);
+        } else {
+            cancelAnimationFrame(frame);
+            frame = 0;
+            previous = undefined;
+            if (reducedMotion.matches) {
+                elapsed = 0;
+                stage.style.removeProperty("--blanket-float-y");
+                stage.style.removeProperty("--blanket-float-tilt");
+            }
+        }
+    }
+
+    const observer = new MutationObserver(sync);
+    observer.observe(stage, { attributes: true, attributeFilter: ["data-viewer"] });
+    reducedMotion.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    window.addEventListener("pagehide", () => {
+        pageActive = false;
+        observer.disconnect();
+        sync();
+    });
+    window.addEventListener("pageshow", () => {
+        pageActive = true;
+        observer.observe(stage, { attributes: true, attributeFilter: ["data-viewer"] });
+        sync();
+    });
+    sync();
+}
+
 if (stage && rig) {
+    startBlanketFloat(stage);
     let rotX = 52;
     let rotZ = -24;
     let isDragging = false;
@@ -101,7 +152,7 @@ if (stage && rig) {
             stage.style.setProperty("--blanket-orbit", `${rotZ}deg`);
         }
         const fallbackTilt = Math.max(18, Math.min(76, rotX));
-        rig.style.transform = `rotateX(${fallbackTilt}deg) rotateZ(${rotZ}deg)`;
+        rig.style.transform = `rotateX(calc(${fallbackTilt}deg + var(--blanket-float-tilt, 0deg))) rotateZ(${rotZ}deg)`;
         stage.dispatchEvent(new Event("blanketrotate"));
     }
 

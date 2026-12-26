@@ -1,4 +1,4 @@
-import { createCssBlanket, setCssBlanketZoom } from "./blanket-css-viewer.js";
+import { createCssBlanket, setCssBlanketZoom } from "./blanket-css-viewer.js?v=plain-backing";
 
 let viewer;
 let cssBlanket;
@@ -19,7 +19,7 @@ export async function selectBlanketModel(rig, product, root) {
   cssBlanket?.remove();
   cssBlanket = null;
   if (modelConfig?.type === "css-3d") {
-    cssBlanket = createCssBlanket(modelConfig, product.name);
+    cssBlanket = createCssBlanket(modelConfig, product.name, product.image && new URL(product.image, root).href);
     rig.hidden = true;
     stage.append(cssBlanket);
     stage.dataset.viewer = "css-3d";
