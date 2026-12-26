@@ -49,7 +49,6 @@ function backingColor(image, left, near, start, end) {
 
 async function textureBlanket(model, url, source) {
   const image = await loadSource(url);
-  if (!model.isConnected) return;
   const [far, right, left] = source.top;
   const near = [right[0] + left[0] - far[0], right[1] + left[1] - far[1]];
   model.querySelector(".css-blanket-face--top").style.backgroundImage =
@@ -79,7 +78,7 @@ async function textureBlanket(model, url, source) {
   }
 }
 
-export function createCssBlanket(config, productName, imageUrl) {
+export async function createCssBlanket(config, productName, imageUrl) {
   const { width, depth } = config;
   const frame = document.createElement("div");
   frame.className = "css-blanket-frame";
@@ -129,7 +128,7 @@ export function createCssBlanket(config, productName, imageUrl) {
   }
   if (config.source && imageUrl) {
     model.classList.add("css-blanket-textured");
-    void textureBlanket(model, imageUrl, config.source).catch(error => {
+    await textureBlanket(model, imageUrl, config.source).catch(error => {
       console.warn("Unable to sample blanket artwork:", imageUrl, error);
     });
   }

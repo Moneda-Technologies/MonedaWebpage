@@ -5,7 +5,12 @@
     "slug": "offset-printing-rubber-blankets",
     "shortDescription": "High-performance rubber blankets for superior print quality and consistent results.",
     "image": "assets/blankets.webp",
-    "displayOrder": 1
+    "displayOrder": 1,
+    "relatedCategoryIds": [
+      "blanket-barring",
+      "underpacking-solutions",
+      "press-room-chemicals"
+    ]
   },
   {
     "id": "underpacking-solutions",
@@ -13,7 +18,12 @@
     "slug": "m-pack",
     "shortDescription": "Precision underlay for perfect results and extended sheet life.",
     "image": "assets/m-pack-banner.webp",
-    "displayOrder": 2
+    "displayOrder": 2,
+    "relatedCategoryIds": [
+      "offset-printing-rubber-blankets",
+      "blanket-barring",
+      "press-room-chemicals"
+    ]
   },
   {
     "id": "blanket-barring",
@@ -21,7 +31,12 @@
     "slug": "blanket-barring",
     "shortDescription": "Reliable barring solutions for precise and consistent printing.",
     "image": null,
-    "displayOrder": 3
+    "displayOrder": 3,
+    "relatedCategoryIds": [
+      "offset-printing-rubber-blankets",
+      "underpacking-solutions",
+      "press-room-chemicals"
+    ]
   },
   {
     "id": "press-room-chemicals",
@@ -29,6 +44,11 @@
     "slug": "press-room-chemicals",
     "shortDescription": "Advanced solutions for a cleaner, more efficient pressroom.",
     "image": "assets/pressroom-chemistry.webp",
-    "displayOrder": 4
+    "displayOrder": 4,
+    "relatedCategoryIds": [
+      "offset-printing-rubber-blankets",
+      "blanket-barring",
+      "underpacking-solutions"
+    ]
   }
 ]

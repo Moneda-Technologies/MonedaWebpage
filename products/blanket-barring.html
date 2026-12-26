@@ -8,7 +8,9 @@
   <link rel="icon" href="../assets/moneda-icon.png" type="image/png">
   <link rel="stylesheet" href="../assets/prototype.css">
   <script type="module" src="../site.js"></script>
-  <script type="module" src="../assets/catalogue.js"></script>
+  <script type="module" src="../assets/catalogue.js?v=related"></script>
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/theme.css">
 </head>
 <body class="bg-white text-slate-900 font-sans antialiased flex flex-col min-h-screen">
   <header><a href="../index.html">Moneda Technologies — Home</a></header>
@@ -19,6 +21,7 @@
       
     </section>
     <section class="dedicated-category-section"><h2>Barring Products</h2><div class="blanket-product-grid" data-catalogue-group="barring"></div></section>
+    <section class="related-products" data-related-products hidden></section>
   </main>
   <footer></footer>
 </body>

@@ -1,4 +1,4 @@
-import { selectBlanketModel } from "./blanket-model-source.js?v=plain-backing";
+import { prepareBlanketModel, selectBlanketModel } from "./blanket-model-source.js?v=stable-render";
 
 const root = new URL("../", import.meta.url);
 const checks = new Map();
@@ -22,32 +22,45 @@ function categoryUrl(category) {
 
 function productUrl(product, categories) {
   const url = categoryUrl(categories.get(product.categoryId));
-  if (product.categoryId === "offset-printing-rubber-blankets") url.hash = product.group;
+  if (product.categoryId === "offset-printing-rubber-blankets") {
+    url.hash = product.group + "/" + product.id;
+  } else if (product.id === "wash-fc") {
+    return new URL("products/wash-fc.html", root);
+  } else if (product.id !== "m-pack-paper") {
+    url.hash = product.id;
+  }
   return url;
+}
+
+function renderRelated(mount, categories, category) {
+  if (!mount || !category) return;
+  const recommendations = (category.relatedCategoryIds || [])
+    .map(id => categories.get(id))
+    .filter(item => item && item.id !== category.id)
+    .map(item => {
+      const action = link(categoryUrl(item), "");
+      if (item.image) {
+        const image = el("img");
+        image.alt = "";
+        image.loading = "lazy";
+        image.src = new URL(item.image, root);
+        action.append(image);
+      } else {
+        action.append(el("div", "related-products-image related-products-image--barring",
+          el("span", "", "M-TECH"), el("span", "related-products-bars", "▰ ▰ ▰")));
+      }
+      action.append(el("div", "related-products-copy",
+        el("h3", "", item.name), el("p", "", item.shortDescription), el("span", "related-products-arrow", "→")));
+      return el("li", "", action);
+    });
+  mount.hidden = recommendations.length !== 3;
+  mount.replaceChildren(el("h2", "", "Related Products"), el("ul", "", ...recommendations));
 }
 
 async function readData(file) {
   const response = await fetch(new URL("data/" + file, root), { cache: "no-cache" });
   if (!response.ok) throw new Error("Could not load " + file);
   return response.json();
-}
-
-function renderCategories(mount, categories) {
-  mount.replaceChildren(...categories.map((category, index) => {
-    const media = category.image ? el("img") : el("div", "barring-photo-slot");
-    if (category.image) {
-      media.src = new URL(category.image, root);
-      media.alt = "";
-    } else {
-      media.setAttribute("aria-hidden", "true");
-    }
-    const action = link(categoryUrl(category), "Explore ?",
-      "product-explore" + (index === 1 || index === 2 ? " product-explore-yellow" : ""));
-    action.setAttribute("aria-label", "Explore " + category.name);
-    return el("section", "product-category-banner", media,
-      el("div", "product-category-copy", el("h2", "", category.name), el("p", "", category.shortDescription)),
-      action);
-  }));
 }
 
 function pdfUrl(path) {
@@ -201,7 +214,7 @@ async function appendCardDocuments(card, product) {
   }
 }
 
-function initBlanketConfigurator(selector) {
+function initBlanketConfigurator(selector, onSelection) {
   const groups = { conv: "Conventional", uv: "UV & Combi", web: "Web & Newspaper",
     coating: "Coating Plates & Blankets", forms: "Business Forms" };
   const tabs = document.querySelector(".blanket-category-nav");
@@ -213,6 +226,7 @@ function initBlanketConfigurator(selector) {
 
   let renderedGroup = null;
   let failed = false;
+  let renderedHash;
 
   function setLocation(group, productSlug) {
     const hash = "#" + group + (productSlug ? "/" + productSlug : "");
@@ -220,11 +234,11 @@ function initBlanketConfigurator(selector) {
     renderSelection();
   }
 
-  function renderProduct(product, group) {
+  function renderProduct(product, group, preparedModel, docs) {
     rig.dataset.productId = product.id;
     document.getElementById("sheet-surface-name").textContent = product.name;
     document.getElementById("sheet-model-code").textContent = product.thickness || "";
-    void selectBlanketModel(rig, product, root);
+    void selectBlanketModel(rig, product, root, preparedModel);
     document.getElementById("sheet-stage").setAttribute("aria-label", product.name + " interactive printing blanket model");
     document.querySelector(".blanket-category-watermark").textContent = groups[group];
     const thickness = parseFloat(product.thickness);
@@ -311,38 +325,31 @@ function initBlanketConfigurator(selector) {
       actions
     );
     panel.dataset.productId = product.id;
-    void documents(product).then(docs => {
-      const tds = docs.filter(doc => doc.tds);
-      if (!tds.length) return;
-      const links = tds.flatMap(doc => {
-        const actions = [];
-        if (doc.viewEnabled !== false) {
-          const view = link(doc.url, "View TDS", "blanket-panel-tds");
-          view.target = "_blank";
-          view.rel = "noopener";
-          actions.push(view);
-        }
-        if (doc.downloadEnabled !== false) {
-          const download = link(doc.url, "Download TDS", "blanket-panel-tds");
-          download.download = "";
-          actions.push(download);
-        }
-        return actions;
-      });
-      if (links.length) tdsActions.replaceChildren(...links);
-    }).catch(console.error);
+    const tds = docs.filter(doc => doc.tds);
+    const links = tds.flatMap(doc => {
+      const actions = [];
+      if (doc.viewEnabled !== false) {
+        const view = link(doc.url, "View TDS", "blanket-panel-tds");
+        view.target = "_blank";
+        view.rel = "noopener";
+        actions.push(view);
+      }
+      if (doc.downloadEnabled !== false) {
+        const download = link(doc.url, "Download TDS", "blanket-panel-tds");
+        download.download = "";
+        actions.push(download);
+      }
+      return actions;
+    });
+    if (links.length) tdsActions.replaceChildren(...links);
   }
 
-  function renderSelection() {
+  async function renderSelection() {
+    if (products && renderedHash === location.hash) return;
+    const hash = location.hash;
+    if (products) renderedHash = hash;
     const [requestedGroup, requestedProduct] = location.hash.slice(1).split("/");
     const group = Object.hasOwn(groups, requestedGroup) ? requestedGroup : "conv";
-    for (const anchor of tabs.querySelectorAll("a")) {
-      if (anchor.hash === "#" + group) {
-        anchor.setAttribute("aria-current", "page");
-        tabs.scrollTo({ left: anchor.offsetLeft - tabs.offsetLeft - 16, behavior: "instant" });
-      }
-      else anchor.removeAttribute("aria-current");
-    }
     if (!products) {
       panel.replaceChildren(el("h1", "", groups[group]), el("p", "", failed
         ? "Product information could not be loaded. Please reload the page."
@@ -350,7 +357,21 @@ function initBlanketConfigurator(selector) {
       return;
     }
     const items = products.filter(product => product.group === group && product.active !== false);
-    selectedProduct = items.find(product => product.id === requestedProduct) || items[0];
+    const nextProduct = items.find(product => product.id === requestedProduct) || items[0];
+    const preparation = prepareBlanketModel(nextProduct, root);
+    const [preparedModel, docs] = preparation || nextProduct?.tds || nextProduct?.documents
+      ? await Promise.all([preparation, nextProduct ? documents(nextProduct) : []])
+      : [null, []];
+    if (renderedHash !== hash) return;
+    selectedProduct = nextProduct;
+    onSelection(nextProduct, group);
+    for (const anchor of tabs.querySelectorAll("a")) {
+      if (anchor.hash === "#" + group) {
+        anchor.setAttribute("aria-current", "page");
+        tabs.scrollTo({ left: anchor.offsetLeft - tabs.offsetLeft - 16, behavior: "instant" });
+      }
+      else anchor.removeAttribute("aria-current");
+    }
     if (!selectedProduct) {
       void selectBlanketModel(rig, null, root);
       panel.replaceChildren(el("h1", "", groups[group]), el("p", "", "No products are currently available in this category."));
@@ -379,9 +400,9 @@ function initBlanketConfigurator(selector) {
             preview.style.clipPath = `polygon(${clip.join(",")})`;
           }, { once: true });
         }
-        preview.src = new URL(product.image || blanketPlaceholder.href, root);
         preview.alt = "";
         preview.loading = "lazy";
+        preview.src = new URL(product.image || blanketPlaceholder.href, root);
         if (product.thickness) card.append(el("span", "blanket-selector-thickness", product.thickness));
         card.append(preview, el("h3", "", product.name),
           el("p", "", product.shortDescription || product.type || product.technicalCharacteristics?.[0] || ""));
@@ -392,7 +413,7 @@ function initBlanketConfigurator(selector) {
     for (const card of selector.children) {
       card.setAttribute("aria-pressed", String(card.dataset.productSlug === selectedProduct.id));
     }
-    renderProduct(selectedProduct, group);
+    if (panel.dataset.productId !== selectedProduct.id) renderProduct(selectedProduct, group, preparedModel, docs);
     selector.dataset.group = group;
     selector.dataset.selectedProduct = selectedProduct.id;
     document.getElementById("blanket-selector-count").textContent = (items.indexOf(selectedProduct) + 1) + " of " + items.length;
@@ -429,17 +450,24 @@ function initBlanketConfigurator(selector) {
 
 async function init() {
   const mount = document.querySelector("[data-blanket-configurator]");
-  const catalogue = mount ? initBlanketConfigurator(mount) : null;
+  const related = document.querySelector("[data-related-products]");
+  let catalogue;
   try {
-    const categoryMount = document.querySelector("[data-product-categories]");
     const library = document.querySelector("[data-technical-library]");
     const [products, categoryList] = await Promise.all([
-      categoryMount ? [] : readData("products.json"),
-      categoryMount || library ? readData("product-categories.json") : []
+      readData("products.json"),
+      library || related ? readData("product-categories.json") : []
     ]);
     const byId = new Map(products.map(product => [product.id, product]));
     const categories = new Map(categoryList.map(category => [category.id, category]));
-    if (categoryMount) renderCategories(categoryMount, [...categoryList].sort((a, b) => a.displayOrder - b.displayOrder));
+    const route = new URL(location.href);
+    route.hash = "";
+    const detail = byId.get(document.querySelector("[data-product-docs]")?.dataset.productDocs);
+    const category = detail ? categories.get(detail.categoryId)
+      : categoryList.find(item => categoryUrl(item).href === route.href);
+    const updateRelated = () => renderRelated(related, categories, category);
+    if (mount) catalogue = initBlanketConfigurator(mount, updateRelated);
+    else updateRelated(detail);
     const jobs = [];
     for (const section of document.querySelectorAll("[data-product-docs]")) {
       const product = byId.get(section.dataset.productDocs);
@@ -455,9 +483,13 @@ async function init() {
       if (!items.length) grid.append(el("p", "", "No products are currently available in this category."));
       for (const product of items) {
         const card = catalogueCard(product);
+        card.id = product.id;
         grid.append(card);
         jobs.push(appendCardDocuments(card, product));
       }
+    }
+    if (!mount && location.hash) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
     }
     if (library) {
       jobs.push(Promise.all(products.map(async product =>

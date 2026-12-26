@@ -49,12 +49,14 @@ async function loadSharedChrome() {
   }
   for (const link of header.querySelectorAll('[aria-current]')) link.removeAttribute('aria-current');
   await Promise.all([
-    loadAsset('link', 'href', 'assets/prototype.css'),
+    ...(!document.querySelector('link[href*="assets/prototype.css"]')
+      ? [loadAsset('link', 'href', 'assets/prototype.css')] : []),
     loadAsset('script', 'src', 'assets/prototype.js')
   ]);
   if (currentRoute.startsWith(new URL('products/', siteRootUrl).pathname)) {
     header.querySelector('[data-nav="products"]').setAttribute('aria-current', 'page');
   }
-  document.querySelector('header').replaceWith(header);
+  const currentHeader = document.querySelector('header');
+  if (!currentHeader.hasAttribute('data-static-navigation')) currentHeader.replaceWith(header);
   document.querySelector('footer').replaceWith(footer);
 }

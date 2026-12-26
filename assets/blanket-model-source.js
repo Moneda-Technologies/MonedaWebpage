@@ -1,11 +1,22 @@
-import { createCssBlanket, setCssBlanketZoom } from "./blanket-css-viewer.js?v=plain-backing";
+import { createCssBlanket, setCssBlanketZoom } from "./blanket-css-viewer.js?v=stable-render";
 
 let viewer;
 let cssBlanket;
 let selection = 0;
 let selectedKey;
 
-export async function selectBlanketModel(rig, product, root) {
+const preparedModels = new Map();
+
+export function prepareBlanketModel(product, root) {
+  if (product?.model?.type !== "css-3d") return null;
+  if (!preparedModels.has(product.id)) {
+    const image = product.image && new URL(product.image, root).href;
+    preparedModels.set(product.id, createCssBlanket(product.model, product.name, image));
+  }
+  return preparedModels.get(product.id);
+}
+
+export async function selectBlanketModel(rig, product, root, nextCssBlanket) {
   const modelConfig = product?.model;
   const modelPath = ["glb", "gltf"].includes(modelConfig?.type) ? modelConfig.path : null;
   const key = product?.id ?? null;
@@ -19,7 +30,7 @@ export async function selectBlanketModel(rig, product, root) {
   cssBlanket?.remove();
   cssBlanket = null;
   if (modelConfig?.type === "css-3d") {
-    cssBlanket = createCssBlanket(modelConfig, product.name, product.image && new URL(product.image, root).href);
+    cssBlanket = nextCssBlanket;
     rig.hidden = true;
     stage.append(cssBlanket);
     stage.dataset.viewer = "css-3d";

@@ -7,14 +7,148 @@
   <title>Our Products | Moneda Technologies</title>
   <link rel="icon" href="../assets/moneda-icon.png" type="image/png">
   <link rel="stylesheet" href="../assets/prototype.css">
-  <script type="module" src="../site.js"></script>
-  <script type="module" src="../assets/catalogue.js"></script>
+  <script type="module" src="../site.js?v=stable-render"></script>
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/theme.css">
 </head>
 <body class="bg-white text-slate-900 font-sans antialiased flex flex-col min-h-screen">
-  <header><a href="../index.html">Moneda Technologies — Home</a></header>
+  <header data-static-navigation class="site-bar sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <button type="button" onclick="navigate('home')" class="brand-slot flex items-center gap-3 text-left" aria-label="Moneda Technologies home">
+                    <img class="brand-wordmark" src="../assets/Moneda%20Logo.png" width="1920" height="433" alt="Moneda Technologies">
+                </button>
+
+                <!-- Desktop Navigation -->
+                <nav class="site-nav hidden lg:flex items-center gap-1">
+                    <a href="../index.html" data-nav="home" class="home-nav nav-link px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-mtech-blue rounded-lg hover:bg-slate-50 transition-colors">Home</a>
+                    <!-- Products Mega-Menu Trigger -->
+                    <div class="relative nav-dropdown">
+                        <div class="nav-link inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-mtech-blue rounded-lg hover:bg-slate-50 transition-colors">
+                            <a href="../products/index.html" data-nav="products" aria-current="page">Products</a>
+                            <button type="button" class="nav-disclosure" aria-label="Products menu" aria-expanded="false" aria-controls="products-dropdown">
+                                <svg aria-hidden="true" class="w-4 h-4 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                        </div>
+                        <!-- Mega-Menu Dropdown -->
+                        <div id="products-dropdown" class="nav-popup absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[780px] z-50" hidden>
+                            <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 grid grid-cols-3 gap-6">
+                                <!-- Col 1: Printing Blankets -->
+                                <div class="col-span-1 border-r border-slate-100 pr-4">
+                                    <button onclick="navigate('products', 'blankets')" class="text-xs font-bold uppercase tracking-wider text-mtech-teal hover:underline mb-3 block text-left">Printing Blankets →</button>
+                                    <ul class="space-y-2 text-sm">
+                                        <li><button onclick="navigate('products', 'blankets', 'conv')" class="text-slate-600 hover:text-navy-900 font-medium block text-left">Sheet-Fed Conventional</button></li>
+                                        <li><button onclick="navigate('products', 'blankets', 'uv')" class="text-slate-600 hover:text-navy-900 font-medium block text-left">Sheet-Fed UV &amp; Combi</button></li>
+                                        <li><button onclick="navigate('products', 'blankets', 'web')" class="text-slate-600 hover:text-navy-900 font-medium block text-left">Web &amp; Newspaper</button></li>
+                                        <li><button onclick="navigate('products', 'blankets', 'coating')" class="text-slate-600 hover:text-navy-900 font-medium block text-left">Coating Plate Solutions</button></li>
+                                        <li><button onclick="navigate('products', 'blankets', 'forms')" class="text-slate-600 hover:text-navy-900 font-medium block text-left">Business Forms</button></li>
+                                    </ul>
+                                </div>
+                                <!-- Col 2: Hardware & Underpacking -->
+                                <div class="col-span-1 border-r border-slate-100 pr-4 space-y-5">
+                                    <div>
+                                        <button onclick="navigate('products', 'mpack')" class="text-xs font-bold uppercase tracking-wider text-mtech-teal hover:underline mb-2 block text-left">M-Pack Underpacking →</button>
+                                        <p class="text-xs text-slate-500 leading-relaxed">ISO-calibrated, color-coded sheets from 50 to 500 micron.</p>
+                                    </div>
+                                    <div>
+                                        <button onclick="navigate('products', 'barring')" class="text-xs font-bold uppercase tracking-wider text-mtech-teal hover:underline mb-2 block text-left">Blanket Barring →</button>
+                                        <ul class="space-y-1.5 text-sm">
+                                            <li><button onclick="navigate('products', 'barring')" class="text-slate-600 hover:text-navy-900 block text-left">Aluminium Bar</button></li>
+                                            <li><button onclick="navigate('products', 'barring')" class="text-slate-600 hover:text-navy-900 block text-left">Heavy-Duty Aluminium</button></li>
+                                            <li><button onclick="navigate('products', 'barring')" class="text-slate-600 hover:text-navy-900 block text-left">Steel Bar</button></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <!-- Col 3: Chemicals & Guide Promo -->
+                                <div class="col-span-1 flex flex-col justify-between">
+                                    <div>
+                                        <button onclick="navigate('products', 'chemicals')" class="text-xs font-bold uppercase tracking-wider text-mtech-teal hover:underline mb-2 block text-left">Pressroom Chemicals →</button>
+                                        <ul class="space-y-1.5 text-sm text-slate-600">
+                                            <li><button onclick="navigate('products', 'chemicals')" class="hover:text-navy-900 block text-left">Washing Solutions</button></li>
+                                            <li><button onclick="navigate('products', 'chemicals')" class="hover:text-navy-900 block text-left">Fountain Solutions</button></li>
+                                            <li><button onclick="navigate('products', 'chemicals')" class="hover:text-navy-900 block text-left">Press Maintenance</button></li>
+                                            <li><button onclick="navigate('products', 'chemicals')" class="hover:text-navy-900 block text-left">Plate Care Products</button></li>
+                                        </ul>
+                                    </div>
+                                    <button onclick="navigate('selection-guide')" class="mt-4 bg-navy-900 text-white p-3.5 rounded-xl text-left hover:bg-navy-800 transition-colors">
+                                        <span class="block text-xs font-bold text-mtech-teal uppercase">Interactive Tool</span>
+                                        <span class="block text-sm font-semibold mt-0.5">Blanket Selection Guide →</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="navigate('selection-guide')" class="nav-link px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-mtech-blue rounded-lg hover:bg-slate-50 transition-colors" data-nav="selection-guide">
+                        Selection Guide
+                    </button>
+
+                    <!-- Services Dropdown -->
+                    <div class="relative nav-dropdown">
+                        <div class="nav-link inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-mtech-blue rounded-lg hover:bg-slate-50 transition-colors">
+                            <a href="../index.html#services" data-nav="services" onclick="event.preventDefault(); navigate('services')">Services</a>
+                            <button type="button" class="nav-disclosure" aria-label="Services menu" aria-expanded="false" aria-controls="services-dropdown">
+                                <svg aria-hidden="true" class="w-4 h-4 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                        </div>
+                        <div id="services-dropdown" class="nav-popup absolute left-0 top-full pt-2 w-64 z-50" hidden>
+                            <div class="bg-white rounded-xl shadow-xl border border-slate-200 p-2 space-y-1">
+                                <button onclick="navigate('services', null, 'barring-service')" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-50 text-sm font-medium text-slate-700 hover:text-navy-900">Barring &amp; Micro Riveting</button>
+                                <button onclick="navigate('services', null, 'support-service')" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-50 text-sm font-medium text-slate-700 hover:text-navy-900">After-Sales Support</button>
+                                <button onclick="navigate('services', null, 'industries-service')" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-50 text-sm font-medium text-slate-700 hover:text-navy-900">Industries Served</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="navigate('about')" class="nav-link px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-mtech-blue rounded-lg hover:bg-slate-50 transition-colors" data-nav="about">
+                        About
+                    </button>
+                </nav>
+
+                <!-- Desktop CTA & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <button onclick="navigate('contact')" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-mtech-teal hover:bg-mtech-tealDark rounded-lg shadow-sm hover:shadow transition-all">
+                        Request a Quote
+                    </button>
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none" aria-label="Toggle menu" aria-controls="mobile-menu" aria-expanded="false">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="../index.html" data-nav="home" class="home-nav block w-full text-left px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Home</a>
+            <details class="mobile-disclosure">
+                <summary>Products</summary>
+                <a href="../products/index.html" class="block px-3 py-2 text-sm font-semibold">All Products</a>
+                <button onclick="navigate('products', 'blankets')" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Printing Blankets</button>
+                <button onclick="navigate('products', 'mpack')" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">M-Pack Underpacking Sheets</button>
+                <button onclick="navigate('products', 'barring')" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Blanket Barring Solutions</button>
+                <button onclick="navigate('products', 'chemicals')" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Pressroom Chemicals</button>
+                <button onclick="navigate('products', 'blankets', 'coating')" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Coating Plate Solutions</button>
+            </details>
+            <div class="border-t border-slate-100 pt-2 space-y-1">
+                <button onclick="navigate('selection-guide')" data-mobile-nav="selection-guide" class="block w-full text-left px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Selection Guide</button>
+                <details class="mobile-disclosure">
+                    <summary>Services</summary>
+                    <button onclick="navigate('services', null, 'barring-service')">Barring &amp; Micro Riveting</button>
+                    <button onclick="navigate('services', null, 'support-service')">After-Sales Support</button>
+                    <button onclick="navigate('services', null, 'industries-service')">Industries Served</button>
+                </details>
+                <button onclick="navigate('about')" data-mobile-nav="about" class="block w-full text-left px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">About Us</button>
+            </div>
+            <div class="pt-3">
+                <button onclick="navigate('contact')" data-mobile-nav="contact" class="w-full py-3 text-center font-semibold text-white bg-mtech-teal hover:bg-mtech-tealDark rounded-lg shadow-sm">Request a Quote</button>
+            </div>
+        </div>
+    </header>
   <main class="products-landing">
     <section class="products-hero">
-      <img src="../assets/hero.webp" alt="" fetchpriority="high">
+      <img src="../assets/hero.webp" width="1800" height="720" alt="" fetchpriority="high">
       <div class="products-hero-shade"></div>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <p class="products-eyebrow"><span>//</span> OUR PORTFOLIO</p>
@@ -23,7 +157,28 @@
         <div class="products-hero-line" aria-hidden="true"></div>
       </div>
     </section>
-    <div class="products-overview max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-product-categories></div>
+    <div class="products-overview max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section class="product-category-banner">
+        <img src="../assets/blankets.webp" width="640" height="380" alt="">
+        <div class="product-category-copy"><h2>Offset Printing Rubber Blankets</h2><p>High-performance rubber blankets for superior print quality and consistent results.</p></div>
+        <a href="offset-printing-rubber-blankets.html" class="product-explore" aria-label="Explore Offset Printing Rubber Blankets">Explore &rarr;</a>
+      </section>
+      <section class="product-category-banner">
+        <img src="../assets/m-pack-banner.webp" width="1333" height="750" alt="">
+        <div class="product-category-copy"><h2>Underpacking Solutions</h2><p>Precision underlay for perfect results and extended sheet life.</p></div>
+        <a href="m-pack.html" class="product-explore product-explore-yellow" aria-label="Explore Underpacking Solutions">Explore &rarr;</a>
+      </section>
+      <section class="product-category-banner">
+        <div class="barring-photo-slot" aria-hidden="true"></div>
+        <div class="product-category-copy"><h2>Blanket Barring</h2><p>Reliable barring solutions for precise and consistent printing.</p></div>
+        <a href="blanket-barring.html" class="product-explore product-explore-yellow" aria-label="Explore Blanket Barring">Explore &rarr;</a>
+      </section>
+      <section class="product-category-banner">
+        <img src="../assets/pressroom-chemistry.webp" width="760" height="456" alt="">
+        <div class="product-category-copy"><h2>Pressroom Chemicals and Maintenance Products</h2><p>Advanced solutions for a cleaner, more efficient pressroom.</p></div>
+        <a href="press-room-chemicals.html" class="product-explore" aria-label="Explore Pressroom Chemicals and Maintenance Products">Explore &rarr;</a>
+      </section>
+    </div>
   </main>
   <footer></footer>
 </body>
