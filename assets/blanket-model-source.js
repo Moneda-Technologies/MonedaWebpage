@@ -1,4 +1,5 @@
-import { createCssBlanket, setCssBlanketZoom } from "./blanket-css-viewer.js?v=stable-render";
+import { createCssBlanket, releaseCssBlanket, setCssBlanketZoom } from "./blanket-css-viewer.js?v=viewer-startup";
+import { blanketTexturePaths } from "./blanket-startup.js";
 
 let viewer;
 let cssBlanket;
@@ -7,13 +8,33 @@ let selectedKey;
 
 const preparedModels = new Map();
 
+function trimPreparedModels(keepKey) {
+  for (const [id, model] of preparedModels) {
+    if (preparedModels.size <= 4) break;
+    if (id === keepKey || id === selectedKey) continue;
+    preparedModels.delete(id);
+    if (model.pending) void model.ready.then(() => releaseCssBlanket(model.frame));
+    else releaseCssBlanket(model.frame);
+  }
+}
+
 export function prepareBlanketModel(product, root) {
   if (product?.model?.type !== "css-3d") return null;
-  if (!preparedModels.has(product.id)) {
-    const image = product.image && new URL(product.image, root).href;
-    preparedModels.set(product.id, createCssBlanket(product.model, product.name, image));
+  const id = product.id;
+  let prepared = preparedModels.get(id);
+  if (prepared) preparedModels.delete(id);
+  else {
+    const paths = blanketTexturePaths(product);
+    const image = paths.image && new URL(paths.image, root).href;
+    const logoUrl = new URL("assets/Mtech.png", root).href;
+    const backingUrl = paths.backing ? new URL(paths.backing, root).href : null;
+    const coreUrl = paths.core ? new URL(paths.core, root).href : null;
+    const atlasUrl = paths.atlas ? new URL(paths.atlas, root).href : null;
+    prepared = createCssBlanket(product.model, product.name, image, { logoUrl, backingUrl, coreUrl, atlasUrl });
   }
-  return preparedModels.get(product.id);
+  preparedModels.set(id, prepared);
+  trimPreparedModels(id);
+  return prepared;
 }
 
 export async function selectBlanketModel(rig, product, root, nextCssBlanket) {
@@ -27,15 +48,20 @@ export async function selectBlanketModel(rig, product, root, nextCssBlanket) {
   viewer?.hide();
   const wasCss = stage.dataset.viewer === "css-3d";
   stage.dispatchEvent(new Event("blanketproductchange"));
+  delete stage.dataset.textures;
   cssBlanket?.remove();
   cssBlanket = null;
   if (modelConfig?.type === "css-3d") {
-    cssBlanket = nextCssBlanket;
+    cssBlanket = nextCssBlanket.frame;
     rig.hidden = true;
+    stage.dataset.textures = nextCssBlanket.pending ? "loading" : "ready";
     stage.append(cssBlanket);
     stage.dataset.viewer = "css-3d";
     stage._setBlanketZoom = zoom => setCssBlanketZoom(cssBlanket, zoom);
     stage.dispatchEvent(new Event("blanketviewchange"));
+    if (nextCssBlanket.pending) void nextCssBlanket.ready.then(() => {
+      if (request === selection) stage.dataset.textures = "ready";
+    });
     return;
   }
   rig.hidden = !product || Boolean(modelPath);
@@ -45,15 +71,17 @@ export async function selectBlanketModel(rig, product, root, nextCssBlanket) {
   if (!modelPath) return;
 
   try {
-    const { createBlanketViewer, loadBlanket } = await import("./blanket-three-viewer.js");
+    const { createBlanketViewer, loadBlanket } = await import("./blanket-three-viewer.js?v=viewer-performance");
     if (request !== selection) return;
     const url = new URL(modelPath, root);
     const model = await loadBlanket(url.href);
     if (request !== selection) return;
-    viewer ??= createBlanketViewer(stage);
+    viewer ??= createBlanketViewer(stage, available => {
+      rig.hidden = available;
+      stage.dataset.viewer = available ? "model" : "layered";
+      stage._setBlanketZoom = available ? zoom => viewer.setZoom(zoom) : null;
+    });
     viewer.show(model);
-    stage._setBlanketZoom = zoom => viewer.setZoom(zoom);
-    stage.dataset.viewer = "model";
   } catch (error) {
     if (request !== selection) return;
     viewer?.hide();

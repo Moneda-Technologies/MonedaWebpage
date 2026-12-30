@@ -6,13 +6,19 @@
   <meta name="description" content="Explore conventional, UV and combi, web, coating and business forms printing blankets, specifications and available technical data sheets.">
   <title>Printing Blankets | Moneda Technologies</title>
   <link rel="icon" href="../assets/moneda-icon.png" type="image/png">
-  <link rel="stylesheet" href="../assets/prototype.css?v=stable-render">
+  <link rel="stylesheet" href="../assets/prototype.css?v=frosted-navigation">
+  <link rel="stylesheet" href="../assets/blanket-gallery.css?v=viewer-performance">
+  <link rel="preload" href="../data/products.json" as="fetch" crossorigin="anonymous" fetchpriority="high">
+  <link rel="modulepreload" href="../assets/blanket-model-source.js?v=viewer-startup">
+  <link rel="modulepreload" href="../assets/blanket-css-viewer.js?v=viewer-startup">
+  <link rel="modulepreload" href="../assets/blanket-gallery.js?v=viewer-startup">
   <script type="importmap">
     { "imports": { "three": "../assets/vendor/three/build/three.module.min.js" } }
   </script>
-  <script type="module" src="../site.js?v=stable-render"></script>
-  <script type="module" src="../assets/catalogue.js?v=related"></script>
-  <script type="module" src="../assets/blanket-model.js?v=photo-viewer"></script>
+  <script type="module" async src="../assets/blanket-startup.js" data-preload-blanket></script>
+  <script type="module" src="../assets/blanket-model.js?v=viewer-startup"></script>
+  <script type="module" src="../assets/catalogue.js?v=viewer-startup"></script>
+  <script type="module" src="../site.js?v=viewer-startup"></script>
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/theme.css">
 </head>
@@ -160,47 +166,44 @@
         <a href="#coating">Coating Plates &amp; Blankets</a>
         <a href="#forms">Business Forms</a>
       </nav>
+      <section class="blanket-selector-strip" aria-labelledby="blanket-selector-heading">
+        <div class="blanket-selector-container">
+          <h2 id="blanket-selector-heading">Our other products</h2>
+          <div class="blanket-selector-controls">
+            <button type="button" data-step="-1" aria-label="Scroll to previous products" disabled>&larr;</button>
+            <div class="blanket-product-selector" data-blanket-configurator></div>
+            <button type="button" data-step="1" aria-label="Scroll to more products" disabled>&rarr;</button>
+          </div>
+          <p class="blanket-selector-current" aria-live="polite"></p>
+        </div>
+      </section>
       <div class="blanket-category-container">
         <a href="index.html" class="blanket-category-back">← Back to Products</a>
         <section class="blanket-category-hero" aria-label="Selected printing blanket">
           <div class="blanket-visual">
             <span class="blanket-category-watermark" aria-hidden="true"></span>
-            <div id="sheet-stage" class="sheet-stage" data-viewer="empty" role="group" tabindex="0" aria-label="Interactive printing blanket model" aria-describedby="blanket-rotation-help">
+            <div id="sheet-stage" class="sheet-stage" data-viewer="loading" role="group" tabindex="0" aria-label="Interactive printing blanket model" aria-describedby="blanket-rotation-help">
                 <span class="blanket-model-loading" role="status">Loading 3D model…</span>
                 <div class="sheet-hover-float">
                     <div id="sheet-rig" class="sheet-rig" hidden aria-hidden="true">
                         <div class="sheet-bottom"></div>
                         <div class="sheet-front-edge"></div>
                         <div class="sheet-right-edge"></div>
-                        <div class="sheet-top"><span id="sheet-model-code"></span><strong id="sheet-surface-name"></strong></div>
+                        <div class="sheet-top"><img class="blanket-brand-logo" src="../assets/Mtech.png" alt="" width="1500" height="508"><strong id="sheet-surface-name"></strong></div>
                     </div>
                 </div>
                 <div class="sheet-shadow" aria-hidden="true"></div>
             </div>
             <p id="blanket-rotation-help" class="blanket-rotation-help">Drag to rotate. Arrow keys to adjust. Home to reset.</p>
           </div>
-          <aside class="blanket-spec-panel" id="blanket-spec-panel" aria-live="polite" tabindex="0" aria-label="Selected product specifications">
-            <p class="blanket-panel-brand">M-TECH</p>
+          <aside class="blanket-spec-panel" id="blanket-spec-panel" aria-busy="true" aria-live="polite" tabindex="0" aria-label="Selected product specifications">
             <h1>Printing Blankets</h1>
-            <p>Loading product specifications...</p>
+            <p>Preparing product details?</p>
           </aside>
         </section>
 
       </div>
     </div>
-    <section class="blanket-selector-strip" aria-label="Select a printing blanket">
-      <div class="blanket-selector-container">
-        <div class="blanket-selector-toolbar">
-          <p>Select a product</p>
-          <div class="blanket-selector-controls">
-            <button type="button" data-step="-1" aria-label="Previous product">&larr;</button>
-            <span id="blanket-selector-count" aria-live="polite"></span>
-            <button type="button" data-step="1" aria-label="Next product">&rarr;</button>
-          </div>
-        </div>
-        <div class="blanket-product-selector" data-blanket-configurator></div>
-      </div>
-    </section>
     <section class="related-products" data-related-products hidden></section>
   </main>
   <footer></footer>

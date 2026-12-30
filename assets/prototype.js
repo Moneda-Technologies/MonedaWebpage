@@ -77,10 +77,10 @@ function filterGuide(filterKey) {
     renderGuideTable();
 }
 
-function badgeHtml(status) {
-    if (status === 'rec') return '<span class="inline-block px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 font-bold text-[10px]">Recommended</span>';
-    if (status === 'suit') return '<span class="inline-block px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 font-semibold text-[10px]">Suitable</span>';
-    return '<span class="text-slate-300">&mdash;</span>';
+function indicatorHtml(status) {
+    const [style, label] = status === 'rec' ? ['recommended', 'Recommended']
+        : status === 'suit' ? ['suitable', 'Suitable'] : ['unavailable', 'Not Suited'];
+    return `<span class="guide-status guide-status--${style}" role="img" aria-label="${label}" title="${label}"></span>`;
 }
 
 function renderGuideTable() {
@@ -101,7 +101,7 @@ function renderGuideTable() {
         <tr class="hover:bg-slate-50 transition-colors">
             <td class="py-3 px-4 font-bold text-navy-900"><a class="hover:underline" href="${new URL("products/offset-printing-rubber-blankets.html#" + (item.tags.includes("coat") ? "coating" : item.tags.includes("web") ? "web" : item.tags.includes("forms") ? "forms" : item.tags.includes("uv") || item.tags.includes("combi") ? "uv" : "conv"), homePageUrl)}">${item.name}</a></td>
             <td class="py-3 px-3 text-slate-600">${item.thick.join(' / ')}</td>
-            ${item.vals.map(v => `<td class="py-3 px-2 text-center">${badgeHtml(v)}</td>`).join('')}
+            ${item.vals.map(v => `<td class="py-3 px-2 text-center">${indicatorHtml(v)}</td>`).join('')}
         </tr>
     `).join('');
 }

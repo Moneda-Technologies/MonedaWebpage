@@ -6,7 +6,7 @@
     <title>Moneda Technologies | M-Tech — Know Your Alternatives</title>
     <meta name="description" content="Explore Moneda Technologies' offset printing products, selection guide, and technical services.">
     <link rel="icon" href="assets/moneda-icon.png" type="image/png">
-    <link rel="stylesheet" href="assets/prototype.css">
+    <link rel="stylesheet" href="assets/prototype.css?v=glass-viewer">
     <style>
         /* Smooth view transitions */
         .view-section {
@@ -197,10 +197,6 @@
                 <div class="hero-shade" aria-hidden="true"></div>
                 <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
                     <div class="max-w-3xl">
-                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full hero-label border text-xs font-bold uppercase tracking-widest mb-6">
-                            <span class="w-2 h-2 rounded-full brand-dot"></span>
-                            Est. 2013 • Munich • Mumbai • Singapore
-                        </span>
                         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
                             KNOW YOUR <span class="text-brand-gold">ALTERNATIVES</span>
                         </h1>
@@ -347,9 +343,15 @@
                     </select>
                 </div>
 
+                <ul class="guide-legend" aria-label="Compatibility status legend">
+                    <li><span class="guide-status guide-status--recommended" aria-hidden="true"></span>Recommended</li>
+                    <li><span class="guide-status guide-status--suitable" aria-hidden="true"></span>Suitable</li>
+                    <li><span class="guide-status guide-status--unavailable" aria-hidden="true"></span>Not Suited</li>
+                </ul>
+
                 <!-- Table -->
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
-                    <table class="w-full text-left text-xs min-w-[900px]">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto" role="region" aria-label="Blanket compatibility matrix" tabindex="0">
+                    <table class="guide-matrix w-full text-left text-xs">
                         <thead class="bg-navy-900 text-white uppercase tracking-wider">
                             <tr>
                                 <th class="py-3.5 px-4">Product</th>
@@ -608,7 +610,7 @@
     </footer>
 
     <!-- Application JavaScript -->
-    <script src="assets/prototype.js"></script>
+    <script src="assets/prototype.js?v=guide-status"></script>
     <script type="module" src="assets/catalogue.js"></script>
 
 </body>

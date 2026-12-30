@@ -9,6 +9,8 @@
     "description": "A High Performance Blanket for Sheet-Fed Presses.",
     "image": "assets/Blankets/Active SF.png",
     "imageAlt": "Active SF extruded blanket reference",
+    "sideView": "assets/Blankets/Active SF Side View.png",
+    "crossSection": "assets/Blankets/Active SF Layer Construction.png",
     "thickness": "1.95 mm",
     "application": "Sheet-fed",
     "applicationDetails": "Commercial / Packaging",
@@ -23,6 +25,7 @@
     "performanceTier": "PRO",
     "model": {
       "type": "css-3d",
+      "backingMap": "assets/Blankets/Active SF Backing.webp",
       "width": 100,
       "depth": 70,
       "source": {
@@ -50,16 +53,20 @@
       },
       "layers": [
         {
-          "thickness": 0.69
+          "thickness": 0.69,
+          "previewColor": "#1573CA"
         },
         {
-          "thickness": 0.21
+          "thickness": 0.21,
+          "previewColor": "#918F88"
         },
         {
-          "thickness": 1.16
+          "thickness": 1.16,
+          "previewColor": "#2E3238"
         },
         {
-          "thickness": 0.64
+          "thickness": 0.64,
+          "previewColor": "#8E7A66"
         }
       ]
     },
@@ -76,12 +83,19 @@
     "group": "conv",
     "brand": "M-TECH",
     "shortDescription": "Premium Conventional High Speed",
-    "description": "A Premium Blanket Designed for High Speed Commercial Printing.",
+    "description": "Premium Conventional High Speed Blanket.",
     "image": "assets/Blankets/Active Prime.png",
     "imageAlt": "Active Prime extruded blanket reference",
+    "sideView": "assets/Blankets/Active Prime Side View.png",
+    "crossSection": "assets/Blankets/Active Prime Layer Construction.png",
     "thickness": "1.95 mm",
     "application": "Sheet-fed",
     "applicationDetails": "High-Speed Commercial",
+    "applicationBadges": [
+      {
+        "label": "Commercial printing"
+      }
+    ],
     "tds": "downloads/Blankets/TDS_ACTIVE_PRIME_EN_2024.pdf",
     "tdsTitle": "Active Prime Technical Data Sheet",
     "tdsLanguage": "English",
@@ -103,6 +117,23 @@
       "type": "css-3d",
       "width": 100,
       "depth": 100,
+      "backingMap": "assets/Blankets/Active Prime Backing.webp",
+      "coreImage": "assets/Blankets/Active prime side.jpg",
+      "coreSample": [
+        [
+          34,
+          299
+        ],
+        [
+          412,
+          251
+        ],
+        [
+          34,
+          314
+        ]
+      ],
+      "surfaceResolution": 1536,
       "source": {
         "top": [
           [
@@ -128,16 +159,20 @@
       },
       "layers": [
         {
-          "thickness": 0.93
+          "thickness": 0.64,
+          "previewColor": "#60A2DA"
         },
         {
-          "thickness": 0.93
+          "thickness": 0.22,
+          "previewColor": "#918F88"
         },
         {
-          "thickness": 1.45
+          "thickness": 1.67,
+          "previewColor": "#2F302E"
         },
         {
-          "thickness": 0.66
+          "thickness": 1.44,
+          "previewColor": "#AFA893"
         }
       ]
     }
@@ -171,6 +206,76 @@
     "performanceTier": "PRO+",
     "model": {
       "type": "css-3d",
+      "textureAtlas": {
+        "image": "assets/Blankets/magnum-sf-atlas.webp",
+        "width": 1028,
+        "height": 1120,
+        "top": [
+          2,
+          2,
+          1024,
+          1024
+        ],
+        "walls": [
+          [
+            [
+              2,
+              1060,
+              896,
+              7
+            ],
+            [
+              2,
+              1071,
+              896,
+              7
+            ]
+          ],
+          [
+            [
+              2,
+              1082,
+              896,
+              7
+            ],
+            [
+              2,
+              1093,
+              896,
+              7
+            ]
+          ],
+          [
+            [
+              2,
+              1030,
+              896,
+              11
+            ],
+            [
+              2,
+              1045,
+              896,
+              11
+            ]
+          ],
+          [
+            [
+              2,
+              1104,
+              896,
+              5
+            ],
+            [
+              2,
+              1113,
+              896,
+              5
+            ]
+          ]
+        ],
+        "bottomColor": "rgb(229, 219, 194)"
+      },
       "width": 100,
       "depth": 70,
       "source": {
@@ -198,16 +303,20 @@
       },
       "layers": [
         {
-          "thickness": 0.65
+          "thickness": 0.65,
+          "previewColor": "#328FD6"
         },
         {
-          "thickness": 0.2
+          "thickness": 0.2,
+          "previewColor": "#7D7C77"
         },
         {
-          "thickness": 1.2
+          "thickness": 1.2,
+          "previewColor": "#32363C"
         },
         {
-          "thickness": 0.65
+          "thickness": 0.65,
+          "previewColor": "#EDE5D0"
         }
       ]
     },
@@ -267,6 +376,76 @@
     ],
     "model": {
       "type": "css-3d",
+      "textureAtlas": {
+        "image": "assets/Blankets/sf-db6-atlas.webp",
+        "width": 1028,
+        "height": 1112,
+        "top": [
+          2,
+          2,
+          1024,
+          1024
+        ],
+        "walls": [
+          [
+            [
+              2,
+              1056,
+              896,
+              6
+            ],
+            [
+              2,
+              1066,
+              896,
+              6
+            ]
+          ],
+          [
+            [
+              2,
+              1076,
+              896,
+              6
+            ],
+            [
+              2,
+              1086,
+              896,
+              6
+            ]
+          ],
+          [
+            [
+              2,
+              1030,
+              896,
+              9
+            ],
+            [
+              2,
+              1043,
+              896,
+              9
+            ]
+          ],
+          [
+            [
+              2,
+              1096,
+              896,
+              5
+            ],
+            [
+              2,
+              1105,
+              896,
+              5
+            ]
+          ]
+        ],
+        "bottomColor": "rgb(227, 217, 193)"
+      },
       "width": 100,
       "depth": 100,
       "source": {
@@ -294,16 +473,20 @@
       },
       "layers": [
         {
-          "thickness": 0.95
+          "thickness": 0.95,
+          "previewColor": "#2277CD"
         },
         {
-          "thickness": 0.95
+          "thickness": 0.95,
+          "previewColor": "#686967"
         },
         {
-          "thickness": 1.43
+          "thickness": 1.43,
+          "previewColor": "#6E6E6C"
         },
         {
-          "thickness": 0.79
+          "thickness": 0.79,
+          "previewColor": "#D3D0C0"
         }
       ]
     }

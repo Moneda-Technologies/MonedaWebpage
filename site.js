@@ -35,12 +35,30 @@ function loadAsset(tag, attribute, path) {
 }
 
 async function loadSharedChrome() {
+  const currentHeader = document.querySelector('header');
+  const staticNavigation = currentHeader.hasAttribute('data-static-navigation');
+  // A page with its own header can initialize its controls independently of the footer.
+  const chromeScript = staticNavigation ? loadAsset('script', 'src', 'assets/prototype.js') : null;
+  void chromeScript?.catch(console.error);
+  const blanket = staticNavigation && document.getElementById('sheet-stage');
+  if (blanket) {
+    const isLoading = () => blanket.dataset.viewer === 'loading' || blanket.dataset.textures === 'loading';
+    if (isLoading()) await new Promise(resolve => {
+      const observer = new MutationObserver(() => {
+        if (isLoading()) return;
+        observer.disconnect();
+        resolve();
+      });
+      observer.observe(blanket, { attributes: true, attributeFilter: ['data-viewer', 'data-textures'] });
+    });
+  }
   const homepage = new URL('index.html', siteRootUrl);
-  const response = await fetch(homepage);
+  const response = await fetch(homepage, { priority: staticNavigation ? 'low' : 'auto' });
   if (!response.ok) throw new Error('Unable to load shared navigation.');
-  const template = new DOMParser().parseFromString(await response.text(), 'text/html');
-  const header = template.querySelector('header');
-  const footer = template.querySelector('footer');
+  const template = document.createElement('template');
+  template.innerHTML = await response.text();
+  const header = template.content.querySelector('header');
+  const footer = template.content.querySelector('footer');
   for (const shell of [header, footer]) {
     for (const element of shell.querySelectorAll('[href], [src]')) {
       const attribute = element.hasAttribute('href') ? 'href' : 'src';
@@ -51,12 +69,11 @@ async function loadSharedChrome() {
   await Promise.all([
     ...(!document.querySelector('link[href*="assets/prototype.css"]')
       ? [loadAsset('link', 'href', 'assets/prototype.css')] : []),
-    loadAsset('script', 'src', 'assets/prototype.js')
+    chromeScript || loadAsset('script', 'src', 'assets/prototype.js')
   ]);
   if (currentRoute.startsWith(new URL('products/', siteRootUrl).pathname)) {
     header.querySelector('[data-nav="products"]').setAttribute('aria-current', 'page');
   }
-  const currentHeader = document.querySelector('header');
-  if (!currentHeader.hasAttribute('data-static-navigation')) currentHeader.replaceWith(header);
+  if (!staticNavigation) currentHeader.replaceWith(header);
   document.querySelector('footer').replaceWith(footer);
 }

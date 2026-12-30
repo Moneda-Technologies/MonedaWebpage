@@ -8,6 +8,7 @@ function startBlanketFloat(stage) {
     let previous;
     let elapsed = 0;
     let pageActive = true;
+    let inView = false;
 
     function tick(now) {
         elapsed = (elapsed + (previous === undefined ? 0 : now - previous)) % 4600;
@@ -20,7 +21,8 @@ function startBlanketFloat(stage) {
 
     function sync() {
         const procedural = ["css-3d", "layered"].includes(stage.dataset.viewer);
-        if (pageActive && !document.hidden && !reducedMotion.matches && procedural) {
+        const texturesReady = stage.dataset.textures !== "loading";
+        if (pageActive && inView && !document.hidden && !reducedMotion.matches && procedural && texturesReady) {
             if (!frame) frame = requestAnimationFrame(tick);
         } else {
             cancelAnimationFrame(frame);
@@ -34,18 +36,26 @@ function startBlanketFloat(stage) {
         }
     }
 
+    const viewport = new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        sync();
+    });
+    viewport.observe(stage);
     const observer = new MutationObserver(sync);
-    observer.observe(stage, { attributes: true, attributeFilter: ["data-viewer"] });
+    const viewerAttributes = { attributes: true, attributeFilter: ["data-viewer", "data-textures"] };
+    observer.observe(stage, viewerAttributes);
     reducedMotion.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
     window.addEventListener("pagehide", () => {
         pageActive = false;
+        inView = false;
+        viewport.disconnect();
         observer.disconnect();
         sync();
     });
     window.addEventListener("pageshow", () => {
         pageActive = true;
-        observer.observe(stage, { attributes: true, attributeFilter: ["data-viewer"] });
+        observer.observe(stage, viewerAttributes);
         sync();
     });
     sync();
@@ -94,13 +104,13 @@ if (stage && rig) {
     addZoomButton("+", "Zoom In", () => updateZoom(zoom * 1.15));
     addZoomButton("−", "Zoom Out", () => updateZoom(zoom / 1.15));
     addZoomButton("⟲", "Reset View", resetView);
-    stage.append(zoomControls);
+    stage.after(zoomControls);
     stage.addEventListener("wheel", event => {
         if (event.target.closest(".blanket-zoom-controls")) return;
         event.preventDefault();
         updateZoom(zoom * Math.exp(-event.deltaY * 0.001));
     }, { passive: false });
-    stage.addEventListener("blanketproductchange", () => updateZoom(1));
+    stage.addEventListener("blanketproductchange", resetView);
 
     function resetView() {
         stopInertia();
@@ -115,6 +125,11 @@ if (stage && rig) {
         inertiaFrame = 0;
         velocityX = velocityZ = 0;
     }
+
+    window.addEventListener("pagehide", stopInertia);
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stopInertia();
+    });
 
     function spinAfterRelease() {
         let previous = performance.now();
@@ -264,7 +279,7 @@ if (stage && rig) {
         if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home"].includes(event.key)) return;
         event.preventDefault();
         stopInertia();
-        if (event.key === "Home") { rotX = 52; rotZ = -24; }
+        if (event.key === "Home") { resetView(); return; }
         if (event.key === "ArrowLeft") rotZ -= 5;
         if (event.key === "ArrowRight") rotZ += 5;
         if (event.key === "ArrowUp") tilt(5);
