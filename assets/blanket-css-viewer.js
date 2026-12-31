@@ -26,6 +26,55 @@ function textureCanvas(width, height) {
   return canvas;
 }
 
+async function printUnderside(model, config, logoUrl, urls) {
+  if (!config.backsidePrint && config.backsideStyle !== "black-stripe") return;
+  const surface = model.querySelector(".css-blanket-face--bottom");
+  const logo = logoUrl ? await loadSource(logoUrl) : null;
+  await document.fonts.ready;
+  const width = 4096;
+  const height = Math.round(width * config.depth / config.width);
+  const canvas = textureCanvas(width, height);
+  const context = canvas.getContext("2d");
+  context.fillStyle = surface.style.backgroundColor;
+  context.fillRect(0, 0, width, height);
+  if (config.backsideStyle === "black-stripe") {
+    const stripeHeight = height * config.backsideStripeFraction;
+    context.fillStyle = "#000000";
+    context.fillRect(0, (height - stripeHeight) / 2, width, stripeHeight);
+    surface.style.backgroundImage = await encodeTexture(canvas, urls);
+    surface.replaceChildren();
+    return;
+  }
+  context.fillStyle = config.backsideStyle === "factory-red" ? "#6b2925" : "#1e5337";
+  const unit = width / 1000;
+  for (const fraction of [.26, .74]) {
+    for (let x = 0; x <= 1000; x += 2) {
+      context.beginPath();
+      context.arc(x * unit, height * fraction, .55 * unit, 0, Math.PI * 2);
+      context.fill();
+    }
+  }
+  const fontSize = width * .035;
+  context.font = logo
+    ? `400 ${fontSize}px "Arial Narrow", Arial, sans-serif`
+    : `400 ${fontSize}px Arial, sans-serif`;
+  context.letterSpacing = `${fontSize * .035}px`;
+  const logoWidth = logo ? fontSize * 4 : 0;
+  const logoHeight = logo ? logoWidth * logo.naturalHeight / logo.naturalWidth : 0;
+  const gap = logo ? fontSize * .45 : 0;
+  const textWidth = context.measureText(config.backsidePrint).width;
+  const start = (width - logoWidth - gap - textWidth) / 2;
+  if (logo) context.drawImage(logo, start, (height - logoHeight) / 2, logoWidth, logoHeight);
+  context.fillStyle = "#505451";
+  context.textBaseline = "middle";
+  context.fillText(config.backsidePrint, start + logoWidth + gap, height / 2);
+  const texture = await encodeTexture(canvas, urls);
+  surface.style.backgroundImage = texture;
+  // One opaque face contains the backing and all printing, with no competing planes.
+  surface.replaceChildren();
+  surface.classList.remove("css-blanket-face--printed-bottom");
+}
+
 async function encodeTexture(canvas, urls) {
   // These maps are never added to the DOM. Use the offscreen encoder so
   // on-screen animation does not compete with DOM canvas idle encoding.
@@ -89,7 +138,7 @@ function makeEdgeStrip(face) {
   return strip;
 }
 
-async function applyTextureAtlas(model, atlas, url) {
+async function applyTextureAtlas(model, atlas, url, surfaceColor) {
   await loadSource(url);
   const { width, height, top, walls, bottomColor } = atlas;
   function paint(surface, [x, y, w, h]) {
@@ -99,7 +148,9 @@ async function applyTextureAtlas(model, atlas, url) {
     surface.style.backgroundRepeat = "no-repeat";
   }
 
-  paint(model.querySelector(".css-blanket-face--top"), top);
+  const topFace = model.querySelector(".css-blanket-face--top");
+  if (surfaceColor) topFace.style.backgroundColor = surfaceColor;
+  else paint(topFace, top);
   model.querySelector(".css-blanket-face--bottom").style.backgroundColor = bottomColor;
   for (const [index, slab] of Array.from(model.children).entries()) {
     const [front, side] = walls[index];
@@ -109,7 +160,7 @@ async function applyTextureAtlas(model, atlas, url) {
 }
 
 // Every wall uses its own UV orientation so the blue edge always faces +Z.
-function mapPerimeterFace(face, strip, edgeColor, shortSideRatio, applyTexture) {
+function mapPerimeterFace(face, strip, edgeColor, shortSideRatio, applyTexture, fabricTile) {
   const direction = face.className.split("--").at(-1);
   const vertical = direction === "left" || direction === "right";
   const length = vertical ? Math.round(strip.width * shortSideRatio) : strip.width;
@@ -117,11 +168,71 @@ function mapPerimeterFace(face, strip, edgeColor, shortSideRatio, applyTexture) 
   const context = mapped.getContext("2d");
   context.translate(mapped.width / 2, mapped.height / 2);
   if (vertical) context.rotate(direction === "left" ? Math.PI / 2 : -Math.PI / 2);
-  if (direction === "back") context.scale(1, -1);
-  context.drawImage(strip, (strip.width - length) / 2, 0, length, strip.height,
-    -length / 2, -strip.height / 2, length, strip.height);
+  if (direction === "back") context.scale(fabricTile ? -1 : 1, -1);
+  if (fabricTile) {
+    const shortLength = Math.round(strip.width * shortSideRatio);
+    const offsets = { front: 0, right: strip.width, back: strip.width + shortLength, left: 2 * strip.width + shortLength };
+    context.translate(-length / 2 - offsets[direction], -strip.height / 2);
+    context.fillStyle = context.createPattern(fabricTile, "repeat-x");
+    context.fillRect(offsets[direction], 0, length, strip.height);
+  } else {
+    context.drawImage(strip, (strip.width - length) / 2, 0, length, strip.height,
+      -length / 2, -strip.height / 2, length, strip.height);
+  }
   face.style.backgroundColor = edgeColor;
   applyTexture(face, mapped);
+}
+
+function wovenBackingTile(fabric, width, height, depthRatio) {
+  const perimeter = 2 * (width + Math.round(width * depthRatio));
+  const halfRepeat = Math.min(fabric.naturalWidth, Math.round(perimeter / 16));
+  const tile = textureCanvas(2 * halfRepeat, height);
+  const context = tile.getContext("2d");
+  const x = Math.floor((fabric.naturalWidth - halfRepeat) / 2);
+  const y = Math.floor((fabric.naturalHeight - height) / 2);
+  context.drawImage(fabric, x, y, halfRepeat, height, 0, 0, halfRepeat, height);
+  context.translate(tile.width, 0);
+  context.scale(-1, 1);
+  context.drawImage(fabric, x, y, halfRepeat, height, 0, 0, halfRepeat, height);
+  const repeat = textureCanvas(Math.round(perimeter / 8), height);
+  repeat.getContext("2d").drawImage(tile, 0, 0, repeat.width, height);
+  return repeat;
+}
+
+function fineSideMaterial(config, index, color) {
+  const width = 4096;
+  const height = Math.max(8, Math.round(width * config.layers[index].thickness / config.width));
+  const canvas = textureCanvas(width, height);
+  const context = canvas.getContext("2d");
+  context.fillStyle = color;
+  context.fillRect(0, 0, width, height);
+  let seed = 9137 + index;
+  const random = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  // Native fine detail, generated independently for each material.
+  const pixels = context.getImageData(0, 0, width, height);
+  for (let offset = 0; offset < pixels.data.length; offset += 4) {
+    const variation = (random() - .5) * (index === 2 ? 14 : 10);
+    for (let channel = 0; channel < 3; channel++) {
+      pixels.data[offset + channel] += variation;
+    }
+  }
+  context.putImageData(pixels, 0, 0);
+  if (index === config.layers.length - 1) {
+    context.lineWidth = .65;
+    for (let fiber = 0; fiber < width * height / 12; fiber++) {
+      const x = random() * width;
+      const y = random() * height;
+      context.strokeStyle = random() < .5 ? "#ffffff32" : "#57463028";
+      context.beginPath();
+      context.moveTo(x, y);
+      context.lineTo(x + 2 + random() * 5, y + (random() - .5) * 3);
+      context.stroke();
+    }
+  }
+  return canvas;
 }
 
 function textureJoinedWalls(model, image, source, left, near, backingUrl, config, fabric, corePhoto, applyTexture) {
@@ -148,8 +259,15 @@ function textureJoinedWalls(model, image, source, left, near, backingUrl, config
       color = backingTint;
       const bottom = slab.querySelector(".css-blanket-face--bottom");
       bottom.style.backgroundColor = color;
-      bottom.style.backgroundImage = `url("${backingUrl}")`;
-      bottom.classList.add("css-blanket-backing-map");
+      if (config.wovenBackingEdges && fabric) {
+        const width = 4000;
+        const height = Math.round(width * config.layers[index].thickness / config.width);
+        const tile = wovenBackingTile(fabric, width, height, depthRatio);
+        for (const wall of walls) {
+          mapPerimeterFace(wall, { width, height }, color, depthRatio, applyTexture, tile);
+        }
+        continue;
+      }
       if (fabric) {
         const width = fabric.naturalWidth;
         strip = textureCanvas(width, Math.max(1, Math.round(width * config.layers[index].thickness / config.width)));
@@ -167,9 +285,18 @@ function textureJoinedWalls(model, image, source, left, near, backingUrl, config
       const [start, end] = source.edges.slice(index, index + 2);
       const inset = (end - start) * (index === 1 ? .08 : .18);
       const from = ([x, y], offset) => [x, y + offset];
+      const sampleWidth = Math.round(Math.hypot(near[0] - left[0], near[1] - left[1]));
+      const sampleHeight = Math.max(1, Math.floor(end - start - 2 * inset));
       strip = sampleFace(image, from(left, start + inset), from(near, start + inset),
-        from(left, end - inset), 896, Math.max(3, Math.ceil(end - start)));
+        from(left, end - inset), sampleWidth, sampleHeight);
       color = index === 1 ? bondColor : foamColor;
+    }
+    if (config.fineSideMaterials) {
+      if (index === 1) color = "#e7ddc1";
+      strip = fineSideMaterial(config, index, color);
+      // Keep each slab's own material behind the texture, including seams.
+      slab.style.setProperty("--layer-color", color);
+      slab.style.setProperty("--layer-edge", color);
     }
     for (const wall of walls) {
       if (strip) mapPerimeterFace(wall, strip, color, depthRatio, applyTexture);
@@ -220,7 +347,7 @@ async function textureBlanket(model, url, source, backingUrl, config, coreUrl, a
   }
 }
 
-export function createCssBlanket(config, productName, imageUrl, { logoUrl, backingUrl, coreUrl, atlasUrl } = {}) {
+export function createCssBlanket(config, productName, imageUrl, { logoUrl, backsideLogoUrl, backingUrl, coreUrl, atlasUrl } = {}) {
   const { width, depth } = config;
   const frame = document.createElement("div");
   frame.className = "css-blanket-frame";
@@ -260,6 +387,12 @@ export function createCssBlanket(config, productName, imageUrl, { logoUrl, backi
     for (const face of faces) {
       const surface = document.createElement("div");
       surface.className = `css-blanket-face css-blanket-face--${face}`;
+      if (face === "bottom" && config.backsidePrint && !backsideLogoUrl) {
+        const print = document.createElement("span");
+        print.className = "css-blanket-backside-print";
+        print.textContent = config.backsidePrint;
+        surface.append(print);
+      }
       if (face === "top" && productName) {
         const label = document.createElement("span");
         label.className = "css-blanket-surface-label";
@@ -282,16 +415,17 @@ export function createCssBlanket(config, productName, imageUrl, { logoUrl, backi
   }
   async function loadTextures() {
     model.classList.add("css-blanket-textured");
+    const urls = [];
+    textureUrls.set(frame, urls);
     if (atlasUrl) {
       try {
-        await applyTextureAtlas(model, config.textureAtlas, atlasUrl);
+        await applyTextureAtlas(model, config.textureAtlas, atlasUrl, config.surfaceColor);
+        await printUnderside(model, config, backsideLogoUrl, urls);
         return true;
       } catch (error) {
         console.warn("Unable to load precomputed blanket textures:", atlasUrl, error);
       }
     }
-    const urls = [];
-    textureUrls.set(frame, urls);
     const encodings = new Map();
     const pending = [];
     function applyTexture(surface, canvas) {
@@ -309,13 +443,14 @@ export function createCssBlanket(config, productName, imageUrl, { logoUrl, backi
       console.warn("Unable to sample blanket artwork:", imageUrl, error);
     });
     await Promise.all(pending);
+    await printUnderside(model, config, backsideLogoUrl, urls);
     return textured;
   }
 
   const prepared = { frame, pending: Boolean(config.source && imageUrl), ready: null };
   if (prepared.pending) {
     prepared.ready = loadTextures().then(textured => {
-      if (textured) {
+      if (textured && !config.fineSideMaterials) {
         for (const [slab, layer] of previewLayers) {
           if (!layer.color) slab.style.removeProperty("--layer-color");
           if (!layer.edgeColor && !layer.color) slab.style.removeProperty("--layer-edge");

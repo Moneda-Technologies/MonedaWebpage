@@ -12,20 +12,20 @@
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/theme.css">
 </head>
-<body>
+<body class="mpack-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="fallback-header wrap"><a href="../index.html">Home</a></header>
 
   <main id="main">
     <div class="wrap pt-6"><a class="blanket-category-back" href="index.html">&larr; Back to Products</a></div>
-    <section class="wrap page-banner">
+    <section class="page-banner">
       <img class="page-banner-image" alt="" fetchpriority="high" src="../assets/m-pack-banner.webp"/>
       <div class="page-banner-copy">
         <img class="page-banner-logo" alt="M-Pack" src="../assets/m-pack-logo.svg"/>
         <h1>Precision Underpacking for Superior Offset Printing</h1>
         <p>Calibrated underpacking solutions engineered for consistent cylinder packing and precise printing performance.</p>
         <div class="category-actions">
-          <a class="button button-red" href="#documents">Technical Documents</a>
+          <a class="button button-red" href="#mpack-iso">Explore</a>
           <a class="button" href="mailto:business@monedatechnologies.com?subject=M-Pack%20Underpacking%20Paper%20enquiry">Make an enquiry</a>
         </div>
       </div>
@@ -44,7 +44,8 @@
     </section>
     <div class="wrap section product-information has-diagram">
       <section id="specifications">
-        <h2 class="section-title">Specifications</h2>
+        <h2 class="section-title">Specifications &amp; Applications</h2>
+        <p id="applications">Calibrated underpacking is used beneath rubber blankets on offset presses. Select the thickness according to the press manufacturer's recommendations.</p>
         <dl class="specification-list">
           <div>
             <dt>Published thicknesses (µm)</dt>
@@ -59,12 +60,8 @@
           <figcaption>Original Moneda thickness diagram. Use the published µm values above. The 75 µm swatch contains a misprinted millimetre value. Its equivalent is 0.075 mm. <a class="inline-link" href="../assets/m-pack-paper-sizes.svg" target="_blank" rel="noopener">Open original diagram</a></figcaption>
         </figure>
       </section>
-      <section id="applications">
-        <h2 class="section-title">Applications</h2>
-        <p>Use beneath rubber blankets on offset presses. Select the thickness recommended in the press manufacturer’s manual.</p>
-      </section>
     </div>
-    <section class="wrap section mpack-reference">
+    <section class="wrap section mpack-reference" id="mpack-iso">
       <h2 class="section-title">M-Pack ISO-Calibrated Underpacking Sheets</h2>
       <p>Designed for even cylinder pressure in offset printing. Available in varied thicknesses and color-coded for quick identification, M-Pack delivers precision and durability with impregnation that protects against swelling.</p>
       <div class="mpack-table-scroll" tabindex="0" role="region" aria-label="M-Pack thickness and colour codes"><table class="w-full text-left text-sm border-collapse">
@@ -81,7 +78,6 @@
       <div class="mt-8"><h3 class="text-sm font-bold uppercase tracking-wider text-navy-900 mb-4">Available Roll Widths</h3>
                             <div class="flex flex-wrap gap-3" data-roll-widths></div></div>
     </section>
-    <section class="wrap section" id="documents" data-product-docs="m-pack-paper" hidden></section>
     <section class="related-products" data-related-products hidden></section>
   </main>
 

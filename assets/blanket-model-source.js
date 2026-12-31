@@ -26,11 +26,13 @@ export function prepareBlanketModel(product, root) {
   else {
     const paths = blanketTexturePaths(product);
     const image = paths.image && new URL(paths.image, root).href;
-    const logoUrl = new URL("assets/Mtech.png", root).href;
+    const logoUrl = new URL("assets/Asset 1Logo White.svg", root).href;
+    const backsideLogoUrl = product.model.backsideLogo
+      ? new URL(product.model.backsideLogo, root).href : null;
     const backingUrl = paths.backing ? new URL(paths.backing, root).href : null;
     const coreUrl = paths.core ? new URL(paths.core, root).href : null;
     const atlasUrl = paths.atlas ? new URL(paths.atlas, root).href : null;
-    prepared = createCssBlanket(product.model, product.name, image, { logoUrl, backingUrl, coreUrl, atlasUrl });
+    prepared = createCssBlanket(product.model, product.name, image, { logoUrl, backsideLogoUrl, backingUrl, coreUrl, atlasUrl });
   }
   preparedModels.set(id, prepared);
   trimPreparedModels(id);

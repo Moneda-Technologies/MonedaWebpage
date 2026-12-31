@@ -9,8 +9,7 @@
     "description": "A High Performance Blanket for Sheet-Fed Presses.",
     "image": "assets/Blankets/Active SF.png",
     "imageAlt": "Active SF extruded blanket reference",
-    "sideView": "assets/Blankets/Active SF Side View.png",
-    "crossSection": "assets/Blankets/Active SF Layer Construction.png",
+    "bottomView": "assets/Blankets/Active SF back.png",
     "thickness": "1.95 mm",
     "application": "Sheet-fed",
     "applicationDetails": "Commercial / Packaging",
@@ -25,6 +24,9 @@
     "performanceTier": "PRO",
     "model": {
       "type": "css-3d",
+      "backsidePrint": "MTECH ACTIVE SF",
+      "fineSideMaterials": true,
+      "wovenBackingEdges": true,
       "backingMap": "assets/Blankets/Active SF Backing.webp",
       "width": 100,
       "depth": 70,
@@ -61,11 +63,11 @@
           "previewColor": "#918F88"
         },
         {
-          "thickness": 1.16,
+          "thickness": 0.986,
           "previewColor": "#2E3238"
         },
         {
-          "thickness": 0.64,
+          "thickness": 0.814,
           "previewColor": "#8E7A66"
         }
       ]
@@ -86,8 +88,8 @@
     "description": "Premium Conventional High Speed Blanket.",
     "image": "assets/Blankets/Active Prime.png",
     "imageAlt": "Active Prime extruded blanket reference",
-    "sideView": "assets/Blankets/Active Prime Side View.png",
-    "crossSection": "assets/Blankets/Active Prime Layer Construction.png",
+    "sideView": "assets/Blankets/Active Prime side view.png",
+    "bottomView": "assets/Blankets/Activw Prime Back.png",
     "thickness": "1.95 mm",
     "application": "Sheet-fed",
     "applicationDetails": "High-Speed Commercial",
@@ -115,24 +117,11 @@
     ],
     "model": {
       "type": "css-3d",
+      "backsidePrint": "ACTIVE PRIME 1.95",
+      "backsideLogo": "assets/Asset 1Logo Black.svg",
       "width": 100,
       "depth": 100,
       "backingMap": "assets/Blankets/Active Prime Backing.webp",
-      "coreImage": "assets/Blankets/Active prime side.jpg",
-      "coreSample": [
-        [
-          34,
-          299
-        ],
-        [
-          412,
-          251
-        ],
-        [
-          34,
-          314
-        ]
-      ],
       "surfaceResolution": 1536,
       "source": {
         "top": [
@@ -159,19 +148,19 @@
       },
       "layers": [
         {
-          "thickness": 0.64,
+          "thickness": 0.52,
           "previewColor": "#60A2DA"
         },
         {
-          "thickness": 0.22,
+          "thickness": 0.14,
           "previewColor": "#918F88"
         },
         {
-          "thickness": 1.67,
+          "thickness": 1.28,
           "previewColor": "#2F302E"
         },
         {
-          "thickness": 1.44,
+          "thickness": 1.02,
           "previewColor": "#AFA893"
         }
       ]
@@ -188,6 +177,8 @@
     "type": "High Quality Packaging Blanket",
     "image": "assets/Blankets/Magnu SF.png",
     "imageAlt": "MAGNUM SF extruded blanket reference",
+    "sideView": "assets/Blankets/Magnum SF Side view.png",
+    "bottomView": "assets/Blankets/Magnum SF back.png",
     "thickness": "1.95 mm",
     "application": "Sheet-fed",
     "applicationDetails": "Sheet-fed packaging and hybrid printing",
@@ -206,6 +197,9 @@
     "performanceTier": "PRO+",
     "model": {
       "type": "css-3d",
+      "backsidePrint": "MAGNUM SF 1.95",
+      "backsideLogo": "assets/Asset 1Logo Black.svg",
+      "backsideStyle": "factory-red",
       "textureAtlas": {
         "image": "assets/Blankets/magnum-sf-atlas.webp",
         "width": 1028,
@@ -303,19 +297,19 @@
       },
       "layers": [
         {
-          "thickness": 0.65,
+          "thickness": 0.55,
           "previewColor": "#328FD6"
         },
         {
-          "thickness": 0.2,
+          "thickness": 0.18,
           "previewColor": "#7D7C77"
         },
         {
-          "thickness": 1.2,
+          "thickness": 2.15,
           "previewColor": "#32363C"
         },
         {
-          "thickness": 0.65,
+          "thickness": 0.7,
           "previewColor": "#EDE5D0"
         }
       ]
@@ -357,6 +351,8 @@
     "description": "A Premium Blanket Engineered for Superior Performance and Durability.",
     "image": "assets/Blankets/DB6.png",
     "imageAlt": "SF DB6 extruded blanket reference",
+    "sideView": "assets/Blankets/DB6 Side view.png",
+    "bottomView": "assets/Blankets/DB6 back.png",
     "thickness": "1.95 mm",
     "application": "Packaging",
     "applicationDetails": "Heavy Packaging",
@@ -376,6 +372,9 @@
     ],
     "model": {
       "type": "css-3d",
+      "backsideStyle": "black-stripe",
+      "backsideStripeFraction": 0.05,
+      "surfaceColor": "#60A2DA",
       "textureAtlas": {
         "image": "assets/Blankets/sf-db6-atlas.webp",
         "width": 1028,
@@ -473,19 +472,19 @@
       },
       "layers": [
         {
-          "thickness": 0.95,
+          "thickness": 0.44,
           "previewColor": "#2277CD"
         },
         {
-          "thickness": 0.95,
+          "thickness": 0.13,
           "previewColor": "#686967"
         },
         {
-          "thickness": 1.43,
+          "thickness": 0.94,
           "previewColor": "#6E6E6C"
         },
         {
-          "thickness": 0.79,
+          "thickness": 0.78,
           "previewColor": "#D3D0C0"
         }
       ]
@@ -651,6 +650,7 @@
     "shortDescription": "High Performance UV Blanket",
     "image": "assets/blanket-placeholder.png",
     "imageAlt": "Active UV K temporary blue blanket placeholder",
+    "sideView": "assets/Blankets/Active UV K Side view.png",
     "thickness": "1.95 mm",
     "application": "Sheet-fed",
     "tds": null,
@@ -674,6 +674,7 @@
     "shortDescription": "EPDM Surface Blanket",
     "image": "assets/blanket-placeholder.png",
     "imageAlt": "Magnum UV temporary blue blanket placeholder",
+    "sideView": "assets/Blankets/Magnum UV R Side view.png",
     "thickness": "1.95 mm",
     "application": "Sheet-fed",
     "tds": null,
@@ -701,6 +702,7 @@
     "application": "Sheet-fed",
     "tds": null,
     "inkCompatibility": "Conv / Hybrid",
+    "inkLogo": "uv",
     "inkRange": [
       0,
       50

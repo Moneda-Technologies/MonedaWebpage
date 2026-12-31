@@ -282,14 +282,21 @@ function initBlanketConfigurator(selector) {
         if (option === tier) item.setAttribute("aria-current", "true");
         return item;
       })));
+    const inkCompatibility = product.inkCompatibility?.trim().toLowerCase();
+    const inkLogo = product.inkLogo === "uv" || inkCompatibility === "uv" ? "uv"
+      : inkCompatibility?.startsWith("conv") ? "conv"
+      : group === "uv" || group === "conv" ? group : null;
     panel.replaceChildren(...[
       el("div", "blanket-panel-title",
         Object.assign(el("img", "blanket-brand-logo"), {
           src: new URL("assets/Mtech.png", root).href, alt: "M-TECH", width: 1500, height: 508
         }),
-        group === "conv" && Object.assign(el("img", "blanket-cmyk-logo"), {
-          src: new URL("assets/CMYK.png", root).href, alt: "CMYK", width: 500, height: 500
-        })),
+        inkLogo && el("div", `blanket-ink-badge blanket-ink-badge--${inkLogo}`,
+          Object.assign(el("img", "blanket-cmyk-logo"), {
+            src: new URL(inkLogo === "uv" ? "assets/CMYKUV.png" : "assets/CMYK.png", root).href,
+            alt: inkLogo === "uv" ? "UV Inks" : "Conventional Inks",
+            width: 500, height: 500
+          }))),
       el("h1", "", product.name),
       el("p", "blanket-panel-type", product.type || (group === "conv" ? product.application : groups[group])),
       description && el("p", "blanket-panel-description", description),
@@ -397,6 +404,7 @@ function initBlanketConfigurator(selector) {
   tabs.addEventListener("click", event => {
     const anchor = event.target.closest("a");
     if (!anchor || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (anchor.pathname !== location.pathname || anchor.origin !== location.origin) return;
     event.preventDefault();
     setLocation(anchor.hash.slice(1));
   });

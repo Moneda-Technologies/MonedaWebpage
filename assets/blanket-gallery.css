@@ -18,6 +18,7 @@
 .blanket-gallery-thumbnail { position: absolute; display: block; max-width: none; }
 .blanket-gallery-preview:hover .blanket-gallery-thumbnail-inset { transform: scale(1.045); }
 @media (prefers-reduced-motion: reduce) { .blanket-gallery-thumbnail-inset { transition: none; } }
+.blanket-gallery-heading { grid-column: 1 / -1; font-size: .75rem; font-weight: 750; text-transform: uppercase; }
 .blanket-gallery-caption { display: block; padding: .35rem .15rem .1rem; font-size: .68rem; font-weight: 750; text-transform: uppercase; }
 .blanket-gallery-magnifier {
     position: absolute;

@@ -107,6 +107,14 @@ h1, h2 { font-weight: 700; }
 .page-banner-copy { width: min(60%, 780px); padding: clamp(28px, 5.3vw, 84px) clamp(24px, 5vw, 76px); }
 .page-banner-copy > p { max-width: 48ch; margin-top: 12px; line-height: 1.5; }
 .page-banner-logo { width: clamp(115px, 15vw, 205px); height: auto; margin-bottom: 14px; }
+.mpack-page .page-banner { width: 100%; }
+.mpack-page .page-banner-copy {
+  margin-inline-start: max(0px, calc((100% - var(--wrap)) / 2));
+}
+html:has(.mpack-page) { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html:has(.mpack-page) { scroll-behavior: auto; }
+}
 .section { padding-block: var(--section-padding, var(--section-space)); }
 .section-title { line-height: 1.14; }
 .section-title::before, .legal-page > h1::before { display: block; width: 26px; height: 3px; margin-bottom: 14px; background: var(--gold); content: ""; }
@@ -205,6 +213,7 @@ h1, h2 { font-weight: 700; }
   .page-banner-image { position: static; height: auto; aspect-ratio: 2 / 1; }
   .page-banner::before { display: none; }
   .page-banner-copy { width: 100%; padding: 22px 16px 26px; }
+  .mpack-page .page-banner-image { aspect-ratio: auto; object-fit: contain; }
   .downloads li { grid-template-columns: 1fr; align-items: start; }
   .downloads .button { min-height: 36px; }
   .product-detail { grid-template-columns: 1fr; gap: 14px; padding-block: 6px 16px; }

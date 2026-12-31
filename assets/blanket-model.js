@@ -84,7 +84,7 @@ if (stage && rig) {
     zoomControls.setAttribute("role", "group");
     zoomControls.setAttribute("aria-label", "3D model zoom controls");
     function updateZoom(nextZoom) {
-        zoom = Math.max(0.7, Math.min(2.2, nextZoom));
+        zoom = Math.max(0.7, Math.min(3.3, nextZoom));
         stage._setBlanketZoom?.(zoom);
         rig.style.setProperty("--blanket-zoom", String(zoom));
     }

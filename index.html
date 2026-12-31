@@ -117,10 +117,6 @@
                         </div>
                     </div>
 
-                    <button onclick="navigate('selection-guide')" class="nav-link px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-mtech-blue rounded-lg hover:bg-slate-50 transition-colors" data-nav="selection-guide">
-                        Selection Guide
-                    </button>
-
                     <!-- Services Dropdown -->
                     <div class="relative nav-dropdown">
                         <div class="nav-link inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-mtech-blue rounded-lg hover:bg-slate-50 transition-colors">
@@ -167,9 +163,9 @@
                 <button onclick="navigate('products', 'barring')" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Blanket Barring Solutions</button>
                 <button onclick="navigate('products', 'chemicals')" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Pressroom Chemicals</button>
                 <button onclick="navigate('products', 'blankets', 'coating')" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Coating Plate Solutions</button>
+                <button onclick="navigate('selection-guide')" data-mobile-nav="selection-guide" class="block w-full text-left px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Interactive Tool &mdash; Selection Guide</button>
             </details>
             <div class="border-t border-slate-100 pt-2 space-y-1">
-                <button onclick="navigate('selection-guide')" data-mobile-nav="selection-guide" class="block w-full text-left px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50">Selection Guide</button>
                 <details class="mobile-disclosure">
                     <summary>Services</summary>
                     <button onclick="navigate('services', null, 'barring-service')">Barring &amp; Micro Riveting</button>
@@ -317,7 +313,10 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="mb-8">
                     <p class="text-xs font-bold uppercase tracking-widest text-mtech-teal">Interactive Matrix</p>
-                    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-1">Blanket Selection Guide</h1>
+                    <div class="selection-guide-heading-row">
+                        <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-1">Blanket Selection Guide</h1>
+                        <a href="products/offset-printing-rubber-blankets.html#conv" class="blanket-category-back">&larr; Back to Printing Blankets</a>
+                    </div>
                     <p class="text-slate-600 mt-2 text-sm">Filter by press/ink type or thickness to find the ideal M-Tech blanket for your application.</p>
                 </div>
 

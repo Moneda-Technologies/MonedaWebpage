@@ -1,4 +1,4 @@
-const views = [["sideView", "Side view"], ["crossSection", "Layer construction"], ["bottomView", "Bottom view"]];
+const views = ["sideView", "crossSection", "bottomView"];
 const imageChecks = new Map();
 let lightbox;
 
@@ -196,7 +196,7 @@ function loadImageDimensions(url) {
 }
 
 export function mountBlanketGallery(product, root, modelReady) {
-  if (!product || !views.some(([field]) => product[field])) return null;
+  if (!product || !views.some(field => product[field])) return null;
   const gallery = element("div", "blanket-gallery blanket-gallery--pending");
   pendingGalleries.set(gallery, async () => {
     const previews = await loadPreviews(product, root);
@@ -205,7 +205,7 @@ export function mountBlanketGallery(product, root, modelReady) {
       gallery.remove();
       return;
     }
-    gallery.replaceChildren(...previews);
+    gallery.replaceChildren(element("h2", "blanket-gallery-heading", "Cross Section"), ...previews);
     gallery.classList.remove("blanket-gallery--pending");
   });
   if (modelReady) {
@@ -233,7 +233,7 @@ const galleryObserver = new IntersectionObserver(entries => {
 }, { rootMargin: "120px" });
 
 async function loadPreviews(product, root) {
-  const previews = await Promise.all(views.map(async ([field, label]) => {
+  const previews = await Promise.all(views.map(async field => {
     const path = product[field];
     if (path == null || path === "") return null;
     const warn = reason => console.warn(`Blanket gallery: ${product.id} ${field} "${path}": ${reason}`);
@@ -248,7 +248,8 @@ async function loadPreviews(product, root) {
       return null;
     }
 
-    const title = `${product.name} · ${label}`;
+    const label = { sideView: "Side View", crossSection: "Layer Construction", bottomView: "Bottom View" }[field];
+    const title = `${product.name} · Cross Section · ${label}`;
     const button = element("button", "blanket-gallery-preview");
     button.type = "button";
     button.setAttribute("aria-label", `Enlarge ${title}`);

@@ -196,6 +196,18 @@
 .blanket-category-background::before { content: ""; z-index: -1; position: absolute; inset: 0; background: #ffffff60; clip-path: polygon(92% 0,100% 0,25% 100%,0 100%); }
 .blanket-category-container { width: calc(100% - 40px); max-width: 1740px; margin: auto; padding-block: 0.75rem 1.25rem; }
 .blanket-category-back { display: inline-block; color: #111; font-size: 0.9rem; font-weight: 650; padding: 0.5rem 1rem; border-radius: 2rem; border: 1px solid #babcc1; }
+.selection-guide-heading-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+.selection-guide-heading-row h1 { flex: 0 1 auto; min-width: 0; }
+.selection-guide-heading-row .blanket-category-back { flex: 0 0 auto; white-space: nowrap; }
+@media (max-width: 640px) {
+    .selection-guide-heading-row { flex-wrap: wrap; align-items: flex-start; gap: .65rem; }
+    .selection-guide-heading-row h1 { flex: 0 0 100%; }
+}
 .blanket-category-hero { display: grid; grid-template-columns: minmax(0,1fr) minmax(320px, 31%); align-items: center; gap: clamp(1rem, 2vw, 2.5rem); padding-block: 1rem; }
 .blanket-visual { position: relative; min-width: 0; }
 .blanket-category-watermark { position: absolute; top: 0; left: 0; font-size: clamp(2rem,5vw,6rem); line-height: 1; font-weight: 850; color: #1111110d; transform: rotate(-10deg); pointer-events: none; }
@@ -411,13 +423,40 @@
 }
 .css-blanket-face--top { transform: translateZ(calc(var(--layer-depth) / 2)); }
 .css-blanket-face--bottom { transform: translateZ(calc(var(--layer-depth) / -2)) rotateX(180deg); }
+.css-blanket-backside-print {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #505451;
+    font-family: Arial, sans-serif;
+    font-size: 3.5cqw;
+    font-weight: 400;
+    letter-spacing: .035em;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.css-blanket-backside-print::before,
+.css-blanket-backside-print::after {
+    content: "";
+    position: absolute;
+    inset-inline: -.625px;
+    height: 1px;
+    background-image: radial-gradient(circle closest-side, #3f735b 95%, transparent 100%);
+    background-size: 1.25px 1px;
+    background-repeat: repeat-x;
+}
+.css-blanket-backside-print::before { top: 26%; }
+.css-blanket-backside-print::after { bottom: 26%; }
 .css-blanket-surface-label {
     text-transform: uppercase;
     position: absolute;
     inset-inline-start: 6%;
     inset-block-end: 9%;
     color: #fff;
-    font-size: clamp(0.65rem, 4.5cqw, 1.35rem);
+    font-size: clamp(0.455rem, 3.15cqw, 0.945rem);
     font-weight: 700;
     letter-spacing: 0.08em;
     line-height: 1;
@@ -506,11 +545,18 @@
     color: #18202b;
 }
 .blanket-spec-panel:focus-visible, .blanket-selector-card:focus-visible, .blanket-selector-controls button:focus-visible { outline: 2px solid #b48100; outline-offset: 3px; }
-.blanket-panel-title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-bottom: 1rem; }
-.blanket-panel-title { align-items: center; }
+.blanket-panel-title { position: relative; display: flex; align-items: center; margin-bottom: 1rem; }
 .blanket-panel-title .blanket-brand-logo { width: min(7.75rem, 60%); height: auto; }
-.blanket-panel-title .blanket-cmyk-logo { width: 2.3rem; height: auto; border-radius: .22rem; }
-.blanket-spec-panel h1 { font-size: clamp(1.65rem, 3vw, 2.8rem); font-weight: 800; line-height: 1.1; text-transform: uppercase; }
+.blanket-ink-badge {
+    position: absolute;
+    inset-inline-end: 0;
+    top: -.75rem;
+    width: min(5.4rem, 24%);
+    padding: 1px calc(.25rem + 1px);
+}
+.blanket-ink-badge--uv { width: min(6.4rem, 24%); }
+.blanket-ink-badge .blanket-cmyk-logo { display: block; width: 100%; height: auto; }
+.blanket-spec-panel h1 { font-size: clamp(1.5675rem, 2.85vw, 2.66rem); font-weight: 800; line-height: 1.1; text-transform: uppercase; }
 .blanket-panel-type { margin-top: .5rem; color: #9e1c23; font-size: .8rem; font-weight: 750; }
 .blanket-panel-description { margin-top: .6rem; font-size: .9rem; line-height: 1.5; }
 .blanket-panel-specs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-top: 1rem; padding-top: .9rem; border-top: 1px solid #18202b25; }
@@ -544,12 +590,12 @@ a.blanket-panel-tds:hover { border-color: #a81219; }
 .sheet-stage:is([data-viewer="loading"], [data-viewer="empty"]) + .blanket-zoom-controls { visibility: hidden; }
 .sheet-stage[data-viewer="loading"] .blanket-model-loading { padding: .65rem 1rem; color: var(--theme-text, #18202b); border: 1px solid #7d859140; border-radius: .65rem; }
 .css-blanket-surface-label { display: grid; justify-items: start; gap: .35rem; }
-.css-blanket-surface-label .blanket-brand-logo, .sheet-top .blanket-brand-logo {
-    width: clamp(2.4rem, 21cqw, 5.2rem);
+.css-blanket-surface-label .blanket-brand-logo {
+    width: clamp(3.12rem, 27.3cqw, 6.76rem);
     height: auto;
-
 }
-.sheet-top .blanket-brand-logo { position: absolute; inset-inline-start: 6%; inset-block-end: 25%; width: 20%; }
+.sheet-top .blanket-brand-logo { width: 26%; }
+.sheet-top .blanket-brand-logo { position: absolute; inset-inline-start: 6%; inset-block-end: 25%; }
 .blanket-category-hero { align-items: start; }
 .blanket-visual { min-width: 0; container-type: inline-size; }
 .blanket-panel-tiers { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid #18202b25; }
@@ -560,12 +606,24 @@ a.blanket-panel-tds:hover { border-color: #a81219; }
 
 .blanket-selector-strip { padding: 1.05rem 0 .4rem; color: var(--theme-text, #18202b); }
 .blanket-selector-container { width: min(calc(100% - 2rem), 74rem); margin-inline: auto; text-align: center; }
-.blanket-selector-container > h2 {
+.blanket-selector-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: .5rem;
+}
+.blanket-selector-header .blanket-category-back { justify-self: start; white-space: nowrap; }
+.blanket-selector-header h2 {
     margin-bottom: .5rem;
     font-size: clamp(1.25rem, 1rem + .95vw, 1.8rem);
     font-weight: 750;
     letter-spacing: .085em;
     text-transform: uppercase;
+}
+@media (max-width: 1023px) {
+    .blanket-selector-header { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+    .blanket-selector-header h2 { justify-self: center; }
 }
 .blanket-selector-controls {
     display: grid;
