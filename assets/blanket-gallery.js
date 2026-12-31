@@ -18,8 +18,11 @@ function createLightbox() {
   const toolbar = element("div", "blanket-gallery-tools");
   const viewport = element("div", "blanket-gallery-viewport");
   const photo = element("img", "blanket-gallery-photo");
+  const hint = element("span", "blanket-gallery-hint", "Scroll to zoom");
+  const percentage = element("output", "blanket-gallery-percentage", "100%");
+  percentage.setAttribute("aria-label", "Image zoom");
   photo.draggable = false;
-  viewport.append(photo);
+  viewport.append(photo, hint);
   let zoom = 1;
   let panX = 0;
   let panY = 0;
@@ -44,6 +47,8 @@ function createLightbox() {
     panY = Math.max(-yLimit, Math.min(yLimit, panY));
     photo.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
     viewport.classList.toggle("is-zoomed", zoom > 1);
+    percentage.value = `${Math.round(zoom * 100)}%`;
+    resetButton.disabled = zoom === 1;
   }
 
   function changeZoom(value, anchor) {
@@ -77,20 +82,18 @@ function createLightbox() {
 
   control("−", "Zoom out of image", () => changeZoom(zoom / 1.25));
   control("+", "Zoom in on image", () => changeZoom(zoom * 1.25));
-  control("↺", "Reset image zoom", reset);
+  toolbar.append(percentage);
+  const resetButton = control("↺", "Reset image zoom", reset);
   const close = control("×", "Close image preview", () => dialog.close());
   header.append(title, toolbar);
   dialog.append(header, viewport);
 
   viewport.addEventListener("wheel", event => {
     event.preventDefault();
-    changeZoom(zoom * Math.exp(-event.deltaY * .002), [event.clientX, event.clientY]);
+    event.stopPropagation();
+    const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewport.clientHeight : 1);
+    changeZoom(zoom * Math.exp(-delta * .002), [event.clientX, event.clientY]);
   }, { passive: false });
-
-  viewport.addEventListener("dblclick", event => {
-    if (zoom > 1) reset();
-    else changeZoom(2.5, [event.clientX, event.clientY]);
-  });
 
   viewport.addEventListener("pointerdown", event => {
     if (event.button !== 0) return;
@@ -208,11 +211,9 @@ export function mountBlanketGallery(product, root, modelReady) {
     gallery.replaceChildren(element("h2", "blanket-gallery-heading", "Cross Section"), ...previews);
     gallery.classList.remove("blanket-gallery--pending");
   });
-  if (modelReady) {
-    void modelReady.then(() => {
-      if (gallery.isConnected) galleryObserver.observe(gallery);
-    });
-  } else galleryObserver.observe(gallery);
+  queueMicrotask(() => {
+    if (gallery.isConnected) galleryObserver.observe(gallery);
+  });
   return gallery;
 }
 
@@ -269,7 +270,7 @@ async function loadPreviews(product, root) {
     photo.style.top = `${-box.y / box.height * 100}%`;
     inset.append(photo);
     frame.append(inset);
-    button.append(frame, icon, element("span", "blanket-gallery-caption", label));
+    button.append(frame, icon);
     button.addEventListener("click", () => {
       lightbox ??= createLightbox();
       lightbox.open(url.href, title, button, dimensions);

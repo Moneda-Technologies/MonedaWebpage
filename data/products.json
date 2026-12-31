@@ -9,6 +9,7 @@
     "description": "A High Performance Blanket for Sheet-Fed Presses.",
     "image": "assets/Blankets/Active SF.png",
     "imageAlt": "Active SF extruded blanket reference",
+    "sideView": "assets/Blankets/Active Sf side view.png",
     "bottomView": "assets/Blankets/Active SF back.png",
     "thickness": "1.95 mm",
     "application": "Sheet-fed",
@@ -25,8 +26,6 @@
     "model": {
       "type": "css-3d",
       "backsidePrint": "MTECH ACTIVE SF",
-      "fineSideMaterials": true,
-      "wovenBackingEdges": true,
       "backingMap": "assets/Blankets/Active SF Backing.webp",
       "width": 100,
       "depth": 70,

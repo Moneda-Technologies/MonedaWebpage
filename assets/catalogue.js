@@ -379,13 +379,9 @@ function initBlanketConfigurator(selector) {
           }, { once: true });
         }
         preview.alt = "";
-        preview.loading = "lazy";
-        preview.fetchPriority = "low";
-        const showPreview = () => {
-          if (preview.isConnected) preview.src = new URL(product.image || blanketPlaceholder.href, root);
-        };
-        if (preparedModel?.pending) void preparedModel.ready.then(showPreview);
-        else preview.src = new URL(product.image || blanketPlaceholder.href, root);
+        preview.loading = "eager";
+        preview.fetchPriority = "high";
+        preview.src = new URL(product.image || blanketPlaceholder.href, root);
         card.append(preview, el("div", "blanket-selector-card-copy",
           el("h3", "", product.name),
           product.thickness && el("p", "blanket-selector-thickness", product.thickness)));

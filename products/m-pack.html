@@ -11,6 +11,8 @@
   <script type="module" src="../assets/catalogue.js?v=related"></script>
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/m-pack-selector.css">
+  <script type="module" src="../assets/m-pack-selector.js"></script>
 </head>
 <body class="mpack-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -64,19 +66,48 @@
     <section class="wrap section mpack-reference" id="mpack-iso">
       <h2 class="section-title">M-Pack ISO-Calibrated Underpacking Sheets</h2>
       <p>Designed for even cylinder pressure in offset printing. Available in varied thicknesses and color-coded for quick identification, M-Pack delivers precision and durability with impregnation that protects against swelling.</p>
-      <div class="mpack-table-scroll" tabindex="0" role="region" aria-label="M-Pack thickness and colour codes"><table class="w-full text-left text-sm border-collapse">
-                                <thead>
-                                    <tr class="bg-navy-900 text-white text-xs uppercase tracking-wider">
-                                        <th class="py-3 px-4 rounded-tl-lg">Micron</th>
-                                        <th class="py-3 px-4">Millimeters (mm)</th>
-                                        <th class="py-3 px-4">Thou</th>
-                                        <th class="py-3 px-4 rounded-tr-lg">Color Code</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-slate-200" data-underpacking-sizes></tbody>
-                            </table></div>
-      <div class="mt-8"><h3 class="text-sm font-bold uppercase tracking-wider text-navy-900 mb-4">Available Roll Widths</h3>
-                            <div class="flex flex-wrap gap-3" data-roll-widths></div></div>
+      <section id="mpack-thickness-selector" class="mpack-selector" aria-labelledby="mpack-selector-title">
+        <div class="mpack-selector-grid">
+          <div class="mpack-selector-controls">
+            <span class="mpack-selector-badge">ISO-CALIBRATED</span>
+            <h3 id="mpack-selector-title">M-PACK<br>UNDERPACKING</h3>
+            <div class="mpack-selector-range">
+              <div class="mpack-selector-scale">
+                <span>50 µm</span>
+                <label for="mpack-thickness">Selected: <output id="mpack-selected" for="mpack-thickness">50 µm</output></label>
+                <span>500 µm</span>
+              </div>
+              <input id="mpack-thickness" type="range" min="0" max="11" step="1" value="0"
+                     aria-label="Select underpacking thickness" aria-valuetext="50 µm">
+              <div class="mpack-selector-ticks" aria-hidden="true"></div>
+            </div>
+            <dl class="mpack-selector-conversions">
+              <div><dt>MICRON</dt><dd id="mpack-micron">50 µm</dd></div>
+              <div><dt>METRIC (mm)</dt><dd id="mpack-metric">0.050</dd></div>
+              <div><dt>THOU</dt><dd id="mpack-thou">≈2</dd></div>
+            </dl>
+          </div>
+          <div class="mpack-selector-display" aria-hidden="true">
+            <div><strong id="mpack-large-value">50</strong> <span>µm</span></div>
+            <span class="mpack-selector-finish">SWELLING PROTECTED</span>
+          </div>
+        </div>
+        <div class="mpack-selector-widths">
+          <span class="mpack-selector-width-label">AVAILABLE ROLL WIDTHS · <output id="mpack-width">765 mm</output></span>
+          <div class="mpack-selector-width-options" role="group" aria-label="Available roll widths">
+            <button type="button" aria-pressed="true">765 mm</button>
+            <button type="button" aria-pressed="false">795 mm</button>
+            <button type="button" aria-pressed="false">880 mm</button>
+            <button type="button" aria-pressed="false">1150 mm</button>
+            <button type="button" aria-pressed="false">1240 mm</button>
+            <button type="button" aria-pressed="false">1320 mm</button>
+            <button type="button" aria-pressed="false">1540 mm</button>
+          </div>
+        </div>
+        <div class="mpack-selector-enquiry">
+          <a id="mpack-enquire" class="button button-red" href="../index.html#contact">Enquire Now →</a>
+        </div>
+      </section>
     </section>
     <section class="related-products" data-related-products hidden></section>
   </main>

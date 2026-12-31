@@ -237,6 +237,19 @@ function restoreView() {
         page === 'services' ? productTab : section, false);
 }
 if (document.getElementById('view-home')) {
+    const enquiryParams = new URLSearchParams(location.search);
+    const microns = Number(enquiryParams.get('mpackMicrons'));
+    const width = Number(enquiryParams.get('mpackWidth'));
+    if ([50,75,100,125,150,175,200,250,300,350,400,500].includes(microns)
+        && [765,795,880,1150,1240,1320,1540].includes(width)) {
+        document.querySelector('#quote-category').value = 'M-Pack Underpacking';
+        document.querySelector('#quote-message').value = [
+            'Product: M-Pack ISO-Calibrated Underpacking',
+            'Thickness: ' + microns + ' µm (' + (microns / 1000).toFixed(3)
+                + ' mm / approximately ' + Math.round(microns / 25.4) + ' thou)',
+            'Roll width: ' + width + ' mm'
+        ].join('\n');
+    }
     window.addEventListener('popstate', restoreView);
     restoreView();
 }

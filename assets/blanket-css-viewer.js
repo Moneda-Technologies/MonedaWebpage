@@ -37,6 +37,10 @@ async function printUnderside(model, config, logoUrl, urls) {
   const context = canvas.getContext("2d");
   context.fillStyle = surface.style.backgroundColor;
   context.fillRect(0, 0, width, height);
+  if (config.backsideTexture && config.backingMap) {
+    const fabric = await loadSource(new URL(config.backingMap, new URL("../", import.meta.url)).href);
+    context.drawImage(fabric, 0, 0, width, height);
+  }
   if (config.backsideStyle === "black-stripe") {
     const stripeHeight = height * config.backsideStripeFraction;
     context.fillStyle = "#000000";

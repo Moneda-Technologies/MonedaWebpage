@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Keep the original flag stripe, which sits between the two lettering rows. -->
+  <filter id="moneda-dark" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+    <feFlood x="0" y=".63" width="1" height=".09" flood-color="white" result="stripe-band"/>
+    <feComposite in="SourceGraphic" in2="stripe-band" operator="in" result="original-stripe"/>
+    <feColorMatrix in="SourceGraphic" type="matrix"
+      values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" result="white-wordmark"/>
+    <feComposite in="white-wordmark" in2="stripe-band" operator="out" result="white-lettering"/>
+    <feMerge>
+      <feMergeNode in="white-lettering"/>
+      <feMergeNode in="original-stripe"/>
+    </feMerge>
+  </filter>
+</svg>
