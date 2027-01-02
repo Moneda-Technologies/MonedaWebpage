@@ -1,8 +1,14 @@
 import { mountBlanketGallery, unmountBlanketGallery } from "./blanket-gallery.js?v=viewer-startup";
-import { prepareBlanketModel, selectBlanketModel } from "./blanket-model-source.js?v=viewer-startup";
 import { blanketGroups as groups, findBlanket, readProducts } from "./blanket-startup.js";
 
 const root = new URL("../", import.meta.url);
+let modelSource;
+function readModelSource() {
+  return modelSource ??= import("./blanket-model-source.js?v=viewer-startup").catch(error => {
+    modelSource = null;
+    throw error;
+  });
+}
 const checks = new Map();
 const blanketPlaceholder = new URL("assets/blanket-placeholder.png", root);
 // Original pixel dimensions for the selector artwork coordinate system.
@@ -227,6 +233,9 @@ function initBlanketConfigurator(selector) {
   const tabs = document.querySelector(".blanket-category-nav");
   const panel = document.getElementById("blanket-spec-panel");
   const rig = document.getElementById("sheet-rig");
+  void readModelSource().catch(() => {
+    // Selection reports an import failure with a retry control.
+  });
   const controls = document.querySelector(".blanket-selector-controls");
   let products = null;
   let selectedProduct = null;
@@ -251,10 +260,9 @@ function initBlanketConfigurator(selector) {
     void loadSelection();
   }
 
-  function renderProduct(product, group, preparedModel) {
+  function renderProduct(product, group) {
     rig.dataset.productId = product.id;
     document.getElementById("sheet-surface-name").textContent = product.name;
-    void selectBlanketModel(rig, product, root, preparedModel);
     document.getElementById("sheet-stage").setAttribute("aria-label", product.name + " interactive printing blanket model");
     document.querySelector(".blanket-category-watermark").textContent = groups[group];
     const thickness = parseFloat(product.thickness);
@@ -336,13 +344,15 @@ function initBlanketConfigurator(selector) {
       if (failed) {
         rig.closest(".sheet-stage").dataset.viewer = "empty";
         panel.removeAttribute("aria-busy");
-        panel.replaceChildren(el("h1", "", groups[group]), el("p", "", "Product information could not be loaded. Please reload the page."));
+        const retry = el("button", "button", "Retry loading products");
+        retry.type = "button";
+        retry.addEventListener("click", loadSelection, { once: true });
+        panel.replaceChildren(el("h1", "", groups[group]),
+          el("p", "", "Product information could not be loaded."), retry);
       }
       return;
     }
-    const preparedModel = prepareBlanketModel(nextProduct, root);
-    if (panel.dataset.productId !== nextProduct?.id && nextProduct) renderProduct(nextProduct, group, preparedModel);
-    else if (nextProduct) void selectBlanketModel(rig, nextProduct, root, preparedModel);
+    if (panel.dataset.productId !== nextProduct?.id && nextProduct) renderProduct(nextProduct, group);
     const selectionChanged = selectedProduct?.id !== nextProduct?.id;
     selectedProduct = nextProduct;
     for (const anchor of tabs.querySelectorAll("a")) {
@@ -357,7 +367,7 @@ function initBlanketConfigurator(selector) {
       else anchor.removeAttribute("aria-current");
     }
     if (!selectedProduct) {
-      void selectBlanketModel(rig, null, root);
+      void readModelSource().then(module => module.selectBlanketModel(rig, null, root));
       unmountBlanketGallery(panel);
       panel.replaceChildren(el("h1", "", groups[group]), el("p", "", "No products are currently available in this category."));
       selector.replaceChildren();
@@ -408,7 +418,27 @@ function initBlanketConfigurator(selector) {
     }
     selector.dataset.group = group;
     selector.dataset.selectedProduct = selectedProduct.id;
-    return preparedModel?.ready;
+    // Populate information and alternatives before starting the independent viewer.
+    void (async () => {
+      if (location.hash !== hash || selectedProduct?.id !== nextProduct.id) return;
+      try {
+        const { prepareBlanketModel, selectBlanketModel } = await readModelSource();
+        if (location.hash !== hash || selectedProduct?.id !== nextProduct.id) return;
+        const preparedModel = prepareBlanketModel(nextProduct, root);
+        await selectBlanketModel(rig, nextProduct, root, preparedModel);
+      } catch (error) {
+        if (location.hash !== hash || selectedProduct?.id !== nextProduct.id) return;
+        rig.closest(".sheet-stage").dataset.viewer = "empty";
+        const retry = el("button", "button", "Retry loading 3D model");
+        retry.type = "button";
+        retry.addEventListener("click", loadSelection, { once: true });
+        const message = rig.closest(".sheet-stage").querySelector(".blanket-model-loading");
+        message.textContent = "The 3D viewer could not be loaded. ";
+        message.append(retry);
+        message.style.display = "block";
+        console.error("Unable to prepare product model:", nextProduct.id, error);
+      }
+    })();
   }
 
   tabs.addEventListener("click", event => {
@@ -460,7 +490,13 @@ function initBlanketConfigurator(selector) {
   window.addEventListener("popstate", loadSelection);
   renderSelection();
   return {
-    render(records) { return loadSelection(); },
+    render(records) {
+      if (products) return;
+      const { group } = findBlanket(null, location.hash);
+      if (!records.some(product => product.group === group)) return loadSelection();
+      products = records;
+      return renderSelection();
+    },
     fail() { failed = true; products = null; renderSelection(); }
   };
 }

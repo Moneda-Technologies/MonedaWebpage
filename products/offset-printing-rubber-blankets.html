@@ -8,7 +8,7 @@
   <link rel="icon" href="../assets/moneda-icon.png" type="image/png">
   <link rel="stylesheet" href="../assets/prototype.css?v=backside-edge-dots">
   <link rel="stylesheet" href="../assets/blanket-gallery.css?v=viewer-performance">
-  <link rel="preload" href="../data/products/product-index.json" as="fetch" crossorigin="anonymous" fetchpriority="high">
+  <link rel="preload" href="../assets/prototype-inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="modulepreload" href="../assets/blanket-model-source.js?v=viewer-startup">
   <link rel="modulepreload" href="../assets/blanket-css-viewer.js?v=viewer-startup">
   <link rel="modulepreload" href="../assets/blanket-gallery.js?v=viewer-startup">
@@ -157,26 +157,26 @@
     </header>
   <main class="blanket-category">
     <div class="blanket-category-background">
-      <nav class="blanket-category-nav" aria-label="Printing blanket categories">
-        <a href="#conv">Conventional</a>
-        <a href="#uv">UV &amp; Combi</a>
-        <a href="#web">Web &amp; Newspaper</a>
-        <a href="#coating">Coating Plates &amp; Blankets</a>
-        <a href="#forms">Business Forms</a>
-        <a href="../index.html#selection-guide">Selection Guide</a>
-      </nav>
       <section class="blanket-selector-strip" aria-labelledby="blanket-selector-heading">
         <div class="blanket-selector-container">
           <div class="blanket-selector-header">
             <a href="index.html" class="blanket-category-back">&larr; Back to Products</a>
             <h2 id="blanket-selector-heading">Our other products</h2>
           </div>
+          <nav class="blanket-category-nav" aria-label="Printing blanket categories">
+            <a href="#conv">Conventional</a>
+            <a href="#uv">UV &amp; Combi</a>
+            <a href="#web">Web &amp; Newspaper</a>
+            <a href="#coating">Coating Plates &amp; Blankets</a>
+            <a href="#forms">Business Forms</a>
+            <a href="../index.html#selection-guide">Selection Guide</a>
+          </nav>
           <div class="blanket-selector-controls">
+            <p class="blanket-selector-current" aria-live="polite"></p>
             <button type="button" data-step="-1" aria-label="Scroll to previous products" disabled>&larr;</button>
-            <div class="blanket-product-selector" data-blanket-configurator></div>
+            <div class="blanket-product-selector" data-blanket-configurator><p class="blanket-selector-empty" role="status">Loading product choices…</p></div>
             <button type="button" data-step="1" aria-label="Scroll to more products" disabled>&rarr;</button>
           </div>
-          <p class="blanket-selector-current" aria-live="polite"></p>
         </div>
       </section>
       <div class="blanket-category-container">
@@ -199,7 +199,7 @@
           </div>
           <aside class="blanket-spec-panel" id="blanket-spec-panel" aria-busy="true" aria-live="polite" tabindex="0" aria-label="Selected product specifications">
             <h1>Printing Blankets</h1>
-            <p>Preparing product details?</p>
+            <p role="status">Loading product information…</p>
           </aside>
         </section>
 

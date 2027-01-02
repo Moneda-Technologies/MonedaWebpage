@@ -23,18 +23,24 @@ export const blanketGroups = {
   forms: "Business Forms"
 };
 
+const blanketFiles = {
+  conv: "conventional-blankets.json",
+  uv: "uv-combi-blankets.json",
+  web: "web-newspaper-blankets.json",
+  coating: "coating-plates-blankets.json",
+  forms: "business-forms.json"
+};
+
 export async function readProducts(hash = location.hash, includeLibrary = false) {
-  const index = await readJson("data/products/product-index.json");
-  let selected = [];
   if (document.querySelector("[data-blanket-configurator], script[data-preload-blanket]")) {
-    const group = findBlanket(index, hash).group;
-    selected = index.filter(product => product.group === group);
-  } else {
-    const ids = [...document.querySelectorAll("[data-product-docs]")].map(node => node.dataset.productDocs);
-    const groups = [...document.querySelectorAll("[data-catalogue-group]")].map(node => node.dataset.catalogueGroup);
-    selected = includeLibrary ? index
-      : index.filter(product => ids.includes(product.id) || groups.includes(product.group));
+    const { group } = findBlanket(null, hash);
+    return readJson("data/products/" + blanketFiles[group]);
   }
+  const index = await readJson("data/products/product-index.json");
+  const ids = [...document.querySelectorAll("[data-product-docs]")].map(node => node.dataset.productDocs);
+  const groups = [...document.querySelectorAll("[data-catalogue-group]")].map(node => node.dataset.catalogueGroup);
+  const selected = includeLibrary ? index
+    : index.filter(product => ids.includes(product.id) || groups.includes(product.group));
   const files = [...new Set(selected.map(product => product.file))];
   const records = (await Promise.all(files.map(readJson))).flat();
   const byId = new Map(records.map(product => [product.id, product]));

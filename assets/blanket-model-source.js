@@ -50,6 +50,11 @@ export async function selectBlanketModel(rig, product, root, nextCssBlanket) {
   selectedKey = key;
   const request = ++selection;
   const stage = rig.closest(".sheet-stage");
+  const message = stage.querySelector(".blanket-model-loading");
+  if (message) {
+    message.textContent = "Loading product materials…";
+    message.style.removeProperty("display");
+  }
   viewer?.hide();
   const wasCss = stage.dataset.viewer === "css-3d";
   stage.dispatchEvent(new Event("blanketproductchange"));
@@ -72,7 +77,13 @@ export async function selectBlanketModel(rig, product, root, nextCssBlanket) {
       stage.dataset.viewer = "empty";
       const message = stage.querySelector(".blanket-model-loading");
       if (message) {
-        message.textContent = "Unable to load this product's 3D materials. Reload to retry.";
+        message.textContent = "Unable to load this product's 3D materials. ";
+        const retry = document.createElement("button");
+        retry.type = "button";
+        retry.className = "button";
+        retry.textContent = "Retry";
+        retry.addEventListener("click", () => location.reload(), { once: true });
+        message.append(retry);
         message.style.display = "block";
       }
       console.error("Unable to load product materials:", key, error);

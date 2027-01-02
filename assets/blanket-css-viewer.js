@@ -37,9 +37,12 @@ function loadSource(url) {
   const image = new Image();
   image.fetchPriority = "high";
   image.src = url;
-  const decoded = image.decode().then(() => image).finally(() => {
+  const decoded = image.decode().then(() => image).catch(error => {
     sourceImages.delete(url);
+    throw error;
   });
+  // Retain decoded originals for product switching, with a bounded cache.
+  if (sourceImages.size >= 12) sourceImages.delete(sourceImages.keys().next().value);
   sourceImages.set(url, decoded);
   return decoded;
 }
@@ -482,6 +485,10 @@ async function textureBlanket(model, url, source, backingUrl, config, coreUrl, a
 }
 
 export function createCssBlanket(config, productName, imageUrl, { logoUrl, backsideLogoUrl, backingUrl, coreUrl, atlasUrl } = {}) {
+  // Start required artwork together, before side-map processing begins.
+  for (const url of [logoUrl, backsideLogoUrl].filter(Boolean)) {
+    void loadSource(url).catch(() => {});
+  }
   const { width, depth } = config;
   const frame = document.createElement("div");
   frame.className = "css-blanket-frame";
@@ -560,6 +567,7 @@ export function createCssBlanket(config, productName, imageUrl, { logoUrl, backs
         surface.style.backgroundImage = texture;
       }).catch(error => {
         console.warn("Unable to decode blanket texture:", imageUrl, error);
+        throw error;
       }));
     }
     if (atlasUrl) {
@@ -603,6 +611,7 @@ export function createCssBlanket(config, productName, imageUrl, { logoUrl, backs
   const prepared = { frame, pending: Boolean((config.source || config.sideArtwork) && imageUrl), ready: null };
   if (prepared.pending) {
     prepared.ready = loadTextures().then(textured => {
+      if (!textured) throw new Error("Product texture processing failed.");
       if (textured && !config.fineSideMaterials) {
         for (const [slab, layer] of previewLayers) {
           if (!layer.color) slab.style.removeProperty("--layer-color");
