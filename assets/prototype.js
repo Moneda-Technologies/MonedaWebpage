@@ -1,21 +1,21 @@
 // Blanket Selection Guide Data
 const blanketMatrix = [
-    { name: 'Active SF', thick: ['1.95'], tags: ['conv'], vals: ['rec','suit','no','no','no','no','no','no'] },
-    { name: 'Active Prime', thick: ['1.95'], tags: ['conv','combi'], vals: ['rec','suit','suit','no','no','no','no','no'] },
-    { name: 'Magnum SF', thick: ['1.95'], tags: ['conv','pkg'], vals: ['suit','rec','no','no','no','no','no','no'] },
-    { name: 'SF DB6', thick: ['1.95'], tags: ['pkg'], vals: ['suit','rec','no','no','no','no','no','no'] },
-    { name: 'Active UV K', thick: ['1.95'], tags: ['uv'], vals: ['no','suit','no','rec','no','no','no','no'] },
-    { name: 'Magnum UV R', thick: ['1.95'], tags: ['uv','pkg'], vals: ['no','rec','no','rec','no','no','no','no'] },
-    { name: 'Magnum Duo', thick: ['1.95'], tags: ['combi','uv'], vals: ['suit','suit','rec','rec','no','no','no','no'] },
-    { name: 'Metal UV', thick: ['1.95'], tags: ['uv','pkg'], vals: ['no','suit','no','rec','no','no','no','no'] },
-    { name: 'Web Primo G8', thick: ['1.70','1.95'], tags: ['web'], vals: ['no','no','no','no','rec','no','no','no'] },
-    { name: 'Web Xpress G3', thick: ['1.70','1.95'], tags: ['web'], vals: ['no','no','no','no','rec','no','no','no'] },
-    { name: 'EZ Peel', thick: ['1.95'], tags: ['coat'], vals: ['no','no','no','no','no','rec','suit','no'] },
-    { name: 'EZ Peel Combi', thick: ['1.95'], tags: ['coat','combi'], vals: ['no','no','no','no','no','rec','rec','no'] },
-    { name: 'Strip Plate Poly', thick: ['1.15','1.35','1.95'], tags: ['coat'], vals: ['no','no','no','no','no','rec','suit','no'] },
-    { name: 'Strip Plate PL FLX', thick: ['1.15','1.35'], tags: ['coat'], vals: ['no','no','no','no','no','rec','suit','no'] },
-    { name: 'Strip Plate UV BLK', thick: ['1.15','1.35'], tags: ['coat','uv'], vals: ['no','no','no','no','no','suit','rec','no'] },
-    { name: 'Kleber BF', thick: ['0.95','1.05','1.95'], tags: ['forms'], vals: ['no','no','no','no','no','no','no','rec'] }
+    { id: 'active-sf', group: 'conv', name: 'Active SF', thick: ['1.95'], tags: ['conv'], vals: ['rec','suit','no','no','no','no','no','no'] },
+    { id: 'active-prime', group: 'conv', name: 'Active Prime', thick: ['1.95'], tags: ['conv','combi'], vals: ['rec','suit','suit','no','no','no','no','no'] },
+    { id: 'magnum-sf', group: 'conv', name: 'Magnum SF', thick: ['1.95'], tags: ['conv','pkg'], vals: ['suit','rec','no','no','no','no','no','no'] },
+    { id: 'sf-db6', group: 'conv', name: 'SF DB6', thick: ['1.95'], tags: ['pkg'], vals: ['suit','rec','no','no','no','no','no','no'] },
+    { id: 'active-uv-k', group: 'uv', name: 'Active UV K', thick: ['1.95'], tags: ['uv'], vals: ['no','suit','no','rec','no','no','no','no'] },
+    { id: 'uv-r', group: 'uv', name: 'Magnum UV R', thick: ['1.95'], tags: ['uv','pkg'], vals: ['no','rec','no','rec','no','no','no','no'] },
+    { id: 'magnum-duo', group: 'uv', name: 'Magnum Duo', thick: ['1.95'], tags: ['combi','uv'], vals: ['suit','suit','rec','rec','no','no','no','no'] },
+    { id: 'metal-uv', group: 'uv', name: 'Metal UV', thick: ['1.95'], tags: ['uv','pkg'], vals: ['no','suit','no','rec','no','no','no','no'] },
+    { id: 'web-primo-g8', group: 'web', name: 'Web Primo G8', thick: ['1.70','1.95'], tags: ['web'], vals: ['no','no','no','no','rec','no','no','no'] },
+    { id: 'web-x-press-g3', group: 'web', name: 'Web Xpress G3', thick: ['1.70','1.95'], tags: ['web'], vals: ['no','no','no','no','rec','no','no','no'] },
+    { id: 'ez-peel', group: 'coating', name: 'EZ Peel', thick: ['1.95'], tags: ['coat'], vals: ['no','no','no','no','no','rec','suit','no'] },
+    { id: 'ez-peel-combi', group: 'coating', name: 'EZ Peel Combi', thick: ['1.95'], tags: ['coat','combi'], vals: ['no','no','no','no','no','rec','rec','no'] },
+    { id: 'strip-plate-poly', group: 'coating', name: 'Strip Plate Poly', thick: ['1.15','1.35','1.95'], tags: ['coat'], vals: ['no','no','no','no','no','rec','suit','no'] },
+    { id: 'strip-plate-pl-flx', group: 'coating', name: 'Strip Plate PL FLX', thick: ['1.15','1.35'], tags: ['coat'], vals: ['no','no','no','no','no','rec','suit','no'] },
+    { id: 'strip-plate-uv-blk', group: 'coating', name: 'Strip Plate UV BLK', thick: ['1.15','1.35'], tags: ['coat','uv'], vals: ['no','no','no','no','no','suit','rec','no'] },
+    { id: 'kleber-bf', group: 'forms', name: 'Kleber BF', thick: ['0.95','1.05','1.95'], tags: ['forms'], vals: ['no','no','no','no','no','no','no','rec'] }
 ];
 
 let currentGuideFilter = 'all';
@@ -99,7 +99,7 @@ function renderGuideTable() {
 
     tbody.innerHTML = filtered.map(item => `
         <tr class="hover:bg-slate-50 transition-colors">
-            <td class="py-3 px-4 font-bold text-navy-900"><a class="hover:underline" href="${new URL("products/offset-printing-rubber-blankets.html#" + (item.tags.includes("coat") ? "coating" : item.tags.includes("web") ? "web" : item.tags.includes("forms") ? "forms" : item.tags.includes("uv") || item.tags.includes("combi") ? "uv" : "conv"), homePageUrl)}">${item.name}</a></td>
+            <td class="py-3 px-4 font-bold text-navy-900"><a class="hover:underline" href="${new URL("products/offset-printing-rubber-blankets.html#" + item.group + "/" + item.id, homePageUrl)}">${item.name}</a></td>
             <td class="py-3 px-3 text-slate-600">${item.thick.join(' / ')}</td>
             ${item.vals.map(v => `<td class="py-3 px-2 text-center">${indicatorHtml(v)}</td>`).join('')}
         </tr>
