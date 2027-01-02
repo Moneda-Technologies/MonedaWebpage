@@ -1,0 +1,16 @@
+[
+  {
+    "id": "kleber-bf",
+    "name": "Kleber BF",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "forms",
+    "brand": "M-TECH",
+    "shortDescription": "Self-Adhesive Printing Blanket",
+    "description": "Engineered specifically for business forms printing presses, offering rapid installation and reliable adhesion.",
+    "image": "assets/blanket-placeholder.png",
+    "imageAlt": "Kleber BF temporary blue blanket placeholder",
+    "thickness": "0.95 / 1.05 / 1.95 mm",
+    "applicationDetails": "Business forms printing",
+    "tds": null
+  }
+]

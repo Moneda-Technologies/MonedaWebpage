@@ -23,14 +23,14 @@ const thouValue = selector.querySelector("#mpack-thou");
 const largeValue = selector.querySelector("#mpack-large-value");
 const ticks = selector.querySelector(".mpack-selector-ticks");
 const enquire = selector.querySelector("#mpack-enquire");
+const widthValue = selector.querySelector("#mpack-width");
+const enquiryUrl = new URL("../index.html#contact", import.meta.url);
 
 function updateEnquiry() {
   const [microns] = swatches[slider.valueAsNumber];
-  const url = new URL("../index.html", import.meta.url);
-  url.searchParams.set("mpackMicrons", microns);
-  url.searchParams.set("mpackWidth", parseInt(selector.querySelector("#mpack-width").value, 10));
-  url.hash = "contact";
-  enquire.href = url.href;
+  enquiryUrl.searchParams.set("mpackMicrons", microns);
+  enquiryUrl.searchParams.set("mpackWidth", parseInt(widthValue.value, 10));
+  enquire.href = enquiryUrl.href;
 }
 
 function updateThickness() {
@@ -57,7 +57,6 @@ ticks.replaceChildren(
 slider.addEventListener("input", updateThickness);
 updateThickness();
 
-const widthValue = selector.querySelector("#mpack-width");
 const widthButtons = selector.querySelectorAll(".mpack-selector-width-options button");
 for (const button of widthButtons) {
   button.addEventListener("click", () => {

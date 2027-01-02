@@ -377,6 +377,7 @@
 .sheet-stage:is([data-viewer="loading"], [data-viewer="empty"]) .sheet-shadow { visibility: hidden; }
 .blanket-model-loading { display: none; }
 .sheet-stage[data-viewer="loading"] .blanket-model-loading { display: block; }
+.sheet-stage:is([data-viewer="loading"], [data-viewer="empty"]) .css-blanket-frame { visibility: hidden; }
 .sheet-stage [hidden] { display: none; }
 
 .css-blanket-frame {
@@ -423,6 +424,13 @@
 }
 .css-blanket-face--top { transform: translateZ(calc(var(--layer-depth) / 2)); }
 .css-blanket-face--bottom { transform: translateZ(calc(var(--layer-depth) / -2)) rotateX(180deg); }
+.css-blanket-underside-markings {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
 .css-blanket-backside-print {
     position: absolute;
     inset: 0;
@@ -495,6 +503,7 @@
 /* The four wall planes meet at the same perimeter and layer boundaries. */
 .css-blanket-joined-walls :is(.css-blanket-face--front, .css-blanket-face--back) { height: var(--layer-depth); }
 .css-blanket-joined-walls :is(.css-blanket-face--left, .css-blanket-face--right) { width: var(--layer-depth); }
+.css-blanket-joined-walls .css-blanket-edge-strip { height: var(--layer-depth); }
 .sheet-stage[data-viewer="css-3d"] .sheet-shadow {
     position: absolute;
     bottom: calc(50% - clamp(90px, 12vw, 175px));

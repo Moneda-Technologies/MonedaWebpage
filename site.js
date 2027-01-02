@@ -40,20 +40,8 @@ async function loadSharedChrome() {
   // A page with its own header can initialize its controls independently of the footer.
   const chromeScript = staticNavigation ? loadAsset('script', 'src', 'assets/prototype.js') : null;
   void chromeScript?.catch(console.error);
-  const blanket = staticNavigation && document.getElementById('sheet-stage');
-  if (blanket) {
-    const isLoading = () => blanket.dataset.viewer === 'loading' || blanket.dataset.textures === 'loading';
-    if (isLoading()) await new Promise(resolve => {
-      const observer = new MutationObserver(() => {
-        if (isLoading()) return;
-        observer.disconnect();
-        resolve();
-      });
-      observer.observe(blanket, { attributes: true, attributeFilter: ['data-viewer', 'data-textures'] });
-    });
-  }
   const homepage = new URL('index.html', siteRootUrl);
-  const response = await fetch(homepage, { priority: staticNavigation ? 'low' : 'auto' });
+  const response = await fetch(homepage, { priority: staticNavigation ? 'low' : 'high' });
   if (!response.ok) throw new Error('Unable to load shared navigation.');
   const template = document.createElement('template');
   template.innerHTML = await response.text();

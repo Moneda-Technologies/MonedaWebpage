@@ -1,0 +1,220 @@
+[
+  {
+    "id": "active-sf",
+    "name": "Active SF",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "conv",
+    "image": "assets/Blankets/Active SF.png",
+    "thickness": "1.37 mm",
+    "categoryName": "Offset Printing Rubber Blankets",
+    "file": "data/products/conventional-blankets.json"
+  },
+  {
+    "id": "active-prime",
+    "name": "Active Prime",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "conv",
+    "image": "assets/Blankets/Active Prime.png",
+    "thickness": "1.95 mm",
+    "categoryName": "Offset Printing Rubber Blankets",
+    "file": "data/products/conventional-blankets.json"
+  },
+  {
+    "id": "magnum-sf",
+    "name": "MAGNUM SF",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "conv",
+    "image": "assets/Blankets/Magnu SF.png",
+    "thickness": "1.95 mm",
+    "categoryName": "Offset Printing Rubber Blankets",
+    "file": "data/products/conventional-blankets.json"
+  },
+  {
+    "id": "sf-db6",
+    "name": "SF DB6",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "conv",
+    "image": "assets/Blankets/DB6.png",
+    "thickness": "1.95 mm",
+    "categoryName": "Offset Printing Rubber Blankets",
+    "file": "data/products/conventional-blankets.json"
+  },
+  {
+    "id": "wash-fc",
+    "name": "WASH FC",
+    "categoryId": "press-room-chemicals",
+    "group": "washing",
+    "image": "assets/wash-fc.webp",
+    "categoryName": "Pressroom Chemicals and Maintenance Products",
+    "file": "data/products/pressroom-chemicals.json"
+  },
+  {
+    "id": "m-pack-paper",
+    "name": "M-Pack Underpacking Paper",
+    "categoryId": "underpacking-solutions",
+    "group": "mpack",
+    "image": "assets/m-pack-paper.webp",
+    "categoryName": "Underpacking Solutions",
+    "file": "data/products/underpacking.json"
+  },
+  {
+    "id": "active-uv-k",
+    "name": "Active UV K",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "uv",
+    "image": "assets/Blankets/Active UV.png",
+    "thickness": "1.95 mm",
+    "categoryName": "Offset Printing Rubber Blankets",
+    "file": "data/products/uv-combi-blankets.json"
+  },
+  {
+    "id": "uv-r",
+    "name": "Magnum UV R",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "uv",
+    "image": "assets/Blankets/UV R.png",
+    "thickness": "1.95 mm",
+    "categoryName": "Offset Printing Rubber Blankets",
+    "file": "data/products/uv-combi-blankets.json"
+  },
+  {
+    "id": "magnum-duo",
+    "name": "Magnum Duo",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "uv",
+    "image": "assets/blanket-placeholder.png",
+    "thickness": "1.95 mm",
+    "categoryName": "Offset Printing Rubber Blankets",
+    "file": "data/products/uv-combi-blankets.json"
+  },
+  {
+    "id": "metal-uv",
+    "name": "Metal UV",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "uv",
+    "image": "assets/blanket-placeholder.png",
+    "thickness": "1.95 mm",
+    "categoryName": "Offset Printing Rubber Blankets",
+    "file": "data/products/uv-combi-blankets.json"
+  },
+  {
+    "id": "web-primo-g8",
+    "name": "Web Primo G8",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "web",
+    "image": "assets/Blankets/G8.png",
+    "thickness": "1.70 / 1.95 mm",
+    "categoryName": "Offset Printing Rubber Blankets",
+    "file": "data/products/web-newspaper-blankets.json"
+  },
+  {
+    "id": "web-x-press-g3",
+    "name": "Web Xpress G3",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "web",
+    "image": "assets/Blankets/G3.png",
+    "thickness": "1.70 / 1.95 mm",
+    "categoryName": "Offset Printing Rubber Blankets",
+    "file": "data/products/web-newspaper-blankets.json"
+  },
+  {
+    "id": "strip-plate-poly",
+    "name": "Strip Plate Poly",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "coating",
+    "image": "assets/blanket-placeholder.png",
+    "thickness": "1.15 / 1.35 / 1.95 mm",
+    "categoryName": "Offset Printing Rubber Blankets",
+    "file": "data/products/coating-plates-blankets.json"
+  },
+  {
+    "id": "strip-plate-pl-flx",
+    "name": "Strip Plate PL FLX",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "coating",
+    "image": "assets/blanket-placeholder.png",
+    "thickness": "1.15 / 1.35 mm",
+    "categoryName": "Offset Printing Rubber Blankets",
+    "file": "data/products/coating-plates-blankets.json"
+  },
+  {
+    "id": "strip-plate-uv-blk",
+    "name": "Strip Plate UV BLK",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "coating",
+    "image": "assets/blanket-placeholder.png",
+    "thickness": "1.15 / 1.35 mm",
+    "categoryName": "Offset Printing Rubber Blankets",
+    "file": "data/products/coating-plates-blankets.json"
+  },
+  {
+    "id": "ez-peel",
+    "name": "EZ Peel",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "coating",
+    "image": "assets/blanket-placeholder.png",
+    "thickness": "1.95 mm",
+    "categoryName": "Offset Printing Rubber Blankets",
+    "file": "data/products/coating-plates-blankets.json"
+  },
+  {
+    "id": "ez-peel-combi",
+    "name": "EZ Peel Combi",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "coating",
+    "image": "assets/blanket-placeholder.png",
+    "thickness": "1.95 mm",
+    "categoryName": "Offset Printing Rubber Blankets",
+    "file": "data/products/coating-plates-blankets.json"
+  },
+  {
+    "id": "kleber-bf",
+    "name": "Kleber BF",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "forms",
+    "image": "assets/blanket-placeholder.png",
+    "thickness": "0.95 / 1.05 / 1.95 mm",
+    "categoryName": "Offset Printing Rubber Blankets",
+    "file": "data/products/business-forms.json"
+  },
+  {
+    "id": "aluminium-bar",
+    "name": "Aluminium Bar",
+    "categoryId": "blanket-barring",
+    "group": "barring",
+    "categoryName": "Blanket Barring",
+    "file": "data/products/blanket-barring.json"
+  },
+  {
+    "id": "heavy-duty-aluminium-bar",
+    "name": "Heavy-Duty Aluminium Bar",
+    "categoryId": "blanket-barring",
+    "group": "barring",
+    "categoryName": "Blanket Barring",
+    "file": "data/products/blanket-barring.json"
+  },
+  {
+    "id": "steel-bar",
+    "name": "Steel Bar",
+    "categoryId": "blanket-barring",
+    "group": "barring",
+    "categoryName": "Blanket Barring",
+    "file": "data/products/blanket-barring.json"
+  },
+  {
+    "id": "wash-hsw",
+    "name": "Wash HSW",
+    "categoryId": "press-room-chemicals",
+    "group": "washing",
+    "categoryName": "Pressroom Chemicals and Maintenance Products",
+    "file": "data/products/pressroom-chemicals.json"
+  },
+  {
+    "id": "wash-uv-s",
+    "name": "Wash UV S",
+    "categoryId": "press-room-chemicals",
+    "group": "washing",
+    "categoryName": "Pressroom Chemicals and Maintenance Products",
+    "file": "data/products/pressroom-chemicals.json"
+  }
+]

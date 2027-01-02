@@ -1,0 +1,144 @@
+[
+  {
+    "id": "web-primo-g8",
+    "name": "Web Primo G8",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "web",
+    "brand": "M-TECH",
+    "shortDescription": "Cold-Set High Speed Web Blanket",
+    "image": "assets/Blankets/G8.png",
+    "imageAlt": "Web Primo G8",
+    "sideView": "assets/Blankets/",
+    "bottomView": "assets/Blankets/",
+    "thickness": "1.70 / 1.95 mm",
+    "application": "Web-fed",
+    "applicationDetails": "High-speed cold-set web printing",
+    "tds": "downloads/Blankets/TDS_WEB_PRIMO_G8_EN_2025.pdf",
+    "technicalCharacteristics": [
+      "Precise dot transfer & smooth solid areas",
+      "High durability against paper dust with low abrasion"
+    ],
+    "model": {
+      "type": "css-3d",
+      "width": 100,
+      "depth": 70,
+      "alignedWalls": true,
+      "backsideStyle": "web-strip",
+      "backsidePrint": "WEB PRIMO G8 | 1.95 MM",
+      "backsideLogo": "assets/Asset 1Logo Black.svg",
+      "sideArtwork": {
+        "image": "assets/Blankets/web-primo-g8-layer-atlas.webp",
+        "samples": [
+          null,
+          [
+            0,
+            0,
+            300,
+            20
+          ],
+          [
+            0,
+            20,
+            300,
+            55
+          ],
+          [
+            0,
+            75,
+            300,
+            45
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "thickness": 0.56,
+          "color": "#80b1a5"
+        },
+        {
+          "thickness": 0.12,
+          "color": "#e8ddbc"
+        },
+        {
+          "thickness": 0.62,
+          "color": "#292829"
+        },
+        {
+          "thickness": 0.65,
+          "color": "#e4dac0"
+        }
+      ]
+    }
+  },
+  {
+    "id": "web-x-press-g3",
+    "name": "Web Xpress G3",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "web",
+    "brand": "M-TECH",
+    "shortDescription": "Cold-Set | Heat-Set Web Blanket",
+    "image": "assets/Blankets/G3.png",
+    "imageAlt": "Web Xpress G3",
+    "sideView": "assets/Blankets/",
+    "bottomView": "assets/Blankets/",
+    "thickness": "1.70 / 1.95 mm",
+    "application": "Web-fed",
+    "applicationDetails": "Cold-set and heat-set web printing",
+    "tds": "downloads/Blankets/TDS_WEB_X_PRESS_G3_EN_2025.pdf",
+    "technicalCharacteristics": [
+      "Closed-cell compressible layer with high dimensional stability",
+      "Sharp dot reproduction & resists solvent penetration"
+    ],
+    "model": {
+      "type": "css-3d",
+      "width": 100,
+      "depth": 70,
+      "alignedWalls": true,
+      "backsideStyle": "web-strip",
+      "backsidePrint": "WEB X PRESS G3 | 1.95 MM",
+      "backsideLogo": "assets/Asset 1Logo Black.svg",
+      "sideArtwork": {
+        "image": "assets/Blankets/web-x-press-g3-layer-atlas.webp",
+        "samples": [
+          null,
+          [
+            0,
+            0,
+            300,
+            20
+          ],
+          [
+            0,
+            20,
+            300,
+            55
+          ],
+          [
+            0,
+            75,
+            300,
+            45
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "thickness": 0.56,
+          "color": "#7eafa3"
+        },
+        {
+          "thickness": 0.12,
+          "color": "#e8ddbc"
+        },
+        {
+          "thickness": 0.62,
+          "color": "#292829"
+        },
+        {
+          "thickness": 0.65,
+          "color": "#e4dac0"
+        }
+      ]
+    }
+  }
+]

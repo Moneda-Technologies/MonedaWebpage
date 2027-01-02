@@ -43,7 +43,10 @@ export async function selectBlanketModel(rig, product, root, nextCssBlanket) {
   const modelConfig = product?.model;
   const modelPath = ["glb", "gltf"].includes(modelConfig?.type) ? modelConfig.path : null;
   const key = product?.id ?? null;
-  if (key === selectedKey) return;
+  if (key === selectedKey && cssBlanket) {
+    rig.closest(".sheet-stage").dataset.viewer = "css-3d";
+    return;
+  }
   selectedKey = key;
   const request = ++selection;
   const stage = rig.closest(".sheet-stage");
@@ -63,6 +66,16 @@ export async function selectBlanketModel(rig, product, root, nextCssBlanket) {
     stage.dispatchEvent(new Event("blanketviewchange"));
     if (nextCssBlanket.pending) void nextCssBlanket.ready.then(() => {
       if (request === selection) stage.dataset.textures = "ready";
+    }).catch(error => {
+      if (request !== selection) return;
+      stage.dataset.textures = "error";
+      stage.dataset.viewer = "empty";
+      const message = stage.querySelector(".blanket-model-loading");
+      if (message) {
+        message.textContent = "Unable to load this product's 3D materials. Reload to retry.";
+        message.style.display = "block";
+      }
+      console.error("Unable to load product materials:", key, error);
     });
     return;
   }

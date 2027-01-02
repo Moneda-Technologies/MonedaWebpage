@@ -198,7 +198,7 @@ function loadImageDimensions(url) {
   return imageChecks.get(url);
 }
 
-export function mountBlanketGallery(product, root, modelReady) {
+export function mountBlanketGallery(product, root) {
   if (!product || !views.some(field => product[field])) return null;
   const gallery = element("div", "blanket-gallery blanket-gallery--pending");
   pendingGalleries.set(gallery, async () => {
@@ -243,7 +243,12 @@ async function loadPreviews(product, root) {
       warn("expected an image in assets/Blankets/");
       return null;
     }
-    const dimensions = await loadImageDimensions(url.href);
+    let thumbnail = new URL(`previews/${url.pathname.split("/").at(-1)}.webp`, url);
+    let dimensions = await loadImageDimensions(thumbnail.href);
+    if (!dimensions) {
+      thumbnail = url;
+      dimensions = await loadImageDimensions(url.href);
+    }
     if (!dimensions) {
       warn("image could not be loaded or decoded");
       return null;
@@ -256,7 +261,8 @@ async function loadPreviews(product, root) {
     button.setAttribute("aria-label", `Enlarge ${title}`);
     button.setAttribute("aria-haspopup", "dialog");
     const photo = element("img", "blanket-gallery-thumbnail");
-    photo.src = url.href;
+    photo.src = thumbnail.href;
+    photo.decoding = "async";
     photo.alt = "";
     const icon = element("span", "blanket-gallery-magnifier");
     icon.setAttribute("aria-hidden", "true");
@@ -271,9 +277,17 @@ async function loadPreviews(product, root) {
     inset.append(photo);
     frame.append(inset);
     button.append(frame, icon);
-    button.addEventListener("click", () => {
+    button.addEventListener("click", async () => {
+      button.setAttribute("aria-busy", "true");
+      const original = await loadImageDimensions(url.href);
+      button.removeAttribute("aria-busy");
+      if (!button.isConnected) return;
+      if (!original) {
+        warn("full-resolution image could not be loaded");
+        return;
+      }
       lightbox ??= createLightbox();
-      lightbox.open(url.href, title, button, dimensions);
+      lightbox.open(url.href, title, button, original);
     });
     return button;
   }));

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "aluminium-bar",
+    "name": "Aluminium Bar",
+    "categoryId": "blanket-barring",
+    "group": "barring",
+    "shortDescription": "Blanket Barring",
+    "description": "A lightweight and practical barring solution designed for reliable blanket mounting. Aluminium construction offers ease of handling and a dependable fit for standard printing applications.",
+    "tds": null
+  },
+  {
+    "id": "heavy-duty-aluminium-bar",
+    "name": "Heavy-Duty Aluminium Bar",
+    "categoryId": "blanket-barring",
+    "group": "barring",
+    "shortDescription": "Blanket Barring",
+    "description": "Designed for applications requiring a more robust barring construction. The heavier aluminium profile provides additional structural rigidity where performance matters most.",
+    "tds": null
+  },
+  {
+    "id": "steel-bar",
+    "name": "Steel Bar",
+    "categoryId": "blanket-barring",
+    "group": "barring",
+    "shortDescription": "Blanket Barring",
+    "description": "A durable and sturdy barring solution engineered for secure blanket mounting. Steel construction ensures maximum rigidity, strength, and long-lasting dimensional stability.",
+    "tds": null
+  }
+]

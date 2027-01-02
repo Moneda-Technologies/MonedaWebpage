@@ -5,6 +5,13 @@ import { blanketGroups as groups, findBlanket, readProducts } from "./blanket-st
 const root = new URL("../", import.meta.url);
 const checks = new Map();
 const blanketPlaceholder = new URL("assets/blanket-placeholder.png", root);
+// Original pixel dimensions for the selector artwork coordinate system.
+const selectorArtworkSizes = {
+  "active-sf": [1320, 818],
+  "active-prime": [1320, 818],
+  "magnum-sf": [1320, 818],
+  "sf-db6": [1416, 878]
+};
 function el(tag, className, ...children) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -241,7 +248,7 @@ function initBlanketConfigurator(selector) {
   function setLocation(group, productSlug) {
     const hash = "#" + group + (productSlug ? "/" + productSlug : "");
     if (location.hash !== hash) history.pushState(null, "", hash);
-    renderSelection();
+    void loadSelection();
   }
 
   function renderProduct(product, group, preparedModel) {
@@ -313,7 +320,7 @@ function initBlanketConfigurator(selector) {
       ...(product.technicalCharacteristics?.length ? [el("section", "blanket-panel-characteristics",
         el("h2", "", "Technical characteristics"),
         el("ul", "", ...product.technicalCharacteristics.map(item => el("li", "", item))))] : []),
-      el("div", "blanket-panel-actions", mountBlanketGallery(product, root, preparedModel?.ready), tds, quote)
+      el("div", "blanket-panel-actions", mountBlanketGallery(product, root), tds, quote)
     ].filter(Boolean));
     panel.dataset.productId = product.id;
     panel.removeAttribute("aria-busy");
@@ -335,6 +342,7 @@ function initBlanketConfigurator(selector) {
     }
     const preparedModel = prepareBlanketModel(nextProduct, root);
     if (panel.dataset.productId !== nextProduct?.id && nextProduct) renderProduct(nextProduct, group, preparedModel);
+    else if (nextProduct) void selectBlanketModel(rig, nextProduct, root, preparedModel);
     const selectionChanged = selectedProduct?.id !== nextProduct?.id;
     selectedProduct = nextProduct;
     for (const anchor of tabs.querySelectorAll("a")) {
@@ -366,6 +374,8 @@ function initBlanketConfigurator(selector) {
         card.dataset.productSlug = product.id;
         const preview = el("img");
         const source = product.model?.source;
+        const original = new URL(product.image || blanketPlaceholder.href, root);
+        const artworkSize = selectorArtworkSizes[product.id];
         if (source) {
           preview.classList.add("blanket-extruded-thumbnail");
           preview.addEventListener("load", () => {
@@ -374,14 +384,18 @@ function initBlanketConfigurator(selector) {
             const edge = source.edges.at(-1);
             const clip = [far, right, [right[0], right[1] + edge],
               [near[0], near[1] + edge], [left[0], left[1] + edge], left]
-              .map(([x, y]) => `${x / preview.naturalWidth * 100}% ${y / preview.naturalHeight * 100}%`);
+              .map(([x, y]) => {
+                const [width, height] = artworkSize || [preview.naturalWidth, preview.naturalHeight];
+                return `${x / width * 100}% ${y / height * 100}%`;
+              });
             preview.style.clipPath = `polygon(${clip.join(",")})`;
           }, { once: true });
         }
         preview.alt = "";
-        preview.loading = "eager";
-        preview.fetchPriority = "high";
-        preview.src = new URL(product.image || blanketPlaceholder.href, root);
+        preview.loading = "lazy";
+        preview.decoding = "async";
+        preview.fetchPriority = "low";
+        preview.src = artworkSize ? new URL(`previews/${original.pathname.split("/").at(-1)}.webp`, original) : original;
         card.append(preview, el("div", "blanket-selector-card-copy",
           el("h3", "", product.name),
           product.thickness && el("p", "blanket-selector-thickness", product.thickness)));
@@ -416,11 +430,37 @@ function initBlanketConfigurator(selector) {
     const direction = Number(button.dataset.step);
     selector.scrollBy({ left: direction * step, behavior: "auto" });
   });
-  window.addEventListener("hashchange", renderSelection);
-  window.addEventListener("popstate", renderSelection);
+  let selectionRequest = 0;
+  async function loadSelection() {
+    const request = ++selectionRequest;
+    const hash = location.hash;
+    const stage = rig.closest(".sheet-stage");
+    stage.dataset.viewer = "loading";
+    rig.hidden = true;
+    panel.setAttribute("aria-busy", "true");
+    try {
+      const records = await readProducts(hash);
+      if (request !== selectionRequest || hash !== location.hash) return;
+      products = records;
+      renderedHash = undefined;
+      await renderSelection();
+      panel.removeAttribute("aria-busy");
+    } catch (error) {
+      if (request !== selectionRequest) return;
+      panel.removeAttribute("aria-busy");
+      stage.dataset.viewer = "empty";
+      const retry = el("button", "button", "Retry loading products");
+      retry.type = "button";
+      retry.addEventListener("click", loadSelection, { once: true });
+      panel.replaceChildren(el("p", "", "Product information could not be loaded."), retry);
+      console.error(error);
+    }
+  }
+  window.addEventListener("hashchange", loadSelection);
+  window.addEventListener("popstate", loadSelection);
   renderSelection();
   return {
-    render(records) { products = records; return renderSelection(); },
+    render(records) { return loadSelection(); },
     fail() { failed = true; products = null; renderSelection(); }
   };
 }
@@ -438,7 +478,7 @@ async function init() {
       : Promise.resolve([]);
     const categoriesRequest = catalogue ? null : readCategories();
     const products = await productsRequest;
-    if (catalogue) await catalogue.render(products.filter(product => product.categoryId === "offset-printing-rubber-blankets"));
+    if (catalogue) catalogue.render(products.filter(product => product.categoryId === "offset-printing-rubber-blankets"));
     const categoryList = await (categoriesRequest || readCategories());
     const byId = new Map(products.map(product => [product.id, product]));
     const categories = new Map(categoryList.map(category => [category.id, category]));
@@ -471,9 +511,14 @@ async function init() {
       document.getElementById(location.hash.slice(1))?.scrollIntoView();
     }
     if (library) {
-      jobs.push(Promise.all(products.map(async product =>
-        (await documents(product)).map(doc => documentRow(doc, product, categories))
-      )).then(rows => library.prepend(...rows.flat())));
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        void readProducts(location.hash, true).then(records => Promise.all(records.map(async product =>
+          (await documents(product)).map(doc => documentRow(doc, product, categories))
+        ))).then(rows => library.prepend(...rows.flat())).catch(console.error);
+      });
+      observer.observe(library);
     }
     await Promise.all(jobs);
   } catch (error) {

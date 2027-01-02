@@ -1,9 +1,15 @@
 (() => {
   const root = document.documentElement;
   const key = "moneda-theme";
+  const darkWordmark = new URL("moneda-wordmark-dark.svg", document.currentScript.src).href;
   function apply(value) {
     root.dataset.theme = value;
     root.style.colorScheme = value;
+    for (const logo of document.querySelectorAll(".site-bar .brand-wordmark")) {
+      logo.dataset.lightSrc ||= logo.src;
+      const source = value === "dark" ? darkWordmark : logo.dataset.lightSrc;
+      if (logo.src !== source) logo.src = source;
+    }
     const toggle = document.querySelector(".theme-toggle");
     if (toggle) {
       toggle.setAttribute("aria-pressed", String(value === "dark"));

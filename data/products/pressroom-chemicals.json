@@ -1,0 +1,47 @@
+[
+  {
+    "id": "wash-fc",
+    "name": "WASH FC",
+    "categoryId": "press-room-chemicals",
+    "group": "washing",
+    "brand": "M Tech",
+    "shortDescription": "Water-miscible blanket and roller wash for sheet-fed presses.",
+    "description": "WASH FC is a water-miscible blanket and roller wash with medium drying properties, developed for sheet-fed applications.",
+    "type": "Blanket and roller wash",
+    "image": "assets/wash-fc.webp",
+    "imageAlt": "Moneda WASH FC product image",
+    "application": "Sheet-fed",
+    "tds": "downloads/wash-fc-tds.pdf",
+    "tdsTitle": "WASH FC Technical Data Sheet",
+    "tdsLanguage": "EN",
+    "tdsSourcePath": "/TDS - Wash FC.pdf",
+    "technicalSpecifications": [
+      {
+        "label": "Flash point",
+        "value": "Above 40 °C"
+      },
+      {
+        "label": "Available sizes",
+        "value": "1, 2, 5, 25, 200 and 1,000 L"
+      }
+    ],
+    "applications": "Cleaning blankets and rollers in sheet-fed printing. Refer to the technical data sheet for use and handling guidance.",
+    "bannerImage": "assets/wash-fc-banner.webp"
+  },
+  {
+    "id": "wash-hsw",
+    "name": "Wash HSW",
+    "categoryId": "press-room-chemicals",
+    "group": "washing",
+    "shortDescription": "Blanket and roller wash",
+    "tds": null
+  },
+  {
+    "id": "wash-uv-s",
+    "name": "Wash UV S",
+    "categoryId": "press-room-chemicals",
+    "group": "washing",
+    "shortDescription": "Blanket and roller wash",
+    "tds": null
+  }
+]

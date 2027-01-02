@@ -1,5 +1,19 @@
 const root = new URL("../", import.meta.url);
-let productsRequest;
+const requests = new Map();
+
+function readJson(path) {
+  if (!requests.has(path)) {
+    requests.set(path, fetch(new URL(path, root), { cache: "no-cache" })
+      .then(response => {
+        if (!response.ok) throw new Error("Could not load " + path);
+        return response.json();
+      }).catch(error => {
+        requests.delete(path);
+        throw error;
+      }));
+  }
+  return requests.get(path);
+}
 
 export const blanketGroups = {
   conv: "Conventional",
@@ -9,25 +23,36 @@ export const blanketGroups = {
   forms: "Business Forms"
 };
 
-export function readProducts() {
-  return productsRequest ??= fetch(new URL("data/products.json", root), { cache: "no-cache" })
-    .then(response => {
-      if (!response.ok) throw new Error("Could not load products.json");
-      return response.json();
-    });
+export async function readProducts(hash = location.hash, includeLibrary = false) {
+  const index = await readJson("data/products/product-index.json");
+  let selected = [];
+  if (document.querySelector("[data-blanket-configurator], script[data-preload-blanket]")) {
+    const group = findBlanket(index, hash).group;
+    selected = index.filter(product => product.group === group);
+  } else {
+    const ids = [...document.querySelectorAll("[data-product-docs]")].map(node => node.dataset.productDocs);
+    const groups = [...document.querySelectorAll("[data-catalogue-group]")].map(node => node.dataset.catalogueGroup);
+    selected = includeLibrary ? index
+      : index.filter(product => ids.includes(product.id) || groups.includes(product.group));
+  }
+  const files = [...new Set(selected.map(product => product.file))];
+  const records = (await Promise.all(files.map(readJson))).flat();
+  const byId = new Map(records.map(product => [product.id, product]));
+  return index.map(product => byId.get(product.id) || product);
 }
 
 export function findBlanket(blankets, hash) {
   const [requestedGroup, requestedId] = hash.slice(1).split("/");
   const group = Object.hasOwn(blanketGroups, requestedGroup) ? requestedGroup : "conv";
+  const productId = group === "uv" && requestedId === "magnum-uv" ? "uv-r" : requestedId;
   const items = blankets?.filter(product => product.group === group && product.active !== false) || [];
-  return { group, items, product: items.find(item => item.id === requestedId) || items[0] };
+  return { group, items, product: items.find(item => item.id === productId) || items[0] };
 }
 
 export function blanketTexturePaths(product) {
   const model = product.model;
   return {
-    image: product.image,
+    image: model.sideArtwork?.image || product.image,
     backing: model.backingMap,
     core: model.coreSample ? model.coreImage || product.sideView : null,
     atlas: model.textureAtlas?.image
@@ -38,7 +63,7 @@ export function blanketTexturePaths(product) {
 if (document.querySelector("script[data-preload-blanket]")) {
   void readProducts().then(products => {
     const { product } = findBlanket(products.filter(item => item.categoryId === "offset-printing-rubber-blankets"), location.hash);
-    if (product?.model?.type !== "css-3d" || !product.model.source) return;
+    if (product?.model?.type !== "css-3d" || !(product.model.source || product.model.sideArtwork)) return;
     const { image, backing, core, atlas } = blanketTexturePaths(product);
     const paths = atlas ? [atlas] : [image, backing, core];
     for (const path of new Set(paths.filter(Boolean))) {

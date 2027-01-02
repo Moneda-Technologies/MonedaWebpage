@@ -1,0 +1,124 @@
+[
+  {
+    "id": "m-pack-paper",
+    "name": "M-Pack Underpacking Paper",
+    "categoryId": "underpacking-solutions",
+    "group": "mpack",
+    "brand": "M-Pack",
+    "shortDescription": "Calibrated underpacking paper for offset printing.",
+    "description": "Calibrated paper sheets help achieve the cylinder packing specified by the press manufacturer.",
+    "type": "Calibrated underpacking paper",
+    "image": "assets/m-pack-paper.webp",
+    "imageAlt": "Colour-coded M-Pack calibrated paper sheets",
+    "application": "Sheet-fed",
+    "tds": null,
+    "documents": [
+      {
+        "title": "M-Pack Underpacking Paper Thickness Guide",
+        "description": "Reference guide based on Moneda’s published thickness chart.",
+        "path": "downloads/m-pack-paper-thickness-guide.pdf"
+      }
+    ],
+    "applications": "Use beneath rubber blankets on offset presses. Select the thickness recommended in the press manufacturer’s manual.",
+    "relatedProductIds": [
+      "magnum-sf"
+    ],
+    "bannerImage": "assets/m-pack-banner.webp",
+    "imageFit": "cover",
+    "benefits": [
+      "Uniform thickness across each sheet",
+      "Fogra-certified, solvent-resistant paper"
+    ],
+    "diagram": {
+      "path": "assets/m-pack-paper-sizes.svg",
+      "alt": "Moneda’s original colour-coded M-Pack Paper thickness diagram",
+      "caption": "Original Moneda thickness diagram. Use the published µm values above. The 75 µm swatch contains a misprinted millimetre value. Its equivalent is 0.075 mm."
+    },
+    "logo": "assets/m-pack-logo.svg",
+    "bannerHeading": "Precision Underpacking for Superior Offset Printing",
+    "bannerDescription": "Calibrated underpacking solutions engineered for consistent cylinder packing and precise printing performance.",
+    "underpackingSizes": [
+      {
+        "microns": 50,
+        "mm": "0.050",
+        "thou": 2,
+        "color": "yellow-400"
+      },
+      {
+        "microns": 75,
+        "mm": "0.075",
+        "thou": 3,
+        "color": "orange-400"
+      },
+      {
+        "microns": 100,
+        "mm": "0.100",
+        "thou": 4,
+        "color": "red-500"
+      },
+      {
+        "microns": 125,
+        "mm": "0.125",
+        "thou": 5,
+        "color": "emerald-500"
+      },
+      {
+        "microns": 150,
+        "mm": "0.150",
+        "thou": 6,
+        "color": "sky-500"
+      },
+      {
+        "microns": 175,
+        "mm": "0.175",
+        "thou": 7,
+        "color": "indigo-500"
+      },
+      {
+        "microns": 200,
+        "mm": "0.200",
+        "thou": 8,
+        "color": "purple-500"
+      },
+      {
+        "microns": 250,
+        "mm": "0.250",
+        "thou": 10,
+        "color": "pink-500"
+      },
+      {
+        "microns": 300,
+        "mm": "0.300",
+        "thou": 12,
+        "color": "amber-700"
+      },
+      {
+        "microns": 350,
+        "mm": "0.350",
+        "thou": 14,
+        "color": "slate-500"
+      },
+      {
+        "microns": 400,
+        "mm": "0.400",
+        "thou": 16,
+        "color": "teal-600"
+      },
+      {
+        "microns": 500,
+        "mm": "0.500",
+        "thou": 20,
+        "color": "navy-900"
+      }
+    ],
+    "rollWidths": [
+      "765 mm (30\")",
+      "795 mm (32\")",
+      "880 mm (35\")",
+      "1150 mm (46\")",
+      "1240 mm (48\")",
+      "1320 mm (52\")",
+      "1540 mm (60\")"
+    ]
+  }
+]

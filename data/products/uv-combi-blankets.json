@@ -1,0 +1,310 @@
+[
+  {
+    "id": "active-uv-k",
+    "name": "Active UV K",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "uv",
+    "brand": "M-TECH",
+    "shortDescription": "High Performance UV Blanket",
+    "image": "assets/Blankets/Active UV.png",
+    "imageAlt": "Active UV K ",
+    "sideView": "assets/Blankets/Active UV K Side view.png",
+    "bottomView": "assets/Blankets/",
+    "thickness": "1.95 mm",
+    "application": "Sheet-fed",
+    "tds": "downloads/Blankets/TDS_ACTIVE_UV_EN_2024.pdf",
+    "tdsTitle": "Active UV K Technical Data Sheet",
+    "tdsLanguage": "EN",
+    "tdsSourcePath": "/TDS Files 2025/TDS_ACTIVE_UVF_EN_2024.pdf",
+    "inkCompatibility": "UV",
+    "inkRange": [
+      100,
+      100
+    ],
+    "technicalCharacteristics": [
+      "EPDM micro-ground surface",
+      "Easy wipe-clean of paper dust",
+      "Quick paper / board release"
+    ],
+    "model": {
+      "type": "css-3d",
+      "width": 100,
+      "depth": 70,
+      "backsidePrint": "ACTIVE UV",
+      "backsideLogo": "assets/Asset 1Logo Black.svg",
+      "alignedWalls": true,
+      "sideArtwork": {
+        "image": "assets/Blankets/active-uv-k-layer-atlas.webp",
+        "samples": [
+          null,
+          [
+            0,
+            0,
+            320,
+            14
+          ],
+          [
+            0,
+            18,
+            320,
+            52
+          ],
+          null,
+          [
+            0,
+            78,
+            320,
+            69
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "thickness": 0.46,
+          "color": "#222222"
+        },
+        {
+          "thickness": 0.18,
+          "color": "#e5d7b4"
+        },
+        {
+          "thickness": 0.57,
+          "color": "#272729"
+        },
+        {
+          "thickness": 0.07,
+          "color": "#e3d4af"
+        },
+        {
+          "thickness": 0.67,
+          "color": "#e4dac0"
+        }
+      ],
+      "backsideDotDensity": 1.75
+    }
+  },
+  {
+    "id": "uv-r",
+    "name": "Magnum UV R",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "uv",
+    "brand": "M-TECH",
+    "shortDescription": "EPDM Surface Blanket",
+    "image": "assets/Blankets/UV R.png",
+    "imageAlt": "Magnum UV R",
+    "sideView": "assets/Blankets/Magnum UV R Side view.png",
+    "bottomView": "assets/Blankets/",
+    "thickness": "1.95 mm",
+    "application": "Sheet-fed",
+    "tds": "downloads/Blankets/TDS_MAGNUM_UVR_EN_2024.pdf",
+    "inkCompatibility": "UV",
+    "inkRange": [
+      100,
+      100
+    ],
+    "technicalCharacteristics": [
+      "UV-compatible EPDM top layer",
+      "Smooth printing of solids",
+      "High resistance against edge cutting"
+    ],
+    "model": {
+      "type": "css-3d",
+      "width": 100,
+      "depth": 70,
+      "alignedWalls": true,
+      "backsidePrint": "MAGNUM.UV-R 1.95",
+      "backsideLogo": "assets/Asset 1Logo Black.svg",
+      "backsideStyle": "factory-red",
+      "sideArtwork": {
+        "image": "assets/Blankets/magnum-uv-r-layer-atlas.webp",
+        "samples": [
+          null,
+          null,
+          [
+            0,
+            0,
+            248,
+            80
+          ],
+          null,
+          [
+            0,
+            80,
+            248,
+            34
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "thickness": 0.315,
+          "color": "#cd7471"
+        },
+        {
+          "thickness": 0.112,
+          "color": "#eadfbe"
+        },
+        {
+          "thickness": 0.609,
+          "color": "#292829"
+        },
+        {
+          "thickness": 0.042,
+          "color": "#e5d7b6"
+        },
+        {
+          "thickness": 0.287,
+          "color": "#e4dac0"
+        }
+      ]
+    }
+  },
+  {
+    "id": "magnum-duo",
+    "name": "Magnum Duo",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "uv",
+    "brand": "M-TECH",
+    "shortDescription": "Combi Printing Blanket",
+    "image": "assets/Blankets/Magnum DUO.png",
+    "imageAlt": "Magnum Duo",
+    "sideView": "assets/Blankets/",
+    "bottomView": "assets/Blankets/",
+    "thickness": "1.95 mm",
+    "application": "Sheet-fed",
+    "tds": "downloads/Blankets/TDS_MAGNUM_DUO.pdf",
+    "inkCompatibility": "Conv / Hybrid",
+    "inkLogo": "uv",
+    "inkRange": [
+      0,
+      50
+    ],
+    "technicalCharacteristics": [
+      "Conventional & hybrid ink compatible",
+      "Thicker compressible layer",
+      "Reduced piling and linting"
+    ],
+    "model": {
+      "type": "css-3d",
+      "width": 100,
+      "depth": 70,
+      "alignedWalls": true,
+      "backsidePrint": "MAGNUM DUO 1.95",
+      "backsideLogo": "assets/Asset 1Logo Black.svg",
+      "backsideStyle": "factory-red",
+      "sideArtwork": {
+        "image": "assets/Blankets/magnum-duo-layer-atlas.webp",
+        "samples": [
+          null,
+          [
+            0,
+            0,
+            300,
+            20
+          ],
+          [
+            0,
+            20,
+            300,
+            55
+          ],
+          [
+            0,
+            75,
+            300,
+            45
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "thickness": 0.7,
+          "color": "#5b6983"
+        },
+        {
+          "thickness": 0.12,
+          "color": "#e8ddbc"
+        },
+        {
+          "thickness": 0.6,
+          "color": "#292829"
+        },
+        {
+          "thickness": 0.53,
+          "color": "#e4dac0"
+        }
+      ]
+    }
+  },
+  {
+    "id": "metal-uv",
+    "name": "Metal UV",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "uv",
+    "brand": "M-TECH",
+    "shortDescription": "Metal Printing EPDM Blanket",
+    "image": "assets/Blankets/Metal UV.png",
+    "imageAlt": "Metal UV ",
+    "sideView": "assets/Blankets/",
+    "bottomView": "assets/Blankets/",
+    "thickness": "1.95 mm",
+    "application": "Sheet-fed",
+    "tds": "downloads/Blankets/TDS_METAL_UV.pdf",
+    "technicalCharacteristics": [
+      "Consistent gauge thickness",
+      "Highly compressible construction",
+      "Easy and efficient cleaning"
+    ],
+    "model": {
+      "type": "css-3d",
+      "width": 100,
+      "depth": 70,
+      "alignedWalls": true,
+      "backsidePrint": "METAL UV 1.95",
+      "backsideLogo": "assets/Asset 1Logo Black.svg",
+      "backsideStyle": "factory-red",
+      "sideArtwork": {
+        "image": "assets/Blankets/metal-uv-layer-atlas.webp",
+        "samples": [
+          null,
+          [
+            0,
+            0,
+            300,
+            20
+          ],
+          [
+            0,
+            20,
+            300,
+            55
+          ],
+          [
+            0,
+            75,
+            300,
+            45
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "thickness": 0.45,
+          "color": "#ce7472"
+        },
+        {
+          "thickness": 0.12,
+          "color": "#e8ddbc"
+        },
+        {
+          "thickness": 0.8,
+          "color": "#292829"
+        },
+        {
+          "thickness": 0.58,
+          "color": "#e4dac0"
+        }
+      ]
+    }
+  }
+]

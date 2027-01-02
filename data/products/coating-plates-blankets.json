@@ -1,0 +1,82 @@
+[
+  {
+    "id": "strip-plate-poly",
+    "name": "Strip Plate Poly",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "coating",
+    "brand": "M-TECH",
+    "shortDescription": "Partial & full spot coating plate",
+    "image": "assets/blanket-placeholder.png",
+    "imageAlt": "Strip Plate Poly temporary blue blanket placeholder",
+    "thickness": "1.15 / 1.35 / 1.95 mm",
+    "tds": null,
+    "technicalCharacteristics": [
+      "Hydrophilic thermoplastic stripping layer",
+      "2-ply polyester carrier, highly reusable"
+    ]
+  },
+  {
+    "id": "strip-plate-pl-flx",
+    "name": "Strip Plate PL FLX",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "coating",
+    "brand": "M-TECH",
+    "shortDescription": "Flexible spot coating plate",
+    "image": "assets/blanket-placeholder.png",
+    "imageAlt": "Strip Plate PL FLX temporary blue blanket placeholder",
+    "thickness": "1.15 / 1.35 mm",
+    "tds": null,
+    "technicalCharacteristics": [
+      "Low ink build-up & quick cleaning",
+      "100% Aqueous / up to 30% UV varnish"
+    ]
+  },
+  {
+    "id": "strip-plate-uv-blk",
+    "name": "Strip Plate UV BLK",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "coating",
+    "brand": "M-TECH",
+    "shortDescription": "Patented black PVC layer for UV",
+    "image": "assets/blanket-placeholder.png",
+    "imageAlt": "Strip Plate UV BLK temporary blue blanket placeholder",
+    "thickness": "1.15 / 1.35 mm",
+    "tds": null,
+    "technicalCharacteristics": [
+      "100% UV varnish compatible",
+      "Deep relief for sharp spot coating"
+    ]
+  },
+  {
+    "id": "ez-peel",
+    "name": "EZ Peel",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "coating",
+    "brand": "M-TECH",
+    "shortDescription": "Strippable Coating Blanket",
+    "image": "assets/blanket-placeholder.png",
+    "imageAlt": "EZ Peel temporary blue blanket placeholder",
+    "thickness": "1.95 mm",
+    "tds": null,
+    "technicalCharacteristics": [
+      "Hand or plotter cuttable top layer",
+      "80% Aqueous / 20% short-run UV"
+    ]
+  },
+  {
+    "id": "ez-peel-combi",
+    "name": "EZ Peel Combi",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "coating",
+    "brand": "M-TECH",
+    "shortDescription": "Strippable Combi Blanket",
+    "image": "assets/blanket-placeholder.png",
+    "imageAlt": "EZ Peel Combi temporary blue blanket placeholder",
+    "thickness": "1.95 mm",
+    "tds": null,
+    "technicalCharacteristics": [
+      "50% Aqueous / 50% UV varnish",
+      "Quick stripping reduces downtime"
+    ]
+  }
+]

@@ -1,0 +1,497 @@
+[
+  {
+    "id": "active-sf",
+    "name": "Active SF",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "conv",
+    "brand": "M-TECH",
+    "shortDescription": "Conventional High Performance",
+    "description": "A High Performance Blanket for Sheet-Fed Presses.",
+    "image": "assets/Blankets/Active SF.png",
+    "imageAlt": "Active SF extruded blanket reference",
+    "sideView": "assets/Blankets/Active Sf side view.png",
+    "bottomView": "assets/Blankets/Active SF back.png",
+    "thickness": "1.37 mm",
+    "application": "Sheet-fed",
+    "applicationDetails": "Commercial / Packaging",
+    "tds": "downloads/Blankets/TDS_ACTIVE_SF_EN_2024 (1).pdf",
+    "tdsTitle": "Active SF Technical Data Sheet",
+    "tdsLanguage": "English",
+    "inkCompatibility": "Conventional",
+    "inkPosition": 15,
+    "dotSharpness": 92,
+    "durabilityDustResistance": 84,
+    "pressSpeedRating": 86,
+    "performanceTier": "PRO",
+    "model": {
+      "type": "css-3d",
+      "backsidePrint": "MTECH ACTIVE SF",
+      "backingMap": "assets/Blankets/Active SF Backing.webp",
+      "width": 100,
+      "depth": 70,
+      "source": {
+        "top": [
+          [
+            660,
+            15
+          ],
+          [
+            1313,
+            392
+          ],
+          [
+            7,
+            392
+          ]
+        ],
+        "edges": [
+          2,
+          9,
+          16,
+          27,
+          32
+        ]
+      },
+      "layers": [
+        {
+          "thickness": 0.69,
+          "previewColor": "#1573CA"
+        },
+        {
+          "thickness": 0.21,
+          "previewColor": "#918F88"
+        },
+        {
+          "thickness": 0.986,
+          "previewColor": "#2E3238"
+        },
+        {
+          "thickness": 0.814,
+          "previewColor": "#8E7A66"
+        }
+      ],
+      "backsideDotDensity": 1.75
+    },
+    "technicalCharacteristics": [
+      "Sharp dot transfer & smooth solids",
+      "Excellent paper release",
+      "High resistance to paper dust & edge cuts"
+    ]
+  },
+  {
+    "id": "active-prime",
+    "name": "Active Prime",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "conv",
+    "brand": "M-TECH",
+    "shortDescription": "Premium Conventional High Speed",
+    "description": "Premium Conventional High Speed Blanket.",
+    "image": "assets/Blankets/Active Prime.png",
+    "imageAlt": "Active Prime extruded blanket reference",
+    "sideView": "assets/Blankets/Active Prime side view.png",
+    "bottomView": "assets/Blankets/Activw Prime Back.png",
+    "thickness": "1.95 mm",
+    "application": "Sheet-fed",
+    "applicationDetails": "High-Speed Commercial",
+    "applicationBadges": [
+      {
+        "label": "Commercial printing"
+      }
+    ],
+    "tds": "downloads/Blankets/TDS_ACTIVE_PRIME_EN_2024.pdf",
+    "tdsTitle": "Active Prime Technical Data Sheet",
+    "tdsLanguage": "English",
+    "inkCompatibility": "Conventional / Hybrid",
+    "inkRange": [
+      0,
+      50
+    ],
+    "performanceTier": "MAX",
+    "dotSharpness": 95,
+    "durabilityDustResistance": 88,
+    "pressSpeedRating": 96,
+    "technicalCharacteristics": [
+      "Hybrid ink capable (Conv. / UV)",
+      "Micro-ground surface finish",
+      "Controlled elongation & solvent resistant"
+    ],
+    "model": {
+      "type": "css-3d",
+      "backsidePrint": "ACTIVE PRIME 1.95",
+      "backsideLogo": "assets/Asset 1Logo Black.svg",
+      "width": 100,
+      "depth": 100,
+      "backingMap": "assets/Blankets/Active Prime Backing.webp",
+      "surfaceResolution": 1536,
+      "source": {
+        "top": [
+          [
+            660,
+            15
+          ],
+          [
+            1313,
+            392
+          ],
+          [
+            7,
+            392
+          ]
+        ],
+        "edges": [
+          2,
+          9,
+          16,
+          27,
+          32
+        ]
+      },
+      "layers": [
+        {
+          "thickness": 0.52,
+          "previewColor": "#60A2DA"
+        },
+        {
+          "thickness": 0.14,
+          "previewColor": "#918F88"
+        },
+        {
+          "thickness": 1.28,
+          "previewColor": "#2F302E"
+        },
+        {
+          "thickness": 1.02,
+          "previewColor": "#AFA893"
+        }
+      ],
+      "backsideDotDensity": 1.75
+    }
+  },
+  {
+    "id": "magnum-sf",
+    "name": "MAGNUM SF",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "conv",
+    "brand": "M Tech",
+    "shortDescription": "Sheet-fed offset printing blanket for packaging.",
+    "description": "â€‹A High Quality Blanket Designed for Packaging Print.",
+    "type": "High Quality Packaging Blanket",
+    "image": "assets/Blankets/Magnu SF.png",
+    "imageAlt": "MAGNUM SF extruded blanket reference",
+    "sideView": "assets/Blankets/Magnum SF Side view.png",
+    "bottomView": "assets/Blankets/Magnum SF back.png",
+    "thickness": "1.95 mm",
+    "application": "Sheet-fed",
+    "applicationDetails": "Sheet-fed packaging and hybrid printing",
+    "tds": "downloads/Blankets/magnum-sf-tds.pdf",
+    "tdsTitle": "MAGNUM SF Technical Data Sheet",
+    "tdsLanguage": "EN",
+    "tdsSourcePath": "/TDS Files 2025/TDS_MAGNUM_SF_EN_2024.pdf",
+    "inkCompatibility": "Conv / Hybrid",
+    "inkRange": [
+      0,
+      50
+    ],
+    "dotSharpness": 89,
+    "durabilityDustResistance": 94,
+    "pressSpeedRating": 84,
+    "performanceTier": "PRO+",
+    "model": {
+      "type": "css-3d",
+      "backsidePrint": "MAGNUM SF 1.95",
+      "backsideLogo": "assets/Asset 1Logo Black.svg",
+      "backsideStyle": "factory-red",
+      "alignedWalls": true,
+      "textureAtlas": {
+        "image": "assets/Blankets/magnum-sf-atlas.webp",
+        "continuousWalls": true,
+        "width": 1028,
+        "height": 1120,
+        "top": [
+          2,
+          2,
+          1024,
+          1024
+        ],
+        "walls": [
+          [
+            [
+              2,
+              1060,
+              896,
+              3
+            ],
+            [
+              2,
+              1071,
+              896,
+              3
+            ]
+          ],
+          [
+            [
+              2,
+              1082,
+              896,
+              3
+            ],
+            [
+              2,
+              1091,
+              896,
+              4
+            ]
+          ],
+          [
+            [
+              2,
+              1030,
+              896,
+              6
+            ],
+            [
+              2,
+              1045,
+              896,
+              6
+            ]
+          ],
+          [
+            [
+              2,
+              1104,
+              896,
+              3
+            ],
+            [
+              2,
+              1113,
+              896,
+              3
+            ]
+          ]
+        ],
+        "bottomColor": "rgb(229, 219, 194)"
+      },
+      "width": 100,
+      "depth": 70,
+      "source": {
+        "top": [
+          [
+            660,
+            15
+          ],
+          [
+            1313,
+            392
+          ],
+          [
+            7,
+            392
+          ]
+        ],
+        "edges": [
+          2,
+          9,
+          16,
+          27,
+          32
+        ]
+      },
+      "layers": [
+        {
+          "thickness": 0.55,
+          "previewColor": "#328FD6"
+        },
+        {
+          "thickness": 0.25,
+          "previewColor": "#7D7C77"
+        },
+        {
+          "thickness": 1.0,
+          "previewColor": "#32363C"
+        },
+        {
+          "thickness": 0.7,
+          "previewColor": "#EDE5D0"
+        }
+      ],
+      "backsideDotDensity": 1.75
+    },
+    "technicalCharacteristics": [
+      "Quick paper / board release",
+      "High resistance to edge cutting",
+      "Excellent ink transfer ability"
+    ],
+    "technicalSpecifications": [
+      {
+        "label": "Compressibility at 1,350 kPa",
+        "value": "0.220 mm"
+      },
+      {
+        "label": "Hardness",
+        "value": "82 Shore A"
+      }
+    ],
+    "applications": "Sheet-fed packaging and hybrid printing. Consult the technical data sheet for ink compatibility and mounting guidance.",
+    "relatedProductIds": [
+      "m-pack-paper"
+    ],
+    "gallery": [
+      {
+        "path": "assets/magnum-sf.webp",
+        "alt": "Moneda MAGNUM SF rubber blanket"
+      }
+    ],
+    "bannerImage": "assets/magnum-sf-banner.webp"
+  },
+  {
+    "id": "sf-db6",
+    "name": "SF DB6",
+    "categoryId": "offset-printing-rubber-blankets",
+    "group": "conv",
+    "brand": "M-TECH",
+    "shortDescription": "Superior Durability Packaging",
+    "description": "A Premium Blanket Engineered for Superior Performance and Durability.",
+    "image": "assets/Blankets/DB6.png",
+    "imageAlt": "SF DB6 extruded blanket reference",
+    "sideView": "assets/Blankets/DB6 Side view.png",
+    "bottomView": "assets/Blankets/DB6 back.png",
+    "thickness": "1.95 mm",
+    "application": "Packaging",
+    "applicationDetails": "Heavy Packaging",
+    "tds": "downloads/Blankets/TDS_SF_DB6_EN_2025.pdf",
+    "tdsTitle": "SF DB6 Technical Data Sheet",
+    "tdsLanguage": "English",
+    "inkCompatibility": "Conventional",
+    "inkPosition": 15,
+    "performanceTier": "FLAGSHIP",
+    "dotSharpness": 87,
+    "durabilityDustResistance": 98,
+    "pressSpeedRating": 82,
+    "technicalCharacteristics": [
+      "High solvent resistance",
+      "Uniform pressure across press formats",
+      "Excellent recovery from board damage"
+    ],
+    "model": {
+      "type": "css-3d",
+      "backsideStyle": "black-stripe",
+      "backsideStripeFraction": 0.05,
+      "surfaceColor": "#60A2DA",
+      "textureAtlas": {
+        "image": "assets/Blankets/sf-db6-atlas.webp",
+        "width": 1028,
+        "height": 1112,
+        "top": [
+          2,
+          2,
+          1024,
+          1024
+        ],
+        "walls": [
+          [
+            [
+              2,
+              1056,
+              896,
+              6
+            ],
+            [
+              2,
+              1066,
+              896,
+              6
+            ]
+          ],
+          [
+            [
+              2,
+              1076,
+              896,
+              6
+            ],
+            [
+              2,
+              1086,
+              896,
+              6
+            ]
+          ],
+          [
+            [
+              2,
+              1030,
+              896,
+              9
+            ],
+            [
+              2,
+              1043,
+              896,
+              9
+            ]
+          ],
+          [
+            [
+              2,
+              1096,
+              896,
+              5
+            ],
+            [
+              2,
+              1105,
+              896,
+              5
+            ]
+          ]
+        ],
+        "bottomColor": "rgb(227, 217, 193)"
+      },
+      "width": 100,
+      "depth": 100,
+      "source": {
+        "top": [
+          [
+            708,
+            128
+          ],
+          [
+            1253,
+            442
+          ],
+          [
+            163,
+            442
+          ]
+        ],
+        "edges": [
+          2,
+          8,
+          14,
+          23,
+          28
+        ]
+      },
+      "layers": [
+        {
+          "thickness": 0.44,
+          "previewColor": "#2277CD"
+        },
+        {
+          "thickness": 0.13,
+          "previewColor": "#686967"
+        },
+        {
+          "thickness": 0.94,
+          "previewColor": "#6E6E6C"
+        },
+        {
+          "thickness": 0.78,
+          "previewColor": "#D3D0C0"
+        }
+      ]
+    }
+  }
+]
