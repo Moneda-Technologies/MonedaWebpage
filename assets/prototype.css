@@ -376,6 +376,15 @@
 }
 .sheet-stage:is([data-viewer="loading"], [data-viewer="empty"]) .sheet-shadow { visibility: hidden; }
 .blanket-model-loading { display: none; }
+.sheet-stage[data-textures="error"] .blanket-model-loading {
+    position: absolute;
+    inset: .75rem .75rem auto;
+    z-index: 2;
+    text-align: center;
+}
+.sheet-stage[data-textures="error"] .blanket-model-loading button {
+    text-decoration: underline;
+}
 .sheet-stage[data-viewer="loading"] .blanket-model-loading { display: block; }
 .sheet-stage:is([data-viewer="loading"], [data-viewer="empty"]) .css-blanket-frame { visibility: hidden; }
 .sheet-stage [hidden] { display: none; }
@@ -478,32 +487,32 @@
 .css-blanket-textured .css-blanket-backing-map { background-size: cover; background-position: center; }
 .css-blanket-edge-strip {
     position: absolute;
-    width: var(--blanket-side-length);
-    height: calc(var(--layer-depth) + .35px);
+    width: calc(var(--blanket-side-length) * var(--blanket-paint-scale, 1));
+    height: calc(var(--layer-depth) * var(--blanket-paint-scale, 1));
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%) rotate(90deg);
     background-size: 100% 100%;
 }
+/* Paint each wall at the zoom resolution, then restore its exact 3D size.
+   Anchor the long walls at their left edge and the short walls at their top. */
 .css-blanket-face--front,
 .css-blanket-face--back {
-    width: 100%;
-    height: calc(var(--layer-depth) + .35px);
+    width: calc(100% * var(--blanket-paint-scale, 1));
+    height: calc(var(--layer-depth) * var(--blanket-paint-scale, 1));
+    transform-origin: left center;
 }
-.css-blanket-face--front { top: 100%; transform: translateY(-50%) rotateX(-90deg); }
-.css-blanket-face--back { top: 0; transform: translateY(-50%) rotateX(90deg); }
+.css-blanket-face--front { top: 100%; transform: translateY(-50%) rotateX(-90deg) scale(calc(1 / var(--blanket-paint-scale, 1))); }
+.css-blanket-face--back { top: 0; transform: translateY(-50%) rotateX(90deg) scale(calc(1 / var(--blanket-paint-scale, 1))); }
 .css-blanket-face--left,
 .css-blanket-face--right {
-    width: calc(var(--layer-depth) + .35px);
-    height: 100%;
+    width: calc(var(--layer-depth) * var(--blanket-paint-scale, 1));
+    height: calc(100% * var(--blanket-paint-scale, 1));
+    transform-origin: center top;
     background-color: color-mix(in srgb, var(--layer-edge) 94%, black);
 }
-.css-blanket-face--left { left: 0; transform: translateX(-50%) rotateY(-90deg); }
-.css-blanket-face--right { left: 100%; transform: translateX(-50%) rotateY(90deg); }
-/* The four wall planes meet at the same perimeter and layer boundaries. */
-.css-blanket-joined-walls :is(.css-blanket-face--front, .css-blanket-face--back) { height: var(--layer-depth); }
-.css-blanket-joined-walls :is(.css-blanket-face--left, .css-blanket-face--right) { width: var(--layer-depth); }
-.css-blanket-joined-walls .css-blanket-edge-strip { height: var(--layer-depth); }
+.css-blanket-face--left { left: 0; transform: translateX(-50%) rotateY(-90deg) scale(calc(1 / var(--blanket-paint-scale, 1))); }
+.css-blanket-face--right { left: 100%; transform: translateX(-50%) rotateY(90deg) scale(calc(1 / var(--blanket-paint-scale, 1))); }
 .sheet-stage[data-viewer="css-3d"] .sheet-shadow {
     position: absolute;
     bottom: calc(50% - clamp(90px, 12vw, 175px));
@@ -563,7 +572,7 @@
     width: min(5.4rem, 24%);
     padding: 1px calc(.25rem + 1px);
 }
-.blanket-ink-badge--uv { width: min(6.4rem, 24%); }
+.blanket-ink-badge--uv { width: min(4.0rem, 24%); }
 .blanket-ink-badge .blanket-cmyk-logo { display: block; width: 100%; height: auto; }
 .blanket-spec-panel h1 { font-size: clamp(1.5675rem, 2.85vw, 2.66rem); font-weight: 800; line-height: 1.1; text-transform: uppercase; }
 .blanket-panel-type { margin-top: .5rem; color: #9e1c23; font-size: .8rem; font-weight: 750; }
@@ -586,7 +595,7 @@ a.blanket-panel-tds:hover { border-color: #a81219; }
 .guide-status { display: inline-block; flex: none; border-radius: 50%; vertical-align: middle; }
 .guide-status--recommended { width: 14px; height: 14px; background: #16834b; }
 .guide-status--suitable { width: 12px; height: 12px; background: #e6b600; }
-.guide-status--unavailable { width: 10px; height: 10px; background: #24262a; box-shadow: inset 0 0 0 1px #6b7280; }
+.guide-status--unavailable { width: 10px; height: 10px; background: #b91c1c; }
 .guide-matrix .guide-status:hover { outline: 2px solid #9ca3af; outline-offset: 2px; }
 .guide-legend {
   display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
@@ -740,3 +749,18 @@ a.blanket-panel-tds:hover { border-color: #a81219; }
   .blanket-selector-controls > button { width: 2.1rem; height: 2.1rem; }
   .blanket-selector-card { flex-basis: 192px; grid-template-columns: 72px minmax(0,1fr); }
 }
+
+/* Single-sheet polyester plates use independent translucent materials. */
+.polyester-plate-layer { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.polyester-plate-face { position: absolute; left: 0; top: 0; transform-origin: 0 0; backface-visibility: hidden; border: 0; }
+.polyester-plate-face--top, .polyester-plate-face--bottom { width: 100%; height: 100%; transform-origin: center; }
+.polyester-plate-highlight { background-image: linear-gradient(120deg, transparent 25%, rgb(255 255 255 / 18%) 45%, rgb(255 255 255 / 5%) 49%, transparent 64%); }
+.polyester-plate-brand { font-size: clamp(.4rem, 2.6cqw, .8rem); }
+.polyester-plate-frame .css-blanket-model { --blanket-reference-tilt: 0deg; --blanket-reference-orbit: 0deg; }
+
+.kleber-mylar-mesh { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.kleber-mylar-panel { position: absolute; left: 0; top: 0; transform-origin: 0 0; backface-visibility: visible; background-image: linear-gradient(120deg, #ffffff18, transparent 70%); }
+.polyester-plate-logo-dark { display: none; }
+html[data-theme="dark"] .polyester-plate-frame { --plate-print-color: #f2f2f2; }
+html[data-theme="dark"] .polyester-plate-logo-light { display: none; }
+html[data-theme="dark"] .polyester-plate-logo-dark { display: block; }

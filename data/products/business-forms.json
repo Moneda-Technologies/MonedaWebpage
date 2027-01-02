@@ -1,16 +1,73 @@
 [
   {
     "id": "kleber-bf",
-    "name": "Kleber BF",
+    "name": "KLEBER",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "forms",
     "brand": "M-TECH",
     "shortDescription": "Self-Adhesive Printing Blanket",
     "description": "Engineered specifically for business forms printing presses, offering rapid installation and reliable adhesion.",
-    "image": "assets/blanket-placeholder.png",
-    "imageAlt": "Kleber BF temporary blue blanket placeholder",
+    "image": "assets/Blankets/Kleber.png",
+    "imageAlt": "KLEBER self-adhesive printing blanket reference",
     "thickness": "0.95 / 1.05 / 1.95 mm",
     "applicationDetails": "Business forms printing",
-    "tds": null
+    "tds": "downloads/Blankets/TDS+-+Kleber+BF.pdf",
+    "model": {
+      "type": "css-3d",
+      "width": 100,
+      "depth": 70,
+      "solidLayerGeometry": true,
+      "alignedWalls": true,
+      "backsideColor": "#e0d6bb",
+      "surfaceResolution": 2048,
+      "layerMaterials": "kleber",
+      "peelableMylar": {
+        "drop": 9
+      },
+      "source": {
+        "top": [
+          [
+            498,
+            67
+          ],
+          [
+            984,
+            287
+          ],
+          [
+            9,
+            287
+          ]
+        ],
+        "edges": [
+          0,
+          4,
+          9,
+          12
+        ]
+      },
+      "layers": [
+        {
+          "name": "Printing surface",
+          "thickness": 0.48,
+          "color": "#3494cc",
+          "material": "surface"
+        },
+        {
+          "name": "Compressible layer",
+          "thickness": 1.08,
+          "color": "#242426",
+          "material": "rubber"
+        },
+        {
+          "name": "Self-adhesive bottom fabric",
+          "thickness": 0.39,
+          "color": "#dcd3b7",
+          "material": "fabric"
+        }
+      ]
+    },
+    "tdsTitle": "KLEBER BF Technical Data Sheet",
+    "tdsLanguage": "EN"
   }
 ]

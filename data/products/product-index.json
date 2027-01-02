@@ -5,7 +5,7 @@
     "categoryId": "offset-printing-rubber-blankets",
     "group": "conv",
     "image": "assets/Blankets/Active SF.png",
-    "thickness": "1.37 mm",
+    "thickness": "1.95 mm",
     "categoryName": "Offset Printing Rubber Blankets",
     "file": "data/products/conventional-blankets.json"
   },
@@ -122,7 +122,7 @@
     "name": "Strip Plate Poly",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "coating",
-    "image": "assets/blanket-placeholder.png",
+    "image": "assets/Blankets/Poly.png",
     "thickness": "1.15 / 1.35 / 1.95 mm",
     "categoryName": "Offset Printing Rubber Blankets",
     "file": "data/products/coating-plates-blankets.json"
@@ -132,7 +132,7 @@
     "name": "Strip Plate PL FLX",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "coating",
-    "image": "assets/blanket-placeholder.png",
+    "image": "assets/Blankets/PL FLX\u200b.png",
     "thickness": "1.15 / 1.35 mm",
     "categoryName": "Offset Printing Rubber Blankets",
     "file": "data/products/coating-plates-blankets.json"
@@ -142,37 +142,37 @@
     "name": "Strip Plate UV BLK",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "coating",
-    "image": "assets/blanket-placeholder.png",
+    "image": "assets/Blankets/PL BLK.png",
     "thickness": "1.15 / 1.35 mm",
     "categoryName": "Offset Printing Rubber Blankets",
     "file": "data/products/coating-plates-blankets.json"
   },
   {
     "id": "ez-peel",
-    "name": "EZ Peel",
+    "name": "MAGNUM EZ PEEL",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "coating",
-    "image": "assets/blanket-placeholder.png",
+    "image": "assets/Blankets/EZ PEEL.png",
     "thickness": "1.95 mm",
     "categoryName": "Offset Printing Rubber Blankets",
     "file": "data/products/coating-plates-blankets.json"
   },
   {
     "id": "ez-peel-combi",
-    "name": "EZ Peel Combi",
+    "name": "MAGNUM EZ PEEL COMBI",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "coating",
-    "image": "assets/blanket-placeholder.png",
+    "image": "assets/Blankets/EZ PEEL COMBI.png",
     "thickness": "1.95 mm",
     "categoryName": "Offset Printing Rubber Blankets",
     "file": "data/products/coating-plates-blankets.json"
   },
   {
     "id": "kleber-bf",
-    "name": "Kleber BF",
+    "name": "KLEBER",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "forms",
-    "image": "assets/blanket-placeholder.png",
+    "image": "assets/Blankets/Kleber.png",
     "thickness": "0.95 / 1.05 / 1.95 mm",
     "categoryName": "Offset Printing Rubber Blankets",
     "file": "data/products/business-forms.json"

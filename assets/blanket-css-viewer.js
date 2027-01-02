@@ -1,3 +1,7 @@
+import { withBlanketTimeout } from "./blanket-startup.js";
+import { createPolyesterPlate } from "./polyester-plate-viewer.js";
+import { attachMylar } from "./kleber-mylar.js";
+
 const sourceImages = new Map();
 
 const textureUrls = new WeakMap();
@@ -37,8 +41,8 @@ function loadSource(url) {
   const image = new Image();
   image.fetchPriority = "high";
   image.src = url;
-  const decoded = image.decode().then(() => image).catch(error => {
-    sourceImages.delete(url);
+  const decoded = withBlanketTimeout(image.decode(), "Blanket image did not decode in time.").then(() => image).catch(error => {
+    if (sourceImages.get(url) === decoded) sourceImages.delete(url);
     throw error;
   });
   // Retain decoded originals for product switching, with a bounded cache.
@@ -58,22 +62,28 @@ function textureCanvas(width, height) {
 }
 
 async function printUnderside(model, config, logoUrl, urls) {
-  if (!config.backsidePrint && config.backsideStyle !== "black-stripe") return;
+  if (!config.backsidePrint) return;
   const surface = model.querySelector(".css-blanket-face--bottom");
-  const logo = logoUrl ? await loadSource(logoUrl) : null;
-  await document.fonts.ready;
+  let missingArtwork;
+  const logo = logoUrl ? await loadSource(logoUrl).catch(error => {
+    missingArtwork = error;
+    return null;
+  }) : null;
   const width = 4096;
   const height = Math.round(width * config.depth / config.width);
   // Printed markings stay vector artwork; only a textured backing or solid
   // factory stripe needs a full raster canvas.
-  const canvas = config.backsideStyle === "black-stripe" || config.backsideTexture
+  const canvas = config.backsideTexture
     ? textureCanvas(width, height) : textureCanvas(1, 1);
   const context = canvas.getContext("2d");
   context.fillStyle = surface.style.backgroundColor || config.layers.at(-1).color;
   context.fillRect(0, 0, width, height);
   if (config.backsideTexture && config.backingMap) {
-    const fabric = await loadSource(new URL(config.backingMap, new URL("../", import.meta.url)).href);
-    context.drawImage(fabric, 0, 0, width, height);
+    const fabric = await loadSource(new URL(config.backingMap, new URL("../", import.meta.url)).href).catch(error => {
+      console.warn("Unable to load optional backing texture:", error);
+      return null;
+    });
+    if (fabric) context.drawImage(fabric, 0, 0, width, height);
   }
   if (config.backsideStyle === "web-strip") {
     const ns = "http://www.w3.org/2000/svg";
@@ -94,12 +104,13 @@ async function printUnderside(model, config, logoUrl, urls) {
     const bandTop = stripTop + stripHeight;
     const printCenter = bandTop + bandHeight / 2;
     add("rect", { x: 0, y: stripTop, width, height: stripHeight, fill: "#292d32" });
-    add("rect", { x: 0, y: bandTop + bandHeight, width, height: height * .001, fill: "#292d32" });
+    add("rect", { x: 0, y: bandTop + bandHeight, width,
+      height: height * (config.backsideLowerBoundaryFraction ?? .001), fill: "#292d32" });
     const fontSize = bandHeight * .57;
     context.font = `600 ${fontSize}px "Arial Narrow", Arial, sans-serif`;
     context.textBaseline = "middle";
     context.fillStyle = "#292d32";
-    const logoWidth = fontSize * 4;
+    const logoWidth = logo ? fontSize * 4 : 0;
     const logoHeight = logo ? logoWidth * logo.naturalHeight / logo.naturalWidth : 0;
     const gap = fontSize * .6;
     const text = " | " + config.backsidePrint;
@@ -119,14 +130,7 @@ async function printUnderside(model, config, logoUrl, urls) {
     surface.style.backgroundImage = "none";
     surface.replaceChildren(artwork);
     sizeUndersideMarkings(model);
-    return;
-  }
-  if (config.backsideStyle === "black-stripe") {
-    const stripeHeight = height * config.backsideStripeFraction;
-    context.fillStyle = "#000000";
-    context.fillRect(0, (height - stripeHeight) / 2, width, stripeHeight);
-    surface.style.backgroundImage = await encodeTexture(canvas, urls);
-    surface.replaceChildren();
+    if (missingArtwork) throw missingArtwork;
     return;
   }
   const fontSize = width * .035;
@@ -165,20 +169,21 @@ async function printUnderside(model, config, logoUrl, urls) {
   surface.replaceChildren(artwork);
   sizeUndersideMarkings(model);
   surface.classList.remove("css-blanket-face--printed-bottom");
+  if (missingArtwork) throw missingArtwork;
 }
 
 async function encodeTexture(canvas, urls) {
   // These maps are never added to the DOM. Use the offscreen encoder so
   // on-screen animation does not compete with DOM canvas idle encoding.
-  const blob = canvas.convertToBlob
-    ? await canvas.convertToBlob()
-    : await new Promise(resolve => canvas.toBlob(resolve));
+  const blob = await withBlanketTimeout(canvas.convertToBlob
+    ? canvas.convertToBlob()
+    : new Promise(resolve => canvas.toBlob(resolve)), "Blanket texture encoding timed out.");
   if (!blob) throw new Error("Could not encode blanket texture.");
   const url = URL.createObjectURL(blob);
   try {
     const image = new Image();
     image.src = url;
-    await image.decode();
+    await withBlanketTimeout(image.decode(), "Blanket texture decoding timed out.");
     urls.push(url);
     return `url("${url}")`;
   } catch (error) {
@@ -188,6 +193,7 @@ async function encodeTexture(canvas, urls) {
 }
 
 export function releaseCssBlanket(frame) {
+  frame._layerGeometryObserver?.disconnect();
   for (const url of textureUrls.get(frame) || []) URL.revokeObjectURL(url);
   textureUrls.delete(frame);
 }
@@ -243,7 +249,7 @@ async function applyTextureAtlas(model, atlas, url, config, applyTexture) {
   const topFace = model.querySelector(".css-blanket-face--top");
   if (config.surfaceColor) topFace.style.backgroundColor = config.surfaceColor;
   else paint(topFace, top);
-  model.querySelector(".css-blanket-face--bottom").style.backgroundColor = bottomColor;
+  model.querySelector(".css-blanket-face--bottom").style.backgroundColor = config.backsideColor ?? bottomColor;
   for (const [index, slab] of Array.from(model.children).entries()) {
     const [front, side] = walls[index];
     if (atlas.continuousWalls) {
@@ -442,6 +448,66 @@ function textureJoinedWalls(model, image, source, left, near, backingUrl, config
   }
 }
 
+// Dedicated EZ Peel materials. The reference defines their appearance, not
+// measured pore sizes; keep the detail fine and deterministic on every edge.
+function ezPeelMaterial(layer) {
+  const canvas = textureCanvas(2048, 64);
+  const ctx = canvas.getContext('2d');
+  ctx.scale(2, 2);
+  ctx.fillStyle = layer.color;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  let seed = 5197;
+  const random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+  const material = layer.material;
+  // Visible cross-section structure, rather than uniform colour/noise bands.
+  // Seal the fabric with cream resin while retaining the bundled fibres.
+  if (material === 'fabric' || material === 'sponge') {
+    const fabric = material === 'fabric';
+    for (let row=0; row<3; row++) for (let x=-12; x<1036; x+=14) {
+      const cx=x+(row%2)*7+(random()-.5)*4;
+      const cy=row*12+3+(random()-.5)*4;
+      ctx.beginPath();
+      ctx.ellipse(cx,cy,4+random()*3,2+random()*2,(random()-.5)*.7,0,Math.PI*2);
+      ctx.fillStyle=fabric?'#b6a36b99':'#d1c6a775';
+      ctx.fill();
+      ctx.strokeStyle=fabric?'#f7f0d8bb':'#fffdf5cc';
+      ctx.lineWidth=1.1;
+      ctx.stroke();
+      for(let strand=0;strand<5;strand++) {
+        ctx.beginPath();ctx.moveTo(cx-4,cy-2+strand);
+        ctx.quadraticCurveTo(cx,cy-3+strand,cx+4,cy-1+strand);
+        ctx.strokeStyle=fabric?'#7d704638':'#aaa18a40';ctx.lineWidth=.4;ctx.stroke();
+      }
+    }
+  }
+  if (material === 'rubber') {
+    for(let i=0;i<1600;i++) {
+      const x=random()*1024,y=random()*32,r=.4+random()*1.4;
+      ctx.beginPath();ctx.ellipse(x,y,r,r*.7,0,0,Math.PI*2);
+      ctx.fillStyle='#07070988';ctx.fill();
+      ctx.strokeStyle='#85818435';ctx.lineWidth=.4;ctx.stroke();
+    }
+  }
+  const count = material === 'rubber' ? 5500 : material === 'sponge' ? 1800 : 2500;
+  for (let i=0; i<count; i++) {
+    const x=random()*1024, y=random()*32;
+    ctx.fillStyle = material === 'sponge' ? (random()<.5?'#aca38b45':'#ffffff90')
+      : material === 'fabric' ? (random()<.5?'#82734e55':'#fff8df88')
+      : random()<.5?'#00000038':'#ffffff15';
+    ctx.beginPath();
+    ctx.ellipse(x,y,material==='sponge'?.5+random()*1.8:.3+random()*.6,
+      material==='fabric'?.2:.3+random()*.7,0,0,Math.PI*2);
+    ctx.fill();
+  }
+  if (material === 'fabric' || material === 'grey') {
+    ctx.lineWidth=.45;
+    ctx.strokeStyle=material==='fabric'?'#76674530':'#b6b6b650';
+    for(let x=0;x<1024;x+=4){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+2,32);ctx.stroke();}
+    for(let y=0;y<32;y+=4){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(1024,y);ctx.stroke();}
+  }
+  return canvas;
+}
+
 async function textureBlanket(model, url, source, backingUrl, config, coreUrl, applyTexture) {
   const [image, fabric, corePhoto] = await Promise.all([
     loadSource(url),
@@ -459,6 +525,37 @@ async function textureBlanket(model, url, source, backingUrl, config, coreUrl, a
     return;
   }
   const offset = ([x, y], amount) => [x, y + amount];
+  if (config.layerMaterials === 'ez-peel-six' || config.layerMaterials === 'kleber') {
+    for (const [index, slab] of Array.from(model.children).entries()) {
+      const layer = config.layers[index];
+      if (index === 0) {
+        for (const wall of slab.querySelectorAll('.css-blanket-face:not(.css-blanket-face--top)')) wall.style.backgroundColor = layer.color;
+      } else {
+        const material = ezPeelMaterial(layer);
+        paintContinuousWall(slab, material, [0,0,material.width,material.height], config,index,applyTexture,true);
+      }
+    }
+    model.querySelector('.css-blanket-face--bottom').style.backgroundColor = config.backsideColor;
+    return;
+  }
+  if (config.continuousSampleWalls) {
+    for (const [index, slab] of Array.from(model.children).entries()) {
+      const [start, end] = source.edges.slice(index, index + 2);
+      // Sample inside one material only; repeat at the same physical scale
+      // around the perimeter instead of stretching a whole cross-section.
+      const inset = (end - start) * .15;
+      const strip = sampleFace(image, offset(left, start + inset),
+        offset(near, start + inset), offset(left, end - inset), 1024,
+        Math.max(2, Math.ceil(end - start - inset * 2)));
+      if (index === 0) {
+        for (const wall of slab.querySelectorAll('.css-blanket-face:not(.css-blanket-face--top)')) {
+          wall.style.backgroundColor = config.layers[0].color;
+        }
+      } else paintContinuousWall(slab, strip, [0, 0, strip.width, strip.height], config, index, applyTexture, true);
+    }
+    model.querySelector('.css-blanket-face--bottom').style.backgroundColor = config.backsideColor;
+    return;
+  }
   for (const [index, slab] of Array.from(model.children).entries()) {
     const [start, end] = source.edges.slice(index, index + 2);
     const textures = new Map();
@@ -468,7 +565,7 @@ async function textureBlanket(model, url, source, backingUrl, config, coreUrl, a
       const fromRight = face.matches(".css-blanket-face--right, .css-blanket-face--left");
       const bottom = face.matches(".css-blanket-face--bottom");
       if (bottom) {
-        face.style.backgroundColor = backingTint;
+        face.style.backgroundColor = config.backsideColor ?? backingTint;
         continue;
       }
       const corner = fromRight ? right : left;
@@ -484,7 +581,40 @@ async function textureBlanket(model, url, source, backingUrl, config, coreUrl, a
   }
 }
 
+function alignSolidLayers(frame, config) {
+  const model = frame.querySelector('.css-blanket-model');
+  const unit = frame.clientWidth / config.width;
+  if (!unit) return;
+  const width = frame.clientWidth, depth = frame.clientHeight;
+  const scale = blanketPaintScale(Number(model.dataset.zoom));
+  const total = config.layers.reduce((sum, layer) => sum + layer.thickness, 0);
+  let bottom = -total / 2;
+  // Build from the bottom upward: adjacent intervals share the same boundary.
+  for (let i = config.layers.length - 1; i >= 0; i--) {
+    const slab = model.children[i];
+    const thickness = config.layers[i].thickness;
+    const height = thickness * unit;
+    slab.style.transform = `translateZ(${(bottom + thickness / 2) * unit}px)`;
+    slab.dataset.interval = JSON.stringify([bottom, bottom + thickness]);
+    bottom += thickness;
+    const walls = {
+      front: [0, depth, 0, width], back: [width, 0, 180, width],
+      left: [0, 0, 90, depth], right: [width, depth, -90, depth]
+    };
+    for (const [face, [x,y,rotation,length]] of Object.entries(walls)) {
+      const wall = slab.querySelector(`.css-blanket-face--${face}`);
+      Object.assign(wall.style, {left:'0',top:'0',width:`${length * scale}px`,height:`${height * scale}px`,transformOrigin:'0 0',
+        transform:`translate3d(${x}px,${y}px,${height/2}px) rotateZ(${rotation}deg) rotateX(-90deg) scale(${1/scale})`});
+    }
+    for (const face of ['top','bottom']) {
+      const surface = slab.querySelector(`.css-blanket-face--${face}`);
+      if (surface) surface.style.transform = `translateZ(${(face==='top'?1:-1)*height/2}px)${face==='bottom'?' rotateX(180deg)':''}`;
+    }
+  }
+}
+
 export function createCssBlanket(config, productName, imageUrl, { logoUrl, backsideLogoUrl, backingUrl, coreUrl, atlasUrl } = {}) {
+  if (config.presentation === 'polyester-plate') return createPolyesterPlate(config, productName, logoUrl);
   // Start required artwork together, before side-map processing begins.
   for (const url of [logoUrl, backsideLogoUrl].filter(Boolean)) {
     void loadSource(url).catch(() => {});
@@ -507,6 +637,7 @@ export function createCssBlanket(config, productName, imageUrl, { logoUrl, backs
   model.className = "css-blanket-model";
   if (config.alignedWalls) model.classList.add("css-blanket-joined-walls");
   model.dataset.zoom = "1";
+  model.style.setProperty("--blanket-paint-scale", String(blanketPaintScale(1)));
   frame.append(model);
 
   const layers = config.layers;
@@ -529,13 +660,15 @@ export function createCssBlanket(config, productName, imageUrl, { logoUrl, backs
     for (const face of faces) {
       const surface = document.createElement("div");
       surface.className = `css-blanket-face css-blanket-face--${face}`;
+      const bottomColor = config.backsideColor ?? config.textureAtlas?.bottomColor;
+      if (face === "bottom" && bottomColor) surface.style.backgroundColor = bottomColor;
       if (face === "bottom" && config.backsidePrint && !backsideLogoUrl) {
         const print = document.createElement("span");
         print.className = "css-blanket-backside-print";
         print.textContent = config.backsidePrint;
         surface.append(print);
       }
-      if (face === "top" && productName) {
+      if (face === "top" && productName && !config.hideTopLabel) {
         const label = document.createElement("span");
         label.className = "css-blanket-surface-label";
         if (logoUrl) {
@@ -555,27 +688,33 @@ export function createCssBlanket(config, productName, imageUrl, { logoUrl, backs
     model.append(slab);
     upper -= layer.thickness;
   }
+  const urls = [];
+  if (config.solidLayerGeometry) {
+    frame._alignSolidLayers = () => alignSolidLayers(frame, config);
+    frame._layerGeometryObserver = new ResizeObserver(frame._alignSolidLayers);
+    frame._layerGeometryObserver.observe(frame);
+  }
+  textureUrls.set(frame, urls);
   async function loadTextures() {
     model.classList.add("css-blanket-textured");
-    const urls = [];
-    textureUrls.set(frame, urls);
     const encodings = new Map();
     const pending = [];
+    let missingTexture = false;
     function applyTexture(surface, canvas) {
       if (!encodings.has(canvas)) encodings.set(canvas, encodeTexture(canvas, urls));
       pending.push(encodings.get(canvas).then(texture => {
         surface.style.backgroundImage = texture;
       }).catch(error => {
+        missingTexture = true;
         console.warn("Unable to decode blanket texture:", imageUrl, error);
-        throw error;
       }));
     }
     if (atlasUrl) {
       try {
         await applyTextureAtlas(model, config.textureAtlas, atlasUrl, config, applyTexture);
         await Promise.all(pending);
-        await printUnderside(model, config, backsideLogoUrl, urls);
-        return true;
+        if (!missingTexture) return true;
+        missingTexture = false;
       } catch (error) {
         console.warn("Unable to load precomputed blanket textures:", atlasUrl, error);
       }
@@ -595,8 +734,7 @@ export function createCssBlanket(config, productName, imageUrl, { logoUrl, backs
         paintContinuousWall(slab, side, sample, config, index, applyTexture, true);
       }
       await Promise.all(pending);
-      await printUnderside(model, config, backsideLogoUrl, urls);
-      return true;
+      return !missingTexture;
     }
     let textured = true;
     await textureBlanket(model, imageUrl, config.source, backingUrl, config, coreUrl, applyTexture).catch(error => {
@@ -604,20 +742,27 @@ export function createCssBlanket(config, productName, imageUrl, { logoUrl, backs
       console.warn("Unable to sample blanket artwork:", imageUrl, error);
     });
     await Promise.all(pending);
-    await printUnderside(model, config, backsideLogoUrl, urls);
-    return textured;
+    return textured && !missingTexture;
   }
 
-  const prepared = { frame, pending: Boolean((config.source || config.sideArtwork) && imageUrl), ready: null };
+  const hasSurfaceArt = Boolean(config.source || config.sideArtwork || atlasUrl);
+  const hasUndersideArt = Boolean(config.backsidePrint);
+  const prepared = { frame, pending: hasSurfaceArt || hasUndersideArt, ready: null };
   if (prepared.pending) {
-    prepared.ready = loadTextures().then(textured => {
+    const surfaces = hasSurfaceArt ? loadTextures() : Promise.resolve(true);
+    const underside = hasUndersideArt ? printUnderside(model, config, backsideLogoUrl, urls) : null;
+    prepared.ready = Promise.allSettled([surfaces, underside]).then(([surfaceResult, undersideResult]) => {
+      if (surfaceResult.status === "rejected") throw surfaceResult.reason;
+      if (undersideResult.status === "rejected") throw undersideResult.reason;
+      const textured = surfaceResult.value;
       if (!textured) throw new Error("Product texture processing failed.");
-      if (textured && !config.fineSideMaterials) {
+      if (hasSurfaceArt && !config.fineSideMaterials) {
         for (const [slab, layer] of previewLayers) {
           if (!layer.color) slab.style.removeProperty("--layer-color");
           if (!layer.edgeColor && !layer.color) slab.style.removeProperty("--layer-edge");
         }
       }
+      if (config.peelableMylar) attachMylar(frame, config);
       prepared.pending = false;
       prepared.ready = null;
     });
@@ -630,21 +775,30 @@ export function setCssBlanketZoom(frame, zoom) {
   if (!model) return;
   model.dataset.zoom = String(zoom);
   model.style.setProperty("--blanket-zoom", String(zoom));
+  model.style.setProperty("--blanket-paint-scale", String(blanketPaintScale(zoom)));
+  frame._alignSolidLayers?.();
   sizeUndersideMarkings(model);
+}
+
+function blanketPaintScale(zoom) {
+  // Budget for the frame's 470 CSS px maximum and the compositor's DPR.
+  const maxScale = Math.max(1, 4096 / (470 * Math.max(1, window.devicePixelRatio || 1)));
+  return Math.min(maxScale, Math.max(2, Math.ceil(zoom * 2)));
 }
 
 function sizeUndersideMarkings(model) {
   const artwork = model.querySelector(".css-blanket-web-markings, .css-blanket-underside-markings");
   if (!artwork) return;
-  // CSS 3D faces are composited as bitmaps. Give the vector artwork a
-  // zoom-sized paint surface before returning it to the face's dimensions.
-  const scale = Math.max(2, Number(artwork.dataset.paintScale || 0),
-    Math.ceil(Number(model.dataset.zoom || 1) * devicePixelRatio * 2));
+  // The browser flattens the artwork into its parent face before applying
+  // the 3D camera. Enlarge that paint surface, then scale it back in 3D.
+  const scale = blanketPaintScale(Number(model.dataset.zoom || 1));
   if (artwork.dataset.paintScale === String(scale)) return;
   artwork.dataset.paintScale = String(scale);
   const face = artwork.parentElement;
   face.style.width = `${scale * 100}%`;
   face.style.height = `${scale * 100}%`;
   face.style.transformOrigin = "0 0";
+  // Move the rotated plane down by its original height, keeping all four
+  // corners registered with the unchanged side faces.
   face.style.transform = `translateY(${100 / scale}%) translateZ(calc(var(--layer-depth) / -2)) rotateX(180deg) scale(${1 / scale})`;
 }

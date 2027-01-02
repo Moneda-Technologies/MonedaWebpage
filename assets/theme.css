@@ -132,7 +132,7 @@ html[data-theme="dark"] :is(.blanket-category-nav, .blanket-selector-strip) {
 html[data-theme="dark"] .blanket-category-background {
   background: radial-gradient(ellipse at 30% 55%, #303640, #171b21 65%, #101114);
 }
-html[data-theme="dark"] :is(.blanket-panel-title .blanket-brand-logo, .blanket-ink-badge) {
+html[data-theme="dark"] .blanket-ink-badge {
   background: #f4f5f6;
   border-radius: .25rem;
 }
@@ -177,7 +177,7 @@ html[data-theme="dark"] :is(thead, .guide-matrix thead, .bg-slate-200) {
   color: var(--theme-text);
 }
 html[data-theme="dark"] .guide-matrix tbody tr:hover { background: var(--theme-raised); }
-html[data-theme="dark"] .guide-status--unavailable { background: #555d69; }
+html[data-theme="dark"] .guide-status--unavailable { background: #ff6b6b; }
 html[data-theme="dark"] .guide-filter-btn.bg-navy-900 {
   background: #b71922;
   color: #fff;

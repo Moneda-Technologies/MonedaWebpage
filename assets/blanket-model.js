@@ -110,7 +110,12 @@ if (stage && rig) {
         event.preventDefault();
         updateZoom(zoom * Math.exp(-event.deltaY * 0.001));
     }, { passive: false });
-    stage.addEventListener("blanketproductchange", resetView);
+    stage.addEventListener("blanketproductchange", () => {
+        endDrag();
+        touchPoints.clear();
+        pinchDistance = 0;
+        resetView();
+    });
 
     function resetView() {
         stopInertia();
@@ -162,10 +167,8 @@ if (stage && rig) {
     function applyRigTransform() {
         stage.dataset.azimuth = rotZ;
         stage.dataset.inclination = rotX;
-        if (isCssModel()) {
-            stage.style.setProperty("--blanket-tilt", `${rotX}deg`);
-            stage.style.setProperty("--blanket-orbit", `${rotZ}deg`);
-        }
+        stage.style.setProperty("--blanket-tilt", `${rotX}deg`);
+        stage.style.setProperty("--blanket-orbit", `${rotZ}deg`);
         const fallbackTilt = Math.max(18, Math.min(76, rotX));
         rig.style.transform = `rotateX(calc(${fallbackTilt}deg + var(--blanket-float-tilt, 0deg))) rotateZ(${rotZ}deg)`;
         stage.dispatchEvent(new Event("blanketrotate"));

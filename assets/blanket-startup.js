@@ -1,9 +1,22 @@
 const root = new URL("../", import.meta.url);
 const requests = new Map();
 
+export async function withBlanketTimeout(operation, message) {
+  let timer;
+  try {
+    return await Promise.race([operation, new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error(message)), 15000);
+    })]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 function readJson(path) {
   if (!requests.has(path)) {
-    requests.set(path, fetch(new URL(path, root), { cache: "no-cache" })
+    requests.set(path, fetch(new URL(path, root), {
+      cache: "no-cache", signal: AbortSignal.timeout(15000)
+    })
       .then(response => {
         if (!response.ok) throw new Error("Could not load " + path);
         return response.json();
@@ -17,7 +30,7 @@ function readJson(path) {
 
 export const blanketGroups = {
   conv: "Conventional",
-  uv: "UV & Combi",
+  uv: "UV",
   web: "Web & Newspaper",
   coating: "Coating Plates & Blankets",
   forms: "Business Forms"
@@ -49,8 +62,11 @@ export async function readProducts(hash = location.hash, includeLibrary = false)
 
 export function findBlanket(blankets, hash) {
   const [requestedGroup, requestedId] = hash.slice(1).split("/");
-  const group = Object.hasOwn(blanketGroups, requestedGroup) ? requestedGroup : "conv";
-  const productId = group === "uv" && requestedId === "magnum-uv" ? "uv-r" : requestedId;
+  // The former Combi tab opened Magnum Duo when no product was specified.
+  const group = requestedGroup === "combi" ? "uv"
+    : Object.hasOwn(blanketGroups, requestedGroup) ? requestedGroup : "conv";
+  const slug = requestedId || (requestedGroup === "combi" ? "magnum-duo" : undefined);
+  const productId = group === "uv" && slug === "magnum-uv" ? "uv-r" : slug;
   const items = blankets?.filter(product => product.group === group && product.active !== false) || [];
   return { group, items, product: items.find(item => item.id === productId) || items[0] };
 }

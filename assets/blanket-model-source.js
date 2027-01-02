@@ -1,5 +1,5 @@
 import { createCssBlanket, releaseCssBlanket, setCssBlanketZoom } from "./blanket-css-viewer.js?v=viewer-startup";
-import { blanketTexturePaths } from "./blanket-startup.js";
+import { blanketTexturePaths, withBlanketTimeout } from "./blanket-startup.js";
 
 let viewer;
 let cssBlanket;
@@ -7,13 +7,15 @@ let selection = 0;
 let selectedKey;
 
 const preparedModels = new Map();
+const incompleteFrames = new WeakSet();
 
 function trimPreparedModels(keepKey) {
   for (const [id, model] of preparedModels) {
     if (preparedModels.size <= 4) break;
     if (id === keepKey || id === selectedKey) continue;
     preparedModels.delete(id);
-    if (model.pending) void model.ready.then(() => releaseCssBlanket(model.frame));
+    if (model.pending) void model.ready.then(
+      () => releaseCssBlanket(model.frame), () => releaseCssBlanket(model.frame));
     else releaseCssBlanket(model.frame);
   }
 }
@@ -33,23 +35,29 @@ export function prepareBlanketModel(product, root) {
     const coreUrl = paths.core ? new URL(paths.core, root).href : null;
     const atlasUrl = paths.atlas ? new URL(paths.atlas, root).href : null;
     prepared = createCssBlanket(product.model, product.name, image, { logoUrl, backsideLogoUrl, backingUrl, coreUrl, atlasUrl });
+    if (prepared.pending) void prepared.ready.catch(() => {
+      if (preparedModels.get(id) === prepared) preparedModels.delete(id);
+      incompleteFrames.add(prepared.frame);
+      if (!prepared.frame.isConnected) releaseCssBlanket(prepared.frame);
+    });
   }
   preparedModels.set(id, prepared);
   trimPreparedModels(id);
   return prepared;
 }
 
-export async function selectBlanketModel(rig, product, root, nextCssBlanket) {
+export async function selectBlanketModel(rig, product, root, nextCssBlanket, isCurrent, retrySelection) {
   const modelConfig = product?.model;
   const modelPath = ["glb", "gltf"].includes(modelConfig?.type) ? modelConfig.path : null;
   const key = product?.id ?? null;
-  if (key === selectedKey && cssBlanket) {
+  const stage = rig.closest(".sheet-stage");
+  if (key === selectedKey && cssBlanket && stage.dataset.textures === "ready") {
     rig.closest(".sheet-stage").dataset.viewer = "css-3d";
     return;
   }
   selectedKey = key;
   const request = ++selection;
-  const stage = rig.closest(".sheet-stage");
+  const stillSelected = () => request === selection && isCurrent();
   const message = stage.querySelector(".blanket-model-loading");
   if (message) {
     message.textContent = "Loading product materials…";
@@ -60,6 +68,7 @@ export async function selectBlanketModel(rig, product, root, nextCssBlanket) {
   stage.dispatchEvent(new Event("blanketproductchange"));
   delete stage.dataset.textures;
   cssBlanket?.remove();
+  if (incompleteFrames.has(cssBlanket)) releaseCssBlanket(cssBlanket);
   cssBlanket = null;
   if (modelConfig?.type === "css-3d") {
     cssBlanket = nextCssBlanket.frame;
@@ -67,26 +76,25 @@ export async function selectBlanketModel(rig, product, root, nextCssBlanket) {
     stage.dataset.textures = nextCssBlanket.pending ? "loading" : "ready";
     stage.append(cssBlanket);
     stage.dataset.viewer = "css-3d";
-    stage._setBlanketZoom = zoom => setCssBlanketZoom(cssBlanket, zoom);
+    stage._setBlanketZoom = zoom => setCssBlanketZoom(nextCssBlanket.frame, zoom);
     stage.dispatchEvent(new Event("blanketviewchange"));
     if (nextCssBlanket.pending) void nextCssBlanket.ready.then(() => {
-      if (request === selection) stage.dataset.textures = "ready";
+      if (stillSelected()) stage.dataset.textures = "ready";
     }).catch(error => {
-      if (request !== selection) return;
+      if (!stillSelected()) return;
       stage.dataset.textures = "error";
-      stage.dataset.viewer = "empty";
       const message = stage.querySelector(".blanket-model-loading");
       if (message) {
-        message.textContent = "Unable to load this product's 3D materials. ";
+        message.textContent = "Some model details could not load. ";
         const retry = document.createElement("button");
         retry.type = "button";
         retry.className = "button";
         retry.textContent = "Retry";
-        retry.addEventListener("click", () => location.reload(), { once: true });
+        retry.addEventListener("click", retrySelection, { once: true });
         message.append(retry);
         message.style.display = "block";
       }
-      console.error("Unable to load product materials:", key, error);
+      console.warn("Unable to load all product materials:", key, error);
     });
     return;
   }
@@ -97,11 +105,12 @@ export async function selectBlanketModel(rig, product, root, nextCssBlanket) {
   if (!modelPath) return;
 
   try {
-    const { createBlanketViewer, loadBlanket } = await import("./blanket-three-viewer.js?v=viewer-performance");
-    if (request !== selection) return;
+    const { createBlanketViewer, loadBlanket } = await withBlanketTimeout(
+      import("./blanket-three-viewer.js?v=viewer-performance"), "3D renderer loading timed out.");
+    if (!stillSelected()) return;
     const url = new URL(modelPath, root);
-    const model = await loadBlanket(url.href);
-    if (request !== selection) return;
+    const model = await withBlanketTimeout(loadBlanket(url.href), "3D model loading timed out.");
+    if (!stillSelected()) return;
     viewer ??= createBlanketViewer(stage, available => {
       rig.hidden = available;
       stage.dataset.viewer = available ? "model" : "layered";
@@ -109,10 +118,8 @@ export async function selectBlanketModel(rig, product, root, nextCssBlanket) {
     });
     viewer.show(model);
   } catch (error) {
-    if (request !== selection) return;
+    if (!stillSelected()) return;
     viewer?.hide();
-    rig.hidden = false;
-    stage.dataset.viewer = "layered";
-    console.warn("Unable to display the blanket model:", modelPath, error);
+    throw error;
   }
 }

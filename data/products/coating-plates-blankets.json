@@ -6,14 +6,27 @@
     "group": "coating",
     "brand": "M-TECH",
     "shortDescription": "Partial & full spot coating plate",
-    "image": "assets/blanket-placeholder.png",
-    "imageAlt": "Strip Plate Poly temporary blue blanket placeholder",
+    "image": "assets/Blankets/Poly.png",
+    "imageAlt": "Strip Plate Poly polyester plate reference",
     "thickness": "1.15 / 1.35 / 1.95 mm",
-    "tds": null,
+    "tds": "downloads/Blankets/TDS - Strip Plate Poly.pdf",
     "technicalCharacteristics": [
       "Hydrophilic thermoplastic stripping layer",
       "2-ply polyester carrier, highly reusable"
-    ]
+    ],
+    "model": {
+      "type": "css-3d",
+      "presentation": "polyester-plate",
+      "width": 100,
+      "depth": 70,
+      "nominalThickness": 1.15,
+      "edgeColor": "rgba(155,174,187,.35)",
+      "darkSurface": false,
+      "surfaceColor": "rgba(222,233,240,.16)",
+      "presentationThicknessScale": 0.12
+    },
+    "tdsTitle": "Strip Plate Poly Technical Data Sheet",
+    "tdsLanguage": "EN"
   },
   {
     "id": "strip-plate-pl-flx",
@@ -22,14 +35,27 @@
     "group": "coating",
     "brand": "M-TECH",
     "shortDescription": "Flexible spot coating plate",
-    "image": "assets/blanket-placeholder.png",
-    "imageAlt": "Strip Plate PL FLX temporary blue blanket placeholder",
+    "image": "assets/Blankets/PL FLX\u200b.png",
+    "imageAlt": "Strip Plate PL FLX polyester plate reference",
     "thickness": "1.15 / 1.35 mm",
-    "tds": null,
+    "tds": "downloads/Blankets/TDS - Strip Plate Polarflex.pdf",
     "technicalCharacteristics": [
       "Low ink build-up & quick cleaning",
       "100% Aqueous / up to 30% UV varnish"
-    ]
+    ],
+    "model": {
+      "type": "css-3d",
+      "presentation": "polyester-plate",
+      "width": 100,
+      "depth": 70,
+      "nominalThickness": 1.15,
+      "edgeColor": "rgba(155,174,187,.35)",
+      "darkSurface": false,
+      "surfaceColor": "rgba(160,203,225,.24)",
+      "presentationThicknessScale": 0.12
+    },
+    "tdsTitle": "Strip Plate Polarflex Technical Data Sheet",
+    "tdsLanguage": "EN"
   },
   {
     "id": "strip-plate-uv-blk",
@@ -38,45 +64,201 @@
     "group": "coating",
     "brand": "M-TECH",
     "shortDescription": "Patented black PVC layer for UV",
-    "image": "assets/blanket-placeholder.png",
-    "imageAlt": "Strip Plate UV BLK temporary blue blanket placeholder",
+    "image": "assets/Blankets/PL BLK.png",
+    "imageAlt": "Strip Plate UV BLK polyester plate reference",
     "thickness": "1.15 / 1.35 mm",
-    "tds": null,
+    "tds": "downloads/Blankets/TDS - Strip Plate UV Black.pdf",
     "technicalCharacteristics": [
       "100% UV varnish compatible",
       "Deep relief for sharp spot coating"
-    ]
+    ],
+    "model": {
+      "type": "css-3d",
+      "presentation": "polyester-plate",
+      "width": 100,
+      "depth": 70,
+      "nominalThickness": 1.15,
+      "edgeColor": "rgba(36,38,41,.75)",
+      "darkSurface": true,
+      "surfaceColor": "rgba(22,23,25,.92)",
+      "presentationThicknessScale": 0.12
+    },
+    "tdsTitle": "Strip Plate UV Black Technical Data Sheet",
+    "tdsLanguage": "EN"
   },
   {
     "id": "ez-peel",
-    "name": "EZ Peel",
+    "name": "MAGNUM EZ PEEL",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "coating",
     "brand": "M-TECH",
     "shortDescription": "Strippable Coating Blanket",
-    "image": "assets/blanket-placeholder.png",
-    "imageAlt": "EZ Peel temporary blue blanket placeholder",
+    "image": "assets/Blankets/EZ PEEL.png",
+    "imageAlt": "MAGNUM EZ PEEL product reference",
     "thickness": "1.95 mm",
     "tds": null,
     "technicalCharacteristics": [
       "Hand or plotter cuttable top layer",
       "80% Aqueous / 20% short-run UV"
-    ]
+    ],
+    "model": {
+      "type": "css-3d",
+      "width": 100,
+      "depth": 70,
+      "alignedWalls": true,
+      "backsideColor": "#e3d9c1",
+      "surfaceResolution": 2048,
+      "source": {
+        "top": [
+          [
+            494,
+            78
+          ],
+          [
+            982,
+            306
+          ],
+          [
+            6,
+            306
+          ]
+        ],
+        "edges": [
+          0,
+          5,
+          7,
+          11,
+          14
+        ]
+      },
+      "layers": [
+        {
+          "name": "Blue printing surface",
+          "thickness": 0.4,
+          "color": "#489bc6",
+          "material": "surface"
+        },
+        {
+          "name": "White sponge",
+          "thickness": 0.18,
+          "color": "#eee9dc",
+          "material": "sponge"
+        },
+        {
+          "name": "Grey intermediate",
+          "thickness": 0.22,
+          "color": "#626365",
+          "material": "grey"
+        },
+        {
+          "name": "Black adhesive",
+          "thickness": 0.09,
+          "color": "#151516",
+          "material": "adhesive"
+        },
+        {
+          "name": "Black rubber",
+          "thickness": 0.7,
+          "color": "#242426",
+          "material": "rubber"
+        },
+        {
+          "name": "Fabric backing",
+          "thickness": 0.36,
+          "color": "#dcd3b7",
+          "material": "fabric"
+        }
+      ],
+      "solidLayerGeometry": true,
+      "layerMaterials": "ez-peel-six"
+    }
   },
   {
     "id": "ez-peel-combi",
-    "name": "EZ Peel Combi",
+    "name": "MAGNUM EZ PEEL COMBI",
     "categoryId": "offset-printing-rubber-blankets",
     "group": "coating",
     "brand": "M-TECH",
     "shortDescription": "Strippable Combi Blanket",
-    "image": "assets/blanket-placeholder.png",
-    "imageAlt": "EZ Peel Combi temporary blue blanket placeholder",
+    "image": "assets/Blankets/EZ PEEL COMBI.png",
+    "imageAlt": "MAGNUM EZ PEEL COMBI product reference",
     "thickness": "1.95 mm",
     "tds": null,
     "technicalCharacteristics": [
       "50% Aqueous / 50% UV varnish",
       "Quick stripping reduces downtime"
-    ]
+    ],
+    "model": {
+      "type": "css-3d",
+      "width": 100,
+      "depth": 70,
+      "alignedWalls": true,
+      "backsideColor": "#e3d9c1",
+      "surfaceResolution": 2048,
+      "source": {
+        "top": [
+          [
+            501,
+            59
+          ],
+          [
+            987,
+            286
+          ],
+          [
+            10,
+            286
+          ]
+        ],
+        "edges": [
+          0,
+          4,
+          5,
+          7,
+          10,
+          13
+        ]
+      },
+      "layers": [
+        {
+          "name": "Blue printing surface",
+          "thickness": 0.4,
+          "color": "#566c91",
+          "material": "surface"
+        },
+        {
+          "name": "White sponge",
+          "thickness": 0.18,
+          "color": "#eee9dc",
+          "material": "sponge"
+        },
+        {
+          "name": "Grey intermediate",
+          "thickness": 0.22,
+          "color": "#626365",
+          "material": "grey"
+        },
+        {
+          "name": "Black adhesive",
+          "thickness": 0.09,
+          "color": "#151516",
+          "material": "adhesive"
+        },
+        {
+          "name": "Black rubber",
+          "thickness": 0.7,
+          "color": "#242426",
+          "material": "rubber"
+        },
+        {
+          "name": "Fabric backing",
+          "thickness": 0.36,
+          "color": "#dcd3b7",
+          "material": "fabric"
+        }
+      ],
+      "solidLayerGeometry": true,
+      "layerMaterials": "ez-peel-six"
+    }
   }
 ]

@@ -79,7 +79,7 @@ function filterGuide(filterKey) {
 
 function indicatorHtml(status) {
     const [style, label] = status === 'rec' ? ['recommended', 'Recommended']
-        : status === 'suit' ? ['suitable', 'Suitable'] : ['unavailable', 'Not Suited'];
+        : status === 'suit' ? ['suitable', 'Suitable'] : ['unavailable', 'Not Suitable'];
     return `<span class="guide-status guide-status--${style}" role="img" aria-label="${label}" title="${label}"></span>`;
 }
 
